@@ -1,5 +1,5 @@
 <div class="wikidoc">
-<h1><font style="font-weight:bold">Documentation MFA Identity Server 1.x</font></h1>
+<h1><font style="font-weight:bold">MFA Identity Server 1.x</font></h1>
 <p>&nbsp;</p>
 <h3><font style="font-weight:bold">Edit configdata.xml</font></h3>
 <p>this file is passed when registering the extension with ADFS, and these information are stored securely in ADFS configuration. this must be done on the primary ADFS Server, not on ADFS Proxies.</p>
