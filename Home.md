@@ -22,6 +22,10 @@ https://github.com/neos-sdi/adfsmfa</a></div>
 <div align="left">SharePoint Identity Service Application (Claim Provider for SharePoint 2013/2016) :
 <a href="https://spidentityservice.codeplex.com/">https://spidentityservice.codeplex.com/</a>  Or <a href="https://github.com/neos-sdi/spidentityservice/">https://github.com/neos-sdi/spidentityservice</a> </div>
 </li></ul>
+<h2>Install & Documentation</h2>
+
+<p><a href="https://github.com/neos-sdi/adfsmfa/wiki/Doc1">adfsmfa 1.x</a></p>
+<p><a href="https://github.com/neos-sdi/adfsmfa/wiki/Doc2">adfsmfa 2.0</a></p>
 <h2>Features</h2>
 <ul>
 <li>Localized French/English/Spanish </li>
@@ -52,6 +56,4 @@ https://github.com/neos-sdi/adfsmfa</a></div>
 <p>http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn</p>
 </li></ul>
 <p>&nbsp;</p>
-<h2>Installation</h2>
-<p>See <a href="https://adfsmfa.codeplex.com/documentation">Documentation</a></p>
-</div><div class="ClearBoth"></div>
+</div>
