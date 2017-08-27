@@ -1,4 +1,4 @@
-<h2><strong>Multi-Factor Authentication for ADFS 3.0/2016</strong></h2>
+﻿<h2><strong>Multi-Factor Authentication for ADFS 3.0/2016</strong></h2>
 <p>This project can help you to implement multi-factor authentication without requiring any additional provider.</p>
 <p>You can download a fully functional solution or modify the source code to build your own solution.</p>
 <p>MFA helps secure user sign-ins for on-premise or cloud services beyond just a single password. With MFA, users are required to enter a confirmation code, which is send to their phones, email account or via an authenticator application (Microsoft authentication,
@@ -24,7 +24,6 @@ https://github.com/neos-sdi/adfsmfa</a></div>
 </li></ul>
 <h2>Install & Documentation</h2>
 
-<p><a href="https://github.com/neos-sdi/adfsmfa/wiki/Doc1">adfsmfa 1.x</a></p>
 <p><a href="https://github.com/neos-sdi/adfsmfa/wiki/Doc2">adfsmfa 2.0</a></p>
 <h2>Features</h2>
 <ul>
