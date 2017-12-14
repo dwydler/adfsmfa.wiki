@@ -24,7 +24,8 @@ https://github.com/neos-sdi/adfsmfa</a></div>
 </li></ul>
 <h2>Install & Documentation</h2>
 
-<p><a href="https://github.com/neos-sdi/adfsmfa/wiki/Documentation">adfsmfa 2.0</a></p>
+<p><a href="https://github.com/neos-sdi/adfsmfa/wiki/Documentation">adfsmfa 2.0 Wiki</a></p>
+<p><a href="https://github.com/neos-sdi/adfsmfa/releases">adfsmfa 2.0 releases</a></p>
 <h2>Features</h2>
 <ul>
 <li>Localized French/English/Spanish </li>
