@@ -40,7 +40,7 @@ ISecretKeyManager</font></p>
 </li></ul>
 <blockquote>
 <p>All configuration actions can be performed using PowerShell CmdLets (see later)</p>
-<p><span tabindex="-1" lang="en" id="result_box"><span>All configuration actions can be performed with an MMC extension (not yet operational in this beta version)</span></span></p>
+<p><span tabindex="-1" lang="en" id="result_box"><span>All configuration actions can be performed with an MMC extension </span></span></p>
 </blockquote>
 <ul>
 <li>
@@ -82,7 +82,7 @@ ISecretKeyManager</font></p>
 <p><u>Custom templates for emails</u></p>
 <p><u>Users management</u></p>
 <ol>
-<li>Adding, Deleting, Updating, Enabling users (PS, MMC) </li><li>Import Users (PS, MMC) – not available in this beta</li></ol>
+<li>Adding, Deleting, Updating, Enabling users (PS, MMC) </li><li>Import Users (PS, MMC)</li></ol>
 <p><u>Configuration management</u></p>
 <ol>
 <li>Management of all config properties (ADDS, SQL, Mail, Keys, SMS, Common) via PS and MMC, no need to edit xml file.
@@ -259,7 +259,7 @@ ISecretKeyManager</font></p>
 <p>As in versions 1.x, it is necessary to modify some basic properties of the MFA configuration. As a general rule, the default values propose optimal operation.<br>
 Define the mail from the administrative contact, choose ADDS Mode and SQL Mode, set the security policy remain options to which we can not respond by default.
 </p>
-<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC (not operational now).</span></span></p>
+<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC.</span></span></p>
 </blockquote>
 <ol>
 <ol>
@@ -618,7 +618,7 @@ The default is to use ADDS as repository</p>
 <p>If you have choose to use ADDS, you must verify or modify your ADDS config. </p>
 </blockquote>
 <blockquote>
-<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC (not operational now).</span></span></p>
+<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC.</span></span></p>
 </blockquote>
 <ol>
 <ol>
@@ -793,7 +793,7 @@ The default is to use ADDS as repository</p>
 </p>
 </blockquote>
 <blockquote>
-<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC (not operational now).</span></span></p>
+<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC.</span></span></p>
 </blockquote>
 <ol>
 <ol>
@@ -835,7 +835,7 @@ Cmdlet applet or the MMC snapin.</p>
 <p>You must configure all the properties related for sending emails</p>
 </blockquote>
 <blockquote>
-<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC (not operational now).</span></span></p>
+<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC.</span></span></p>
 </blockquote>
 <ol>
 <ol>
@@ -1084,7 +1084,7 @@ Neos.IdentityServer.MultiFactor.Common.dll</a> and implement the interface &quot
 <p><font color="#000000">You’re Done !</font></p>
 </blockquote>
 <blockquote>
-<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC (not operational now).</span></span></p>
+<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC.</span></span></p>
 </blockquote>
 <ol>
 <ol>
@@ -1196,7 +1196,7 @@ your certificate thumbprint</span></span></p>
 <p>With the 2.0 version we supports 3 Kind of Keys that are used to generated TOTP code and QRCode (RNG, RSA, CUSTOM).</p>
 <p>The default value is RNG like in versions 1.x for compatibility.</p>
 <blockquote>
-<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC (not operational now).</span></span></p>
+<p><span tabindex="-1" lang="en" id="result_box"><span>To view your configuration you must use PowerShell applets or the MMC.</span></span></p>
 </blockquote>
 <ol>
 <ol>
