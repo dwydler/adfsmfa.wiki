@@ -15,17 +15,16 @@
 <p align="left">Feel free to follow our projects on codeplex, github</p>
 <ul>
 <li>
-<div align="left">Multi-Factor Authentication for ADFS (this one) : <a href="https://adfsmfa.codeplex.com">
-https://adfsmfa.codeplex.com</a> Or <a href="https://github.com/neos-sdi/adfsmfa/">
+<div align="left">Multi-Factor Authentication for ADFS (this one) : <a href="https://github.com/neos-sdi/adfsmfa/">
 https://github.com/neos-sdi/adfsmfa</a></div>
 </li><li>
 <div align="left">SharePoint Identity Service Application (Claim Provider for SharePoint 2013/2016) :
-<a href="https://spidentityservice.codeplex.com/">https://spidentityservice.codeplex.com/</a>  Or <a href="https://github.com/neos-sdi/spidentityservice/">https://github.com/neos-sdi/spidentityservice</a> </div>
+<a href="https://github.com/neos-sdi/spidentityservice/">https://github.com/neos-sdi/spidentityservice</a> </div>
 </li></ul>
 <h2>Install & Documentation</h2>
 
-<p><a href="https://github.com/neos-sdi/adfsmfa/wiki/Documentation">adfsmfa 2.0 Wiki</a></p>
-<p><a href="https://github.com/neos-sdi/adfsmfa/releases">adfsmfa 2.0 releases</a></p>
+<p><a href="https://github.com/neos-sdi/adfsmfa/wiki/Documentation">adfsmfa Wiki</a></p>
+<p><a href="https://github.com/neos-sdi/adfsmfa/releases">adfsmfa releases</a></p>
 <h2>Features</h2>
 <ul>
 <li>Localized French/English/Spanish </li>
@@ -37,21 +36,24 @@ https://github.com/neos-sdi/adfsmfa</a></div>
 <li>Enable custom change password. </li>
 <li>Secret Keys length (Guid, 128, 256, 384 &amp; 512 bytes) RNG generator</li>
 <li>Secret Keys RSA encryption length (2048 bytes) RSA</li>
+<li>Registration Wizards
 <li>Can use ADDS customizable attributes or Custom SQL-Server Database </li>
+<li>Supports ADDS Multi-Forests with TrustRelationShip
 <li>Can send TOTP code by email (customizable template in resources) </li>
 <li>Can send TOTP code by sms (customizable and extensible with API) </li>
 <li>Can send TOTP code using Authenticator Apps like MS Authenticator, Google Authentication and more</li>
 <li>Full sample for Azure MFA (additional configuration tasks and costs implied) </li>
+<li>New samples for custom Provider
 <li>Developers can easily extend this component for other verification modes (Azure MFA, RSA,…) with the
 <font color="#008000">IExternalOTPProvider</font><font color="#000000"> interface</font></li></ul>
 
-<h2>Important –Limitations</h2>
+<h2>Important</h2>
 <ul>
 <li>Due to security, solution must be signed in Visual Studio with a certificate .pfx
 </li><li>You must deploy the solution on each of your ADFS servers, not on Proxy Servers.
 </li><li>To work with ADDS, the ADFS Service account must have read and write to users properties.
-</li><li>Working with ADDS multi-forests has not been tested (planned) </li><li>To work with SQL Server Database, you must deploy the database on a separate SQL Server (WID &amp; replication is not supported)
-</li><li>Assemblies are using FW 4.5 and Up and must be deployed in the GAC. </li><li>Specific cmdlet should be run to deal with Web Services and rich clients (like Outlook), but this is specific to ADFS not to the component.
+</li><li>To work with SQL Server Database, you must deploy the database on a separate SQL Server (WID &amp; replication is not supported)
+</li><li>Assemblies are using FW 4.6.2 and Up and must be deployed in the GAC. </li><li>Specific cmdlet should be run to deal with Web Services and rich clients (like Outlook), but this is specific to ADFS not to the component.
 </li><li>Should work with ADFS on W8 and W10. </li><li>the Identity claim is by design UPN (common and recommended in federation projects (planned to be customizable))
 <p>http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn</p>
 </li></ul>
