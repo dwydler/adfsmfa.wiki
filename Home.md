@@ -31,7 +31,7 @@
 <h2>Features</h2>
 <ul>
     <li>Localized French/English/Spanish</li>
-    <li>run with ADFS Windows 2012 R2 and 2016 compatible with ADFS 2019</li>
+    <li>run with ADFS 2012 R2, 2016 and 2019</li>
     <li>Enable self-registration </li>
     <li>Enable self-registration with QR code (using component from&nbsp; George Mamaladze and his team <a href="https://qrcodenet.codeplex.com/">https://qrcodenet.codeplex.com/</a>; Great Work !)</li>
     <li>Enable custom change password. </li>
@@ -45,7 +45,8 @@
     <li>Can work with LDAP 3.0 Providers (ADFS2016/2019) when using SQL Storage mode</li>
     <li>Full sample for Azure MFA (additional configuration tasks and costs implied) </li>
     <li>Developers can easily extend this component for other verification modes (Azure MFA, RSA,…) with the <font color="#008000">IExternalProvider, IExternalOTPProvider (deprecated), ISecretKeyManager</font><font color="#000000"> interfaces</font></li>
-    <li>Comming full support for ADFS 2019 themes, and biometric authentication (WebAuthN)</li>
+    <li>Full support for ADFS 2019 themes</li>
+    <li>Biometric authentication (WebAuthN) for version 2.5</li>
 </ul>
 <h2>Important Remarks</h2>
 <ul>
