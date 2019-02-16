@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-﻿# Multi-Factor Authentication for ADFS 2012r2/2016/2019
-=======
 # Multi-Factor Authentication for ADFS 2012r2/2016/2019
->>>>>>> 64099a8a3b1768c406f8c1f612abc0db0b80ee07
 
 This project can help you to implement multi-factor authentication without requiring any additional provider.
 
