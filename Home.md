@@ -1,5 +1,4 @@
-# Multi-Factor Authentication for ADFS 2012r2/2016/2019
-___
+﻿# Multi-Factor Authentication for ADFS 2012r2/2016/2019
 
 This project can help you to implement multi-factor authentication without requiring any additional provider.
 
@@ -16,14 +15,11 @@ This extension, allow to use second factor with secondary email code transmissio
 This extension works with Active Directory or an SQL Server Database for storing secret keys.
 
 ## Installation & Documentation
-___
 * <https://github.com/neos-sdi/adfsmfa/wiki/Documentation>
 ## Downloads
-___
 * <https://github.com/neos-sdi/adfsmfa/releases>
 
 ## Neos-Sdi
-___
 Neos-SDI is a global business and technology consulting firm that leads organizations toward innovative growth faster through the identification, application and support of inspired technology solutions. By leveraging our unique methodologies, we are able to help our clients envision the unique ways technology can be successfully applied to their business. Our envisioning sessions are intended to inspire the use of technology in differentiated ways in order to optimize our client's potential for growth. Founded in Paris in 2001, the source of Neos-SDI’s success is attributed to over 150 certified consultants, and 14 gold and two silver Microsoft Partner competencies; making Neos-SDI one of the top 10 Microsoft Partners worldwide.
 
 Feel free to follow our projects on github
@@ -32,7 +28,6 @@ Multi-Factor Authentication for ADFS (this one) : <https://github.com/neos-sdi/a
 
 SharePoint Identity Service Application (Claim Provider for SharePoint 2013/2016) : <https://github.com/neos-sdi/spidentityservice>
 ## Features
-___
 * Localized UI French/English/Spanish
 * Run with ADFS 2012 R2, 2016 and 2019
 * Enable self-registration
@@ -52,7 +47,6 @@ ___
 * Biometric authentication (WebAuthN) for version 2.5
 
 ## Remarks
-___
 * Due to security, solution must be signed in Visual Studio with a certificate .pfx
 * You must deploy the solution on each of your ADFS servers, not on Proxy Servers.
 * To work with ADDS, the ADFS Service account must have read and write to users properties.
