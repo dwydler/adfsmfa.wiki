@@ -19,7 +19,7 @@ This extension works with Active Directory or an SQL Server Database for storing
 ## Downloads
 * <https://github.com/neos-sdi/adfsmfa/releases>
 
-## Neos-Sdi
+
 
 ![Neos Logo](logo.png)
 
