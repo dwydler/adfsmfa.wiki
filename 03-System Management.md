@@ -1,6 +1,6 @@
 # System Management
 When component is registered, you can manage Services with PowerShell or MMC Console.
-Some PowerShell Cmdlet are only runnin on primary servers, and MMC is limited to manage users on secondary servers
+Some PowerShell Cmdlet are only running on primary servers, and MMC is limited to manage users on secondary servers
 
 ## Enable or Disable MFA
 >+ Log on the a primary ADFS server  as administrator
