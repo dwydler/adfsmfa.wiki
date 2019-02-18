@@ -1,0 +1,58 @@
+# Managing Data Storage
+During the initial configuration of the component, there is a very important configuration parameter to take into account: UseActiveDirectory.
+You can decide whether to store users' MFA metadata in ADDS attributes or to use SQLServer as a repository.
+Below are a few items that can help you choose.
+The default is to use ADDS as repository
+
+## Choosing between ADDS mode and SQL Mode
+Servers|ADDS|ADDS Comments|SQL|SQL Comments
+:---|:---:|:---|:---:|:---
+**Single ADFS Server**|Yes|**Pro**<br><br>Most simple configuration.<br><br>No need of external platform.<br><br>Data is replicated against All DCs<br><br>Can work with any ADDS Schema version<br><br>**Cons**<br><br>Data replication can take some time<br><br>Not a good practice to write on AD :smiley:<br><br>Default config require ADDS Schema 2012|Maybe|**Pro**<br><br>Easy to share data with other applications<br><br>No replication of data needed<br><br>Must be used with “AdfsLocalClaimsProviderTrust” and <br>“AdfsLdapServerConnection” ADFS 2016<br><br>Can use Windows Internal Database if only<br>ONE ADFS server<br><br>**Cons**<br><br>Need of additional platform (SQL-Server).<br><br>No replication of data, need backup strategy.<br><br>Management is let to DBAs, not to security admins.
+**Multiple ADFS Servers**|Yes|**Pro**<br><br>Most simple configuration.<br><br>No need of external platform.<br><br>Data is replicated against All DCs<br><br>Can work with any ADDS Schema version<br><br>**Cons**<br><br>Data replication can take some time<br><br>Not a good practice to write on AD :smiley:<br><br>Default config require ADDS Schema 2012|Yes|**Pro**<br><br>Easy to share data with other applications<br><br>No replication of data needed<br><br>Must be used with “AdfsLocalClaimsProviderTrust” and <br>“AdfsLdapServerConnection” ADFS 2016<br><br>Can use Windows Internal Database if only<br>ONE ADFS server<br><br>**Cons**<br><br>Need of additional platform (SQL-Server).<br><br>No replication of data, need backup strategy.<br><br>Management is let to DBAs, not to security admins.<br><br>Depending of your network configuration (DMZ or other) access to SQL instance must be granted and secured.
+**I want to use RSA security options**|Yes|It's a feature|Yes|It's a feature
+**I want to use CUSTOM RSA security options**|Yes|**Pro**<br><br>It's a feature<br><br>**Cons**<br><br>Require additional configuration (New-MFASecretKeysDatabase)<br><br>Require a full SQLServer Server for storage|Yes|**Pro**<br><br>It's a feature<br><br>**Cons**<br><br>Require additional configuration (New-MFASecretKeysDatabase)<br><br>Require a full SQLServer Server for storage
+**Can I use AdfsLocalClaimsProviderTrust to authenticate users stored in LDAP server and use MFA**|No|ADFS requirements by design.<br><br>We cannot store users metadata in external LDAP server.|Yes|LDAP users can be registered with MFA when using SQL Mode
+## Configuring ADDS Mode
+If you have choose to use ADDS, you must verify or modify your ADDS config.
+
+To view your configuration you must use PowerShell applets or the MMC.
+>+ Log on the a primary ADFS server  as administrator
+>+ Launch a new PowerShell session as administrator
+>+ type **get-help Get-MFAConfigADDS –detailed** to get information.
+>+ type **get-help Set-MFAConfigADDS –detailed** to get information.
+>+ Enter your command>
+>```
+>Get-MFAConfigADDS
+>```
+>```
+> $c = Get-MFAConfigADDS
+>...
+>Set-MFAConfigADDS -Config $c
+>```
+## Properties Description
+Property|Value|Comments
+:---|:---:|:---
+**Account**|empty (optional)|All request to ADDS are made under ADFS Service Account.<br>If you have authentication problems, you can specific the account you want to use to access ADDS forest.<br>domain\account is the required format or managed account domain\account$
+**Password**|empty (optional)|Password used with custom account
+**DomainAddress**|empty (optional)|domain address in LDAP format -> mydomain.com
+**KeyAttribute**|msDS-cloudExtensionAttribute10|Attribute used to store the user key (RNG, RSA)
+**MailAttribute**|msDS-cloudExtensionAttribute11|Attribute used to store personal email address<br>Can be a multivalued property
+**PhoneAttribute**|msDS-cloudExtensionAttribute12|Attribute used to store mobile phone number<br>Can be a multivalued property
+**MethodAttribute**|msDS-cloudExtensionAttribute13|Attribute used to store user’s preferred method for MFA (Code, Mail, SMS, Azure, Choose)
+**PinAttribute**|msDS-cloudExtensionAttribute15|Pin code for user
+**EnabledAttribute**|msDS-cloudExtensionAttribute18|Boolean, specify if the user account for MFA is enabled. Access would be allowed depending of the Policy Template you choose.
+**MaxRows**|10000|Maximum rows per ldap query
+### Sample
+>```
+>$c = Get-MFAConfigADDS
+>
+>$c.MailAttribute = "otherMailbox"
+>
+>Set-MFAConfigADDS -Config $c
+>```
+## Configuring ADDS Mode with MMC
+>+ Log on the a primary ADFS server  as administrator
+>+ Launch MMC snappin
+
+![MMC ADDS](ADDSConfig.png)
+  

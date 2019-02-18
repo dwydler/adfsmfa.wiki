@@ -23,7 +23,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 List of all prperties you can access using **Get-MFAConfig** and update with **Set-MFAConfig**
 
 Properties|Values |Comments
---------|------|--------
+:--------|:------:|:--------
 **DeliveryWindow**|300|An OTP code change every 30 seconds, no network transmission occurs, it’s computed. but for external systems we rely on the transmission of the data like email providers or SMS gateways, the time to distribute the access code to the user is not guaranteed. DeliveryWindow is the maximun time allowed for submitting the OTP Code. this value is in seconds 300 (5 minutes)
 **MaxRetries**|3|Maximum number of code errors befor rejecting the connection
 **PinLength**|4|PIN length wehen using pin (activation on each provider)
@@ -64,7 +64,7 @@ Properties|Values |Comments
 Description of the different policies for User Activation.
 
 Policy|Values |Comments
---------|------|--------
+:--------|:------|:--------
 **Free**|**BypassDisabled**<br>**BypassUnRegistered**<br>AllowManageOptions<br> AllowChangePassword<br>AllowEnrollment|- Access is allowed if MFA account is disabled<br>- Access is allowed if user is not registered<br>- User can manage password and options (after successful MFA process)<br>- User can use Wizards for enrollment<br>- The user must ask administators to activate his MFA account
 **Open**|**BypassDisabled**<br>**AllowUnRegistered**<br>AllowManageOptions<br> AllowChangePassword<br>AllowEnrollment|- Access is allowed if MFA is disabled<br>- Access is allowed if user account is not registered, user is prompted to set his metadata (email, phone,QRCode, ...)<br>- User can manage password and options (after successful MFA process)<br>- User can use Wizards for enrollment
 **Default**|**AllowDisabled**<br>**AllowUnRegistered**<br>AllowManageOptions<br>AllowChangePassword<br>AllowEnrollment|- Access is allowed if MFA is disabled but user is prompted to set his metadata (email, phone,…)<br>- Access is allowed if user account is not registered, but user is prompted to set his metadata (email, phone,…)<br>- User can manage password and options (after successful MFA process)<br>- User can use Wizards for enrollment
