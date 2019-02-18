@@ -35,7 +35,7 @@ This is the configuration you are using, whether it is a first installation or a
 >+ Enter your command
 >#### Create a new default configuration that is using ADDS and RNG 512 bytes for users keys generation.
 >```
->Register-MFASystem –Activate –RestartFarm –Verbose** 
+>Register-MFASystem –Activate –RestartFarm –Verbose
 >```
 >#### Create a new default configuration using ADDS and RSA 2048 bytes for users keys generation. duration of certificate is set to 10 years (default is 5)
 >```
@@ -76,5 +76,3 @@ Once the configuration is set you can Backup your configuration in a xml file an
 >Import-MFAConfiguration -ImportFilePath 'c\temp\config.xml'
 >```
 
->```
->```

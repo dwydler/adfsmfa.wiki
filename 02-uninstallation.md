@@ -20,7 +20,7 @@ You can use this command if you only want to remove a server from your farm
 ## DeActivating Product
 if you want to completely removes adfsmfa for the ADFS configuration. adfsmfa is removed from ADFS’s MFA providers list and configuration is deleted
 >Component unregistration can only be done with a PS Cmdlet **UnRegister-MFASystem**.\
->The unregistration process remove configuration from the ADFS Farm, and optionally backup your actual configuration.\
+>The unregistration process remove configuration from the ADFS Farm, and optionally backup your actual configuration.
 
 ### <ins>Unregister Configuration</ins>
 
