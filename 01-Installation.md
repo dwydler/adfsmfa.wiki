@@ -70,6 +70,8 @@ Once the configuration is set you can Backup your configuration in a xml file an
 >+ type **get-help Import-MFAConfiguration –detailed** to get information.
 >+ Enter your command>
 >```
+>Export-MFAConfiguration -ExportFilePath 'c\temp\config.xml'
+>Import-MFAConfiguration -ImportFilePath 'c\temp\config.xml'
 >```
 
 >```
