@@ -52,12 +52,12 @@ This is the configuration you are using, whether it is a first installation or a
 This operation is required if you have multiple ADFS servers running Windows 2012r2.\
 With that version (2012r2) the different servers are not automatically referenced.\
 For all versions of ADFS (2012r2, 2016, and 2019) you will need to use this command when adding a server to an existing farm.
->+ Log on the ADFS server you want to add to your farm for MFA as administrator
+>+ Log on a primary ADFS server as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Register-MFAComputer –detailed** to get information.
 >+ Enter your command
 >```
->Register-MFAComputer -ServerName yourserver
+>Register-MFAComputer -ServerName servernametoadd
 >```
 >*When you add an ADFS Server to your farm, you must execute Register-MFACompter to add this computer to the MFA servers list (used by notification system).*\
 >*This operation is also needed if your ADFS farm servers are 2012 R2, for 2016 Register-MFASystem can do the job without need to register the computer with Register-MFAComputer*
