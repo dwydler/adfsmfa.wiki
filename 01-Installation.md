@@ -41,6 +41,7 @@ This is the configuration you are using, whether it is a first installation or a
 >```
 >Register-MFASystem –Activate –RestartFarm –KeyFormat RSA –RSACertificatDuration 10 –Verbose
 >```
+>*This configuration (RSA) require additional configuration if you have multiple ADFS servers in your Farm. You must export the generated certificate with the private key (.pfx), and install it on all others ADFS Servers. On export , when asked let the password blank*
 >#### Create a new default configuration using ADDS and RSA 2048 bytes for users keys generation, one key for each user. duration of certificate is set to 2 years (default is 5)
 >```
 >Register-MFASystem –Activate –RestartFarm –KeyFormat CUSTOM –RSACertificatDuration 2 –Verbose

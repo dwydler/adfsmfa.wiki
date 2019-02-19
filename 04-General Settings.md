@@ -71,3 +71,28 @@ Policy|Values |Comments
 **Managed**|**BypassDisabled**<br>AllowChangePassword<br>**AllowProvideInformations**<br>**AdministrativeMode**|- Access is allowed if MFA is disabled<br>- Access is allowed if user account is not registered, but user is prompted for sending activation request to administrators by email, metadata validation is made by admins<br>- User can manage his password (after successful MFA process)
 **Strict**|**AllowProvideInformations**<br>**AdministrativeMode**|- Access not allowed, if MFA account is not registered or not enabled. the user is prompted for sending activation request to administrators by email
 **Administrative**|**BypassUnRegistered**<br>**AdministrativeMode**|- Access not allowed, if MFA account is not registered or not enabled. the user must contact administrators to gain access.
+
+## Changing Web UI Themes
+ADFS 2019 introduced the management of several types of user interfaces, aka: Modern Logon UI.\
+A centered interface and a centered / paginated interface.\
+adfsmfa supports these new visual types.
+Paginated mode is required in ADFS 2019 to position MFA prodivers as first authentication factor (passwordless)\
+To switch from the classic interface (2012r2/2016/2019) to the new interface (2019) please respect the following.
+
+>+ Log on the a primary ADFS server  as administrator
+>+ Launch a new PowerShell session as administrator
+>+ type **get-help Set-MFAThemeMode –detailed** to get information.
+>+ Enter your command>
+>```
+># Set UI to Default (2012r2/2016/2019)
+>Set-MFAThemeMode -UIKind Default -Theme MyTheme
+>```
+>```
+># Set UI to Default219 Centred UI (2019)
+>Set-MFAThemeMode -UIKind Default2019 -Theme MyTheme2019
+>```
+>```
+># Set UI to Paginated 2019 (2019)
+>Set-MFAThemeMode -UIKind Default2019 -Theme MyTheme2019 -Paginated
+>```
+*Changing UI Themes is only available with PowerShell Cmdlet*
