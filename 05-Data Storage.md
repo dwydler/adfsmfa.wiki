@@ -63,13 +63,14 @@ To Use SQL Mode, you must create a SQL Database on a full SQL Server instance (s
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Get-MFAConfigSQL –detailed** to get information.
 >+ type **get-help Set-MFAConfigSQL –detailed** to get information.
->+ type **New-MFADatabase -detailed** to get information
+>+ type **get-help New-MFADatabase -detailed** to get information
 >+ Enter your commands>
 >```powershell
 >Get-MFAConfigSQL
 >```
 >```powershell
-> $c = Get-MFAConfigSQL
+>$c = Get-MFAConfigSQL
+>...
 >Set-MFAConfigSQL -Config $c
 >```
 ### Properties Description
@@ -99,7 +100,7 @@ Property|Value|Comments
 The account under witch you run **New-MFADatabase** Cmdlet must have the SQLServer dbcreator role.
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
->+ type **New-MFADatabase -detailed** to get information
+>+ type **get-help New-MFADatabase -detailed** to get information
 >+ Enter your commands>
 >```powershell
 ># Using an SQL account for connecting to the MFA Database
@@ -133,4 +134,5 @@ The account under witch you run **New-MFADatabase** Cmdlet must have the SQLServ
 >New-MFADatabase -ServerName SQLServer\Instance -DatabaseName MFADatabase
 >                 -UserName Domain\ADFSManagedAccount$ -Encrypted
 >```
-
+*After creating a MFA Database with encryption, you must export the new certificate with the private key (.pfx), password is blank
+And you must deploy this cert on all others ADFS servers*
