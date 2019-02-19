@@ -10,10 +10,10 @@ To view your configuration you must use PowerShell applets or the MMC.
 >+ type **get-help Get-MFAConfig –detailed** to get information.
 >+ type **get-help Set-MFAConfig –detailed** to get information.
 >+ Enter your command>
->```
+>```powershell
 >Get-MFAConfig
 >```
->```
+>```powershell
 > $c = Get-MFAConfig
 >...
 >Set-MFAConfig -Config $c
@@ -40,16 +40,13 @@ Properties|Values |Comments
 **AdvertisingDays**|1-31|When users are prompted to register their account for MFA.Specifies the range of days during which a callback is imposed
 
 ### Some Samples
->```
+>```powershell
 >$c = Get-MFAConfig
->
 >$c.UseActiveDirectory = $false    # Switching to SQL Mode
->
 >$c.AdvertisingDays.FirstDay = 5
 >$c.AdvertisingDays.LastDay = 10
->
-> $c.UserFeatures = ([MFA.PSUserFeaturesOptions]::AdministrativeMode -bxor [MFA.PSUserFeaturesOptions]::AllowEnrollment)
->
+> $c.UserFeatures = ([MFA.PSUserFeaturesOptions]::AdministrativeMode -bxor 
+>                    [MFA.PSUserFeaturesOptions]::AllowEnrollment)
 >Set-MFAConfig -Config $c
 >```
 
@@ -83,15 +80,15 @@ To switch from the classic interface (2012r2/2016/2019) to the new interface (20
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Set-MFAThemeMode –detailed** to get information.
 >+ Enter your command>
->```
+>```powershell
 ># Set UI to Default (2012r2/2016/2019)
 >Set-MFAThemeMode -UIKind Default -Theme MyTheme
 >```
->```
+>```powershell
 ># Set UI to Default219 Centred UI (2019)
 >Set-MFAThemeMode -UIKind Default2019 -Theme MyTheme2019
 >```
->```
+>```powershell
 ># Set UI to Paginated 2019 (2019)
 >Set-MFAThemeMode -UIKind Default2019 -Theme MyTheme2019 -Paginated
 >```

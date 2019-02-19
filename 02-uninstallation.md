@@ -11,7 +11,7 @@ You can use this command if you only want to remove a server from your farm
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help UnRegister-MFAComputer –detailed** to get information.
 >+ Enter your command
->```
+>```powershell
 >UnRegister-MFAComputer -ServerName yourserver
 >```
 >*Notifications are used to sync configuration changes without restarting ADFS instances. for example, if you change the password in SMTP configuration, this modification is “live” updated on all servers in the MFA list.*
@@ -30,11 +30,11 @@ Removes adfsmfa from your ADFS Farm.
 >+ type **get-help UnRegister-MFASystem –detailed** to get information.
 >+ Enter your command
 >#### UnRegister MFA System.
->```
+>```powershell
 >UnRegister-MFASystem
 >```
 >#### Unregister MFA System, save prior configuration in a xml file and restart the ADFS farm services
->```
+>```powershell
 >UnRegister-MFASystem -RestartFarm -BackupFilePath c:\temp\myconfig.xml
 >```
 ### <ins>Uninstall Binaries</ins>

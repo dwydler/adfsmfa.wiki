@@ -21,15 +21,15 @@ To view your configuration you must use PowerShell applets or the MMC.
 >+ type **get-help Get-MFAConfigADDS –detailed** to get information.
 >+ type **get-help Set-MFAConfigADDS –detailed** to get information.
 >+ Enter your command>
->```
+>```powershell
 >Get-MFAConfigADDS
 >```
->```
+>```powershell
 > $c = Get-MFAConfigADDS
 >...
 >Set-MFAConfigADDS -Config $c
 >```
-## Properties Description
+### Properties Description
 Property|Value|Comments
 :---|:---:|:---
 **Account**|empty (optional)|All request to ADDS are made under ADFS Service Account.<br>If you have authentication problems, you can specific the account you want to use to access ADDS forest.<br>domain\account is the required format or managed account domain\account$
@@ -43,14 +43,12 @@ Property|Value|Comments
 **EnabledAttribute**|msDS-cloudExtensionAttribute18|Boolean, specify if the user account for MFA is enabled. Access would be allowed depending of the Policy Template you choose.
 **MaxRows**|10000|Maximum rows per ldap query
 ### Sample
->```
+>```powershell
 >$c = Get-MFAConfigADDS
->
 >$c.MailAttribute = "otherMailbox"
->
 >Set-MFAConfigADDS -Config $c
 >```
-## Configuring ADDS Mode with MMC
+### Configuring ADDS Mode with MMC
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
@@ -59,9 +57,80 @@ Property|Value|Comments
 ## Configuring SQL Mode
 If you have choose to use SQL, you must verify or modify your SQL config.
 
-To view your configuration you must use PowerShell applets or the MMC.
+To view your configuration you must use PowerShell applets or the MMC.\
+To Use SQL Mode, you must create a SQL Database on a full SQL Server instance (standard or Enterprise)
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Get-MFAConfigSQL –detailed** to get information.
 >+ type **get-help Set-MFAConfigSQL –detailed** to get information.
->+ Enter your command>
+>+ type **New-MFADatabase -detailed** to get information
+>+ Enter your commands>
+>```powershell
+>Get-MFAConfigSQL
+>```
+>```powershell
+> $c = Get-MFAConfigSQL
+>Set-MFAConfigSQL -Config $c
+>```
+### Properties Description
+Property|Value|Comments
+:---|:---:|:---
+**ConnectionString**| |SQL Server connection string used to connect to the MFA Database created with New-MFADatabase<br>You can use any instance and SQL version must be 2008r2 and Up
+**MaxRows**|10000|Maximum rows per SQL query
+*SQL Server 2016 Always encrypted columns*
+**IsAlwaysEncrypted**|False|Database columns (SecretKey, Email, Phone number, PIN) are encrypted by SQL Server
+**CertificateValidity**|5|Certificate duration valididy (default 5 years)
+**ThumbPrint**|specific|Certificate thumprint (Must be Deployed on all ADFS Servers)
+**CertReuse**|False|Used if you reuse an existing certificate for SQL Encryption
+**KeyName**|adfsmfa|Encryption KeyName (default: adfsmfa)
+### Sample
+>```powershell
+>$c = Get-MFAConfigSQL
+>$c.ConnectionString =  "Persist Security Info=False;Integrated Security=SSPI;
+>                         Initial Catalog=MFADatabase;Data Source=sqlserver\instance"
+>Set-MFAConfigSQL -Config $c
+>```
+### Configuring SQL Mode with MMC
+>+ Log on the a primary ADFS server  as administrator
+>+ Launch MMC snappin
+
+![MMC SQL](SQLConfig.png)
+### Creating MFA SQL Database with PowerShell
+The account under witch you run **New-MFADatabase** Cmdlet must have the SQLServer dbcreator role.
+>+ Log on the a primary ADFS server  as administrator
+>+ Launch a new PowerShell session as administrator
+>+ type **New-MFADatabase -detailed** to get information
+>+ Enter your commands>
+>```powershell
+># Using an SQL account for connecting to the MFA Database
+>New-MFADatabase -ServerName SQLServer\Instance -DatabaseName MFADatabase 
+>                  -UserName sqlaccount -Password pwd
+>```
+>```powershell
+># Using a domain account for connection to the MFA Database
+>New-MFADatabase -ServerName SQLServer\Instance -DatabaseName MFADatabase 
+>                  -UserName Domain\ADFSaccount
+>```
+>```powershell
+># Using ADFS managed account for connecting to the new MFA Database
+>New-MFADatabase -ServerName SQLServer\Instance -DatabaseName MFADatabase
+>                 -UserName Domain\ADFSManagedAccount$
+>```
+>
+>Creating a MFA Database with **Always Encrypted Columns** (SQLServer 2016+)
+>```powershell
+># Using an SQL account for connecting to the MFA Database
+>New-MFADatabase -ServerName SQLServer\Instance -DatabaseName MFADatabase 
+>                  -UserName sqlaccount -Password pwd -Encrypted
+>```
+>```powershell
+># Using a domain account for connection to the MFA Database
+>New-MFADatabase -ServerName SQLServer\Instance -DatabaseName MFADatabase 
+>                  -UserName Domain\ADFSaccount -Encrypted
+>```
+>```powershell
+># Using ADFS managed account for connecting to the new MFA Database
+>New-MFADatabase -ServerName SQLServer\Instance -DatabaseName MFADatabase
+>                 -UserName Domain\ADFSManagedAccount$ -Encrypted
+>```
+

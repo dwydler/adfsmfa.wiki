@@ -34,16 +34,16 @@ This is the configuration you are using, whether it is a first installation or a
 >+ type **get-help Register-MFASystem –detailed** to get information.
 >+ Enter your command
 >#### Create a new default configuration that is using ADDS and RNG 512 bytes for users keys generation.
->```
+>```powershell
 >Register-MFASystem –Activate –RestartFarm –Verbose
 >```
 >#### Create a new default configuration using ADDS and RSA 2048 bytes for users keys generation. duration of certificate is set to 10 years (default is 5)
->```
+>```powershell
 >Register-MFASystem –Activate –RestartFarm –KeyFormat RSA –RSACertificatDuration 10 –Verbose
 >```
 >*This configuration (RSA) require additional configuration if you have multiple ADFS servers in your Farm. You must export the generated certificate with the private key (.pfx), and install it on all others ADFS Servers. On export , when asked let the password blank*
 >#### Create a new default configuration using ADDS and RSA 2048 bytes for users keys generation, one key for each user. duration of certificate is set to 2 years (default is 5)
->```
+>```powershell
 >Register-MFASystem –Activate –RestartFarm –KeyFormat CUSTOM –RSACertificatDuration 2 –Verbose
 >```
 >*This configuration (CUSTOM) require additional configuration, a custom database for storing al users keys and certificates (see New-MFASecretKeysDatabase)*
@@ -57,7 +57,7 @@ For all versions of ADFS (2012r2, 2016, and 2019) you will need to use this comm
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Register-MFAComputer –detailed** to get information.
 >+ Enter your command
->```
+>```powershell
 >Register-MFAComputer -ServerName servernametoadd
 >```
 >*When you add an ADFS Server to your farm, you must execute Register-MFACompter to add this computer to the MFA servers list (used by notification system).*\
@@ -70,10 +70,9 @@ Once the configuration is set you can Backup your configuration in a xml file an
 >+ type **get-help Export-MFAConfiguration –detailed** to get information.
 >+ type **get-help Import-MFAConfiguration –detailed** to get information.
 >+ Enter your command>
->```
+>```powershell
 >Export-MFAConfiguration -ExportFilePath 'c\temp\config.xml'
 >```
->```
+>```powershell
 >Import-MFAConfiguration -ImportFilePath 'c\temp\config.xml'
 >```
-
