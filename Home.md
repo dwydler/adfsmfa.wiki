@@ -14,8 +14,8 @@ ___
 * <https://github.com/neos-sdi/adfsmfa/releases>
 ___
 ## Installation & Documentation
-* [Installation](01-Installation.md)
-* [UnInstallation](02-UnInstallation.md)
+* [Installation](01-Installation)
+* [UnInstallation](02-UnInstallation)
 * [System Configuration and management](03-System%20Management.md)
 * [General Settings management](04-General%20Settings.md)
 * [Storage management](05-Data%20Storage.md)
