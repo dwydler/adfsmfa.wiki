@@ -13,7 +13,7 @@ ___
 * [MFA Providers](06-MFA%20Providers)
   * [OTP Provider](06A-MFA%20TOTP%20Provider)
   * [Email Provider](06B-MFA%20Email%20Provider)
-  * [External Provider](06C-MFA%20External20Provider)
+  * [External Provider](06C-MFA%20External%20Provider)
   * [Microsoft Azure Provider](06D-MFA%20Azure%20Provider)
 * [Users management](07-Users%20Management)
 * [PowerShell Commands](08-PowerShell%20Commands)
@@ -22,7 +22,7 @@ ___
 * [Localizing Web UI](09-Localization)
 * [Building an External Provider](10-DEV%20External%20Provider)
 * [Building a Custom Provider](11-DEV%20Custom%20Provider)
-* [Building a Custom Keys manager](12-DEV%20Custom%Keys%20Manager)
+* [Building a Custom Keys manager](12-DEV%20Custom%20Keys%20Manager)
 ___
 ![Neos Logo](logo.png)
 ## neos-sdi
