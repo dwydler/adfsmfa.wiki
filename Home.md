@@ -1,14 +1,5 @@
 # Multi-Factor Authentication for ADFS 2012r2/2016/2019
-
-This project can help you to implement multi-factor authentication without requiring any additional provider.
-
-You can download a fully functional solution or modify the source code to build your own solution.
-
-MFA helps secure user sign-ins for on-premise or cloud services beyond just a single password. With MFA, users are required to enter a confirmation code, which is send to their phones, email account or via an authenticator application (Microsoft authentication, Google Authentication) after correctly entering their passwords.
-
-**What I Know (password) and What I Hold (device) are the keys of MFA.**
-
-For example, if you user password is compromised by a hacker, he can’t activate your application (business email) because **You have** the code that can grant access to the app.
+**What I Know** (password) and **What I Hold** (device) are the keys of MFA.
 ___
 ## Downloads
 * <https://github.com/neos-sdi/adfsmfa/releases>
@@ -16,22 +7,22 @@ ___
 ## Installation & Documentation
 * [Installation](01-Installation)
 * [UnInstallation](02-UnInstallation)
-* [System Configuration and management](03-System%20Management.md)
-* [General Settings management](04-General%20Settings.md)
-* [Storage management](05-Data%20Storage.md)
-* [MFA Providers](06-MFA%20Providers.md)
-  * [OTP Provider](06A-MFA%20TOTP%20Provider.md)
-  * [Email Provider](06B-MFA%20Email%20Provider.md)
-  * [External Provider](06C-MFA%20External20Provider.md)
-  * [Microsoft Azure Provider](06D-MFA%20Azure%20Provider.md)
-* [Users management](07-Users%20Management.md)
-* [PowerShell Commands](08-PowerShell%20Commands.md)
+* [System Configuration and management](03-System%20Management)
+* [General Settings management](04-General%20Settings)
+* [Storage management](05-Data%20Storage)
+* [MFA Providers](06-MFA%20Providers)
+  * [OTP Provider](06A-MFA%20TOTP%20Provider)
+  * [Email Provider](06B-MFA%20Email%20Provider)
+  * [External Provider](06C-MFA%20External20Provider)
+  * [Microsoft Azure Provider](06D-MFA%20Azure%20Provider)
+* [Users management](07-Users%20Management)
+* [PowerShell Commands](08-PowerShell%20Commands)
 
 ## Development
-* [Localizing Web UI](09-Localization.md)
-* [Building an External Provider](10-DEV%20External%20Provider.md)
-* [Building a Custom Provider](11-DEV%20Custom%20Provider.md)
-* [Building a Custom Keys manager](12-DEV%20Custom%Keys%20Manager.md)
+* [Localizing Web UI](09-Localization)
+* [Building an External Provider](10-DEV%20External%20Provider)
+* [Building a Custom Provider](11-DEV%20Custom%20Provider)
+* [Building a Custom Keys manager](12-DEV%20Custom%Keys%20Manager)
 ___
 ![Neos Logo](logo.png)
 ## neos-sdi
