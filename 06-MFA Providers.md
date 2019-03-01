@@ -9,7 +9,7 @@ In this version 2.3, you can replace all default Providers with your own impleme
 
 ## MFA Providers Types
 + **Code**
->Default provider for OTP (One Time Password) as defined in rfc4226 and rfc6238 par IETF\
+>Default provider for OTP (One Time Password) as defined by IETF in rfc4226 and rfc6238\
 ><https://tools.ietf.org/html/rfc6238>\
 >Key size range are from 128 bits to 2048 bits, and Hash mode ranges are from SHA1 to SHA512
 >
@@ -32,7 +32,7 @@ In this version 2.3, you can replace all default Providers with your own impleme
 >\
 >We provide several examples, and most importantly, we have already implemented for our customers several specific extensions such as SMS and Hardware tokens appliances gateways.\
 >\
->Some Stargazers like @K-Korn have implemented these features.\
+>Some Stargazers like <b>@k-korn</b> have implemented these features.\
 >\
 >Examples are provided to you, certainly they must be improved ...\
 >\

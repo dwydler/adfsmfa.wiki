@@ -32,13 +32,14 @@ To view your configuration you must use PowerShell applets or the MMC.
 ### Properties Description
 Property|Value|Comments
 :---|:---:|:---
-**Account**|empty (optional)|All request to ADDS are made under ADFS Service Account.<br>If you have authentication problems, you can specific the account you want to use to access ADDS forest.<br>domain\account is the required format or managed account domain\account$
-**Password**|empty (optional)|Password used with custom account
+**Account**|empty (optional)|All request to ADDS are made under ADFS Service Account.<br>If you have authentication problems, you can specific the account you want to use to access ADDS forest.<br><b>domain\account</b> is the required format or managed account <b>domain\account$</b>
+**Password**|empty (optional)|Password used with account
 **DomainAddress**|empty (optional)|domain address in LDAP format -> mydomain.com
-**KeyAttribute**|msDS-cloudExtensionAttribute10|Attribute used to store the user key (RNG, RSA)
-**MailAttribute**|msDS-cloudExtensionAttribute11|Attribute used to store personal email address<br>Can be a multivalued property
-**PhoneAttribute**|msDS-cloudExtensionAttribute12|Attribute used to store mobile phone number<br>Can be a multivalued property
-**MethodAttribute**|msDS-cloudExtensionAttribute13|Attribute used to store user’s preferred method for MFA (Code, Mail, SMS, Azure, Choose)
+**KeyAttribute**|msDS-cloudExtensionAttribute10|Attribute used to store the user key (RNG, RSA)<br><b>Can be a multivalued property</b>
+**MailAttribute**|msDS-cloudExtensionAttribute11|Attribute used to store personal email address<br><b>Can be a multivalued property</b>
+**PhoneAttribute**|msDS-cloudExtensionAttribute12|Attribute used to store mobile phone number<br><b>Can be a multivalued property</b>
+**MethodAttribute**|msDS-cloudExtensionAttribute13|Attribute used to store user’s method for MFA (Code, Mail, SMS, Azure, Choose)
+**OverrideMethodAttribute**|msDS-cloudExtensionAttribute14|Attribute used to store user’s specific method for MFA (Code, Mail, SMS, Azure, Choose)
 **PinAttribute**|msDS-cloudExtensionAttribute15|Pin code for user
 **EnabledAttribute**|msDS-cloudExtensionAttribute18|Boolean, specify if the user account for MFA is enabled. Access would be allowed depending of the Policy Template you choose.
 **MaxRows**|10000|Maximum rows per ldap query
