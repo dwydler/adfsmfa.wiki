@@ -46,7 +46,8 @@ Property|Value|Comments
 ### Example
 >```powershell
 >$c = Get-MFAProvider -ProviderType code
->c$.WizardOptions = ([MFA.PSOTPWizardOptions]::NoAuthyAuthenticator -bxor [MFA.PSOTPWizardOptions]::NoGoogleAuthenticator)
+>c$.WizardOptions = ([MFA.PSOTPWizardOptions]::NoAuthyAuthenticator
+>               -bxor [MFA.PSOTPWizardOptions]::NoGoogleAuthenticator)
 >c$.Algorithm = [MFA.PSHashMode]::SHA512
 >Set-MFAProvider -ProviderType code -Data $c
 >```
