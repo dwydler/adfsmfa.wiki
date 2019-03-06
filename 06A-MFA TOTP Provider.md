@@ -151,33 +151,34 @@ If using Encrypted Columns
 >+ Enter your command>
 >```powershell
 ># Using an SQL account for connecting to the MFA Keys Database
->New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDatabase
+>New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
 >        -UserName sqlaccount -Password pass
 >
 ># Using a domain account for connection to the MFA Keys Database
->New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDatabase
+>New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
 >        -UserName Domain\ADFSaccount
 >
 ># Using ADFS managed account for connecting to the new MFA Keys Database
->New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDatabase
+>New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
 >         -UserName Domain\ADFSManagedAccount$
 >```
 >Creating a MFA Database with **Always Encrypted Columns** (SQLServer 2016+)
 >```powershell
 ># Using an SQL account for connecting to the MFA Keys Database
->New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDatabase
+>New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
 >        -UserName Domain\ADFSaccount -Encrypted
 >
 ># Using a domain account for connection to the MFA Keys Database
->New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDatabase
+>New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
 >        -UserName Domain\ADFSaccount -Encrypted -EncryptedKeyName mykey
 >
-># Using ADFS managed account for connecting to the new MFA Keys Database, and other several switchs
->New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDatabase
->        -UserName Domain\ADFSManagedAccount$ -Encrypted -ReuseCertificate -ThumPrint  0123456789ABCDEF...
->New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDatabase
->         -UserName Domain\ADFSManagedAccount$ -Encrypted -ReuseCertificate -ThumPrint  0123456789ABCDEF... 
->         -EncryptedKeyName mykey
+># Using ADFS managed account for connecting to the new MFA Keys Database
+>New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
+>        -UserName Domain\ADFSManagedAccount$ -Encrypted -ReuseCertificate
+>        -ThumPrint  0123456789ABCDEF...
+>New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
+>         -UserName Domain\ADFSManagedAccount$ -Encrypted -ReuseCertificate
+>         -ThumPrint  0123456789ABCDEF... -EncryptedKeyName mykey
 ## Managing MFA OTP Provider with MMC
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
