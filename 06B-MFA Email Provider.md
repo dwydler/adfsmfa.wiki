@@ -1,1 +1,95 @@
 # MFA Email Provider
+The Email Provider is used to transmit an ephemeral code calculated by the algorithm RNG (Random Number Generator).\
+In order for users to access the transmitted email, the email account must not be subject to the use of the MFA.\
+That's why we will talk about personal email address.
+\
+Once the code is sent by email, the user will have 300 seconds (5 minutes) to enter this code on the ADFS page.\
+The delay can be set in the general parameters of the MFA
+## Managing MFA SMTP Provider
+You can view or modify your Provider configuration.
+
+To view your configuration you must use PowerShell applets or the MMC.
+>+ Log on the a primary ADFS server  as administrator
+>+ Launch a new PowerShell session as administrator
+>+ type **get-help Get-MFAProvider –detailed** to get information.
+>+ type **get-help Set-MFAProvider –detailed** to get information.
+>+ Enter your command>
+>```powershell
+>Get-MFAProvider -ProviderType Email
+>```
+>```powershell
+> $c = Get-MFAProvider -ProviderType Email
+>...
+>Set-MFAProvider -ProviderType Email -Data $c
+>```
+
+## MFA SMTP Provider Properties
+Property|Value|Comments
+:---|:---:|:---
+**Enabled**|True|Does the provider is accessible to users
+**EnrollWizard**|True/False|Does the provider supports Wizards, and Wizard is accessible to users
+**ForceWizard(1)**|Disabled|Values can be **Disabled**, **Enabled**, **Strict**<br>When a user select "I do not have the code". After successfull authentication, if enabled or strict, the user MUST execute the wizard to register all the required properties<br>If **Strict** the user cannot cancel the opération
+**PinRequired**|False|Does MFA require an additional code PIN
+**Company**|string|Name of your company (Contoso Corp),<br>This value will be displayed in the emails transmitted to users
+**From**|string|Sender's email account, must be a real account<br>Samples : admin@contoso.com, noreply@contoso.com, secure@contoso.com
+**Host**|string|Your email server hostname or IP<br>Sample : smtp.office365.com
+**Port**|int|Your email server port<br>Sample : 587
+**UseSSL**|True/False|Does your email server use secure connection
+**UserName**|string|Account used to connect and send message from your email server
+**Password**|string|Password user with the account
+**Anonymous**|False|If true no need to specify UserName and Password
+**BlockedDomains(1)(2)**|object|List of domains not allowed for users<br>Sample : your company domain or exotics domains
+**MailOTP(1)(3)**|object|Optional template for email sending TOTP code
+**MailInscription(1)(3)**|object|Optional template for email sending inscription request
+**MailSecureKey(1)(3)**|object|Optional template for email sending Secure key
+**FullQualifiedImplementation(1)**|string|If you want to replace default email provider with your own solution, you must specify the Full Qualified replacement class<br>You MUST implement **IExternalProvider** or subclass **BaseExternalProvider** abstract class
+**Parameters(1)**|string|Configuration parameters passed to the component
+
+(1) Only available with PowerShell\
+(2) See blocking domains\
+(3) See replacing default emails\
+### Example
+>```powershell
+>$c = Get-MFAProvider -ProviderType Email
+>c$.Host = "smtp.office365.com"
+>c$.Port = 587
+>c$.UseSSL = $True
+>c$.From = "noreply@contoso.com
+>c$.Company = "contoso corp"
+>Set-MFAProvider -ProviderType Email -Data $c
+>```
+## Blocking Domains
+Prohibit domain names specific to users
+>```powershell
+>$c = Get-MFAProvider -ProviderType Email
+>$c.BlockedDomains.AddDomain("contoso.com")
+>$c.BlockedDomains.AddDomain("yahoo.com")
+>$c.BlockedDomains.RemoveDomain("microsoft.com")
+>Set-MFAProvider -ProviderType Email -Data $c
+>```
+## Replacing default emails templates
+You must provide an html file as an email template
+
+**For mail templates you must provide 3 properties**
+ - LCID for localization (1033, 1034, 1036, 3082)
+ - FileName path to html file
+ - Enabled Is the template active
+
+**Your html files must contains placeholders**
+ - {0} Company
+ - {1} User Name
+ - {2} Mail address
+ - {3} Phone number
+ - {4} Preferred MFA method (code, mail sms)
+>```powershell
+>$c = Get-MFAProvider -ProviderType Email
+>$c.$c.MailOTP.AddTemplate(1033, "c:\yourpath\yourtemplate.html", $True)
+>$c.MailOTP.RemoveTemplate(1036)
+>$c.MailOTP.Templates
+>Set-MFAProvider -ProviderType Email -Data $c
+>```
+## Managing MFA SMTP Provider with MMC
+>+ Log on the a primary ADFS server  as administrator
+>+ Launch MMC snappin
+
+![MMC SMTPROV](smtpproviderconfig.png)

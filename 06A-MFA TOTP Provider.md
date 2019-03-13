@@ -38,8 +38,8 @@ Property|Value|Comments
 **TOTPShadows**|2|Number of "historic" codes allowed.<br>Sometimes 30 seconds are not enough for a user, in this case the first code displayed will be accepted for 1 minute and 30 seconds
 **Algorithm**|SHA1|Hash algorythm used to generate the final Key (QRCode or App)<br>**SHA1**, **SHA256**, **SHA384** and **SHA512**.<br>Authy App is supporting all of these hash modes<br>If you use SHA512 for example, the component will try a "downgrade" in case your OTP Application supports only SHA1
 **WizardOptions**|All|**All**, **NoMicrosoftAuthenticator**, **NoGoogleAuthenticator**, **NoAuthyAuthenticator**, **NoGooglSearch**<br> Values must be conbined with **-bxor** with PoweShell
-**FullQualifiedImplementation(1)**|string|If you want to replace default provider with your own solution, you must specify the Full Qualified replacement class<br>This implementation MUST implement **IExternalProvider** or **IExternalOTPProvider** legacy interface
-**Parameters**(1)|string|Configuration parameters passed to the component
+**FullQualifiedImplementation(1)**|string|If you want to replace default provider with your own solution, you must specify the Full Qualified replacement class<br>This implementation MUST implement **IExternalProvider** or subclass **BaseExternalProvider** abstract class
+**Parameters(1)**|string|Configuration parameters passed to the component
 
 (1) Only available with PowerShell
 
@@ -77,7 +77,7 @@ Property|Value|Comments
 **KeySize**|KeySize128|Display Key Size, Key is truncated at the display Key size. usefull for smaller QRCodes<br>**KeySizeDefault**<br>**KeySize512**<br>**KeySize1024**<br>**KeySize2048**<br>**KeySize128**<br>**KeySize256**<br>**KeySize384**
 **CertificateThumbprint**|FFFFF...0123|ThumbPrint of the MFA certificate in **RSA** mode<br>you must run **Install-MFACertificate**<br>The certificate must be deployed on each ADFS Server. passord is blank (by default), we use the public and private key for RSA encryption
 **CertificateValidity**|5|Certificate duration in years used in **RSA** and **CUSTOM** modes
-**ExternalKeyManager**|MFA.PSExternalKeyManager|Properties for CUSTOM mode object using an SQL Database
+**ExternalKeyManager**|object|Properties for CUSTOM mode object using an SQL Database
 ## Using RNG Mode
 **RNG** is the default key generation mode, you can choose the size of your keys (128 to 512 bytes).\
 RNG (Random Number Generator) is a reliable algorithm for generating truly random numbers.\
