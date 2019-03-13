@@ -47,7 +47,7 @@ Property|Value|Comments
 
 (1) Only available with PowerShell\
 (2) See blocking domains\
-(3) See replacing default emails\
+(3) See replacing default emails
 ### Example
 >```powershell
 >$c = Get-MFAProvider -ProviderType Email
