@@ -57,3 +57,9 @@ Property|Value|Comments
 >$c.ThumbPrint = "FFFFF...0123"
 >Set-MFAProvider -ProviderType Azure -Data $c
 >```
+## Managing Azure MFA Provider with MMC
+>+ Log on the a primary ADFS server  as administrator
+>+ Launch MMC snappin
+
+![MMC AZPROV](azureproviderconfig.png)
+  
