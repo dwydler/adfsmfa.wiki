@@ -1,12 +1,12 @@
 # MFA External Provider
 The external provider as no implementation, just some samples.\
 Initially, we implemented a module working with Azure MFA for mobile notifications,\
-we also realized modules for our customers working with SMS appliances.
+we also realized modules for our customers working with SMS appliances.\
 To develop your own component you must implement the ```IExternalProvider``` interface or derive your component from the ```BaseExternalProvider``` abstract class.\
 The interface ```IExternalOTPProvider``` is much simpler for the implementation, but it is deprecated today.\
 These interfaces and the necessary classes are found in the ```Neos.IdentityServer.MultiFactor.Common``` assembly.\
-More details for developping an External Provider in chapter "Development
-### Several examples are provided
+More details in chapter "Development"
+## Several examples are provided
 - **Neos.IdentityServer.MultiFactor.Samples**
   - **QuizProviderSample** a full implementation of ```IExternalProvider```, with one and two way interactions.<br>You must watch at this project if you want to develop your own provider.
   - **NeosOTPProvider430** a full implementation of ```IExternalProvider``` for OTP provider replacement (4 dgits every 30 seconds)
