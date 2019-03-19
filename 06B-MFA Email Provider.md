@@ -51,11 +51,11 @@ Property|Value|Comments
 ### Example
 >```powershell
 >$c = Get-MFAProvider -ProviderType Email
->c$.Host = "smtp.office365.com"
->c$.Port = 587
->c$.UseSSL = $True
->c$.From = "noreply@contoso.com
->c$.Company = "contoso corp"
+>$c.Host = "smtp.office365.com"
+>$c.Port = 587
+>$c.UseSSL = $True
+>$c.From = "noreply@contoso.com
+>$c.Company = "contoso corp"
 >Set-MFAProvider -ProviderType Email -Data $c
 >```
 ## Blocking Domains
@@ -83,7 +83,7 @@ You must provide an html file as an email template
  - {4} Preferred MFA method (code, mail sms)
 >```powershell
 >$c = Get-MFAProvider -ProviderType Email
->$c.$c.MailOTP.AddTemplate(1033, "c:\yourpath\yourtemplate.html", $True)
+>$c.MailOTP.AddTemplate(1033, "c:\yourpath\yourtemplate.html", $True)
 >$c.MailOTP.RemoveTemplate(1036)
 >$c.MailOTP.Templates
 >Set-MFAProvider -ProviderType Email -Data $c

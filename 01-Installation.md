@@ -16,6 +16,15 @@ The installation process  deploy the components on the system, binaries in the G
 this step don’t require that you unconfigure a prior configuration of adfsmfa.\
 For example when patching or deploying a new version. You can patch each server at time (disabling the node in NLB). in this case no more actions are required, the system must be “operational”.
 
+#### If MMC not loading in 2.3.0.0
+Sometime after an major upgrade, registry key are not well updated
+
+>```
+>Lauch Regedit as administrator
+>Select HKEY_LOCAL_MACHINE
+>Search for : FX:{9627f1f3-a6d2-4cf8-90a2-10f85a7a4ee7}
+>In the right pane look at the Type attribute and modify the version with 2.3.0.0 if needed.
+>```
 ## Activating Product
 This task registers the adfsmfa product in your ADFS Farm, when completed adfsmfa became a new MFA provider for your ADFS Farm.\
 You must execute these task **only on one primary ADFS Server**\
