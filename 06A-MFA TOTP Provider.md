@@ -10,7 +10,7 @@ To remain compatible with the different Applications available in different Stor
 However, the hash level can be up to 512 bits, and the keys can range from 128 to 2048 bits (RSA cert).\
 Some applications like Authy are able to handle a hash or more complex keys.\
 This provider is now replaceable by your own implementation, for example to generate 8-digit code every minute. you can easily manage hardware tokens, and dongles
-## Managing MFA OTP Provider
+## Managing MFA TOTP Provider
 You can view or modify your Provider configuration.
 
 To view your configuration you must use PowerShell applets or the MMC.

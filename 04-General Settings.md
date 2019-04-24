@@ -67,7 +67,7 @@ Policy|Values |Comments
 **Default**|**AllowDisabled**<br>**AllowUnRegistered**<br>AllowManageOptions<br>AllowChangePassword<br>AllowEnrollment|- Access is allowed if MFA is disabled but user is prompted to set his metadata (email, phone,…)<br>- Access is allowed if user account is not registered, but user is prompted to set his metadata (email, phone,…)<br>- User can manage password and options (after successful MFA process)<br>- User can use Wizards for enrollment
 **Managed**|**BypassDisabled**<br>AllowChangePassword<br>**AllowProvideInformations**<br>**AdministrativeMode**|- Access is allowed if MFA is disabled<br>- Access is allowed if user account is not registered, but user is prompted for sending activation request to administrators by email, metadata validation is made by admins<br>- User can manage his password (after successful MFA process)
 **Strict**|**AllowProvideInformations**<br>**AdministrativeMode**|- Access not allowed, if MFA account is not registered or not enabled. the user is prompted for sending activation request to administrators by email
-**Administrative**|**BypassUnRegistered**<br>**AdministrativeMode**|- Access not allowed, if MFA account is not registered or not enabled. the user must contact administrators to gain access.
+**Administrative**|**AdministrativeMode**|- Access not allowed, if MFA account is not registered or not enabled. the user must contact administrators to gain access.
 
 ## Changing Web UI Themes
 ADFS 2019 introduced the management of several types of user interfaces, aka: Modern Logon UI.\
