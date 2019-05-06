@@ -125,15 +125,15 @@ To Remove users with PowerShell applets .
 ># enable all users in collection.
 >Enable-MFAUsers $users
 >
->----------  EXAMPLE 2  ----------
-> #Enable a specific user.
+>#----------  EXAMPLE 2  ----------
+># Enable a specific user.
 >Enable-MFAUsers -Identity user@domain.com
 >
 >#----------  EXAMPLE 3  ----------
 ># Disable all users in collection.
 >Disable-MFAUsers $users
 >
->----------  EXAMPLE 4  ----------
+>#----------  EXAMPLE 4  ----------
 ># Disable a specific user.
 >Disable-MFAUsers -Identity user@domain.com
 >```
@@ -194,4 +194,3 @@ You must provide an ldap path.
 >+ Launch MMC snappin
 
 ![MMC USERS](users.png)
-  
