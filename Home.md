@@ -4,7 +4,7 @@ ___
 ## Downloads
 * <https://github.com/neos-sdi/adfsmfa/releases>
 ___
-## Installation & Documentation
+## Installation & Documentation (Version 2.4)
 * [Installation](01-Installation)
 * [UnInstallation](02-UnInstallation)
 * [System Configuration and management](03-System%20Management)
