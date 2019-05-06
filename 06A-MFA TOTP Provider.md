@@ -46,9 +46,9 @@ Property|Value|Comments
 ### Example
 >```powershell
 >$c = Get-MFAProvider -ProviderType code
->c$.WizardOptions = ([MFA.PSOTPWizardOptions]::NoAuthyAuthenticator
+>$c.WizardOptions = ([MFA.PSOTPWizardOptions]::NoAuthyAuthenticator
 >               -bxor [MFA.PSOTPWizardOptions]::NoGoogleAuthenticator)
->c$.Algorithm = [MFA.PSHashMode]::SHA512
+>$c.Algorithm = [MFA.PSHashMode]::SHA512
 >Set-MFAProvider -ProviderType code -Data $c
 >```
 
@@ -73,11 +73,16 @@ To view your configuration you must use PowerShell applets or the MMC.
 Property|Value|Comments
 :---|:---:|:---
 **KeysFormat**|RNG|Keys generator mode<br>**RNG**<br>**RSA** you must run **Install-MFACertificate**<br>**CUSTOM** you must run **New-MFASecretKeysDatabase**
+**LibVersion (1)**|V1 or V2|Encryption library version<br>**V1** : All versions before 2.4<br>**V2** : version 2.4 and upper<br>V1 is deprecated, See Encryption
+**XORSecret (1)**|ABC...789|Your secret key for XOR operations, empty=default key<br>See encryption
 **KeyGenerator**|ClientSecret512|Key length for **RNG** generator<br>**Guid**<br>**ClientSecret128**<br>**ClientSecret256**<br>**ClientSecret384**<br>**ClientSecret512**
 **KeySize**|KeySize128|Display Key Size, Key is truncated at the display Key size. usefull for smaller QRCodes<br>**KeySizeDefault**<br>**KeySize512**<br>**KeySize1024**<br>**KeySize2048**<br>**KeySize128**<br>**KeySize256**<br>**KeySize384**
 **CertificateThumbprint**|FFFFF...0123|ThumbPrint of the MFA certificate in **RSA** mode<br>you must run **Install-MFACertificate**<br>The certificate must be deployed on each ADFS Server. passord is blank (by default), we use the public and private key for RSA encryption
 **CertificateValidity**|5|Certificate duration in years used in **RSA** and **CUSTOM** modes
 **ExternalKeyManager**|object|Properties for CUSTOM mode object using an SQL Database
+
+(1) Only available with powerShell
+
 ## Using RNG Mode
 **RNG** is the default key generation mode, you can choose the size of your keys (128 to 512 bytes).\
 RNG (Random Number Generator) is a reliable algorithm for generating truly random numbers.\
@@ -180,6 +185,71 @@ If using Encrypted Columns
 >New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
 >         -UserName Domain\ADFSManagedAccount$ -Encrypted -ReuseCertificate
 >         -ThumPrint  0123456789ABCDEF... -EncryptedKeyName mykey
+
+## Encryption
+## Security enhancements
+
+*Before all things, do not put this version into production until you have carefully read the following*
+
+We implemented a more secure version for managing key users. this new version is the default (V2). this implies for the users of a previous version to regenerate all the keys of the users, or to revert to the previous version (V1).
+
+* from version 1 to version 2.3 -> LibVersion = 1
+* from version 2.4 and greater -> LibVersion = 2 or 1
+
+You can only change the version of the encryption library by using PowerShell
+
+##### Set encryption librairy to be compatbile for adfsmfa 2.3 config and lower : 
+```powershell
+$c = Get-MFAConfigKeys
+$c.LibVersion = 1
+Set-MFAConfigKeys $c
+```
+##### Set encryption librairy to be compatbile for adfsmfa 2.4 config and greater : 
+```powershell
+$c = Get-MFAConfigKeys
+$c.LibVersion = 2
+Set-MFAConfigKeys $c
+```
+```powershell
+$c = Get-MFAConfigKeys
+$c.LibVersion = 2
+$c.XORSecret = "your secret string"
+Set-MFAConfigKeys $c
+```
+
+>**You must remember that if you change the LibVersion ALL the users keys will became invalid**
+
+### Security Issue
+*In version V1, there is a security issue. 
+If the keys are well encrypted, the keys are not decrypted before using it. this problem could allow an attacker with access to your repositories (ADDS, SQL) to read the keys and use them.
+This is especially true for the RNG and RSA stored in ADDS. Unless you use a confidential tagged attribute (**searchFlags** Property set to **0x80**, bit 7 set), otherwise with a simple LDAP query, you can read the values.
+If you use SQL storage, the attacker must have the ADFS or SQL DBA account. if you are using "Always Encrypted Columns", there's no issue.*
+**An external attacker (from the internet) can not access this vulnerability.**
+
+*Version 2 of the library resolves this vulnerability*
+
+#### to be more precise, look at the synthesis tables below.
+### Library V1 (adfsmfa 1.0 -> 2.3)
+Type|Description|Risks|Score|Comments
+:--------|:------|:------|:------:|:--------
+**RNG/ADDS**|Random generated number (size 128 to 1024 bits)<br>base64 encoded|Anyone on the corporate network<br>can read the keys of users with<br>an LDAP query.<br>The attribute that stores the key must be flagged<br>with searchFlags = 0x80. <br>This requires a modification of the ADDS scheme |20|Upgrade as soon as possible to LibVersion V2
+**RNG / SQL**|Random generated number (size 128 to 1024 bits)<br>base64 encoded|An attacker with access to the SQL instance and<br>rights on the MFA database can retrieve the user keys and use them.<br>If you use "Always Encrypted Columns" the risk is reduced<br>because requires the specific SQL encryption certificate|50|Upgrade as soon as possible to LibVersion V2
+**RSA/ADDS**|A random key from 128 to 1024 bits and the user name<br>is encrypted with a certificate (RSA 2048 bits)<br>base64 encoded|Anyone on the corporate network<br>can read the keys of users with<br>an LDAP query.<br>The attribute that stores the key must be flagged<br>with searchFlags = 0x80. <br>This requires a modification of the ADDS scheme |40|Upgrade as soon as possible to LibVersion V2
+**RSA/SQL**|A random key from 128 to 1024 bits and the user name<br>is encrypted with a certificate (RSA 2048 bits)<br>base64 encoded|An attacker with access to the SQL instance and<br>rights on the MFA database can retrieve the user keys and use them.<br>If you use "Always Encrypted Columns" the risk is reduced<br>because requires the specific SQL encryption certificate|80|Consider switching to LibVersion V2
+**RSA/CUSTOM**|A random key from 128 to 1024 bits and the user name<br>is encrypted with a certificate (RSA 2048 bits) per user<br>base64 encoded|An attacker with access to the SQL instance and<br>rights on the MFA database can retrieve the user keys and use them.<br>If you use "Always Encrypted Columns" the risk is reduced<br>because requires the specific SQL encryption certificate|80|Consider switching to LibVersion V2.
+ 
+To generate the TOTP key, the user key is then encoded in Base32. then finally hashed with SHA1-SHA256 and the current time to produce the TOTP code
+
+### Library V2 (adfsmfa 2.4 -> up)
+Type|Description|Risks|Score|Comments
+:--------|:------|:------|:------:|:--------
+**RNG/ADDS**|Random generated number (size 128 to 1024 bits)<br>with username checksum<br>A XOR function is applied<br>base64 encoded|Anyone on the corporate network<br>can read the keys of users with<br>an LDAP query.<br>The attribute that stores the key must be flagged<br>with searchFlags = 0x80. <br>The attacker must apply the **good XOR function**|60|Consider switching to RSA or RSA CUSTOM
+**RNG/SQL**|Random generated number (size 128 to 1024 bits)<br>with username checksum<br>A XOR function is applied<br>base64 encoded|An attacker with access to the SQL instance and<br>rights on the MFA database can retrieve the user keys and use them.<br>If you use "Always Encrypted Columns" the risk is reduced<br>because requires the specific SQL encryption certificate<br>The attacker must apply the **good XOR function**|70|Consider switching to RSA or RSA CUSTOM
+**RSA/ADDS**|A random 1024 bits key and the username checksum<br>is encrypted with a certificate (RSA 2048 bits)<br>A XOR function is applied<br>base64 encoded|Anyone on the corporate network<br>can read the keys of users with<br>an LDAP query.<br>The attacker must **decrypt the key with the RSA certificate** and apply the **good XOR** function |80|You must secure your certificate, mark it as not exportable and just allow the ADFS account to access the private key
+**RSA/SQL**|A random 1024 bits key and the username checksum<br>is encrypted with a certificate (RSA 2048 bits)<br>A XOR function is applied<br>base64 encoded|An attacker with access to the SQL instance and<br>rights on the MFA database can retrieve the user keys and use them.<br>If you use "Always Encrypted Columns" the risk is reduced<br>because requires the specific SQL encryption certificate<br>The attacker must **decrypt the key with the RSA certificate** and apply the **good XOR** function |90-100|You must secure your certificate, mark it as not exportable and just allow the ADFS account to access the private key
+**RSA/CUSTOM**|A random 1024 bits key and the username checksum<br>is encrypted with a certificate (RSA 2048 bits) per user<br>A XOR function is applied<br>base64 encoded<br>Each certificate has his own password|An attacker with access to the SQL instance and<br>rights on the MFA database can retrieve the user keys and use them.<br>If you use "Always Encrypted Columns" the risk is reduced<br>because requires the specific SQL encryption certificate<br>The attacker must **decrypt the key with the RSA certificate** and apply the **good XOR** function|100|
+
+To generate the TOTP key, the user key is then encoded in Base32. then finally hashed with SHA1-SHA256 and the current time to produce the TOTP code
 ## Managing MFA OTP Provider with MMC
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin

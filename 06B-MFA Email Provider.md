@@ -42,6 +42,7 @@ Property|Value|Comments
 **MailOTP(1)(3)**|object|Optional template for email sending TOTP code
 **MailInscription(1)(3)**|object|Optional template for email sending inscription request
 **MailSecureKey(1)(3)**|object|Optional template for email sending Secure key
+**MailNotifications(1)(3)**|object|Optional template for email sending notification to users after config update
 **FullQualifiedImplementation(1)**|string|If you want to replace default email provider with your own solution, you must specify the Full Qualified replacement class<br>You MUST implement **IExternalProvider** or subclass **BaseExternalProvider** abstract class
 **Parameters(1)**|string|Configuration parameters passed to the component
 
@@ -75,12 +76,6 @@ You must provide an html file as an email template
  - FileName path to html file
  - Enabled Is the template active
 
-**Your html files must contains placeholders**
- - {0} Company
- - {1} User Name
- - {2} Mail address
- - {3} Phone number
- - {4} Preferred MFA method (code, mail sms)
 >```powershell
 >$c = Get-MFAProvider -ProviderType Email
 >$c.MailOTP.AddTemplate(1033, "c:\yourpath\yourtemplate.html", $True)
@@ -88,6 +83,30 @@ You must provide an html file as an email template
 >$c.MailOTP.Templates
 >Set-MFAProvider -ProviderType Email -Data $c
 >```
+
+### Your html files must contains placeholders
+#### TOTP Mail
+>- {0} Company
+>- {1} User Name
+>- {2} Mail address
+>- {3} Phone number
+>- {4} Preferred MFA method (code, mail sms)
+#### Secure Key Mail
+>- {0} Company
+>- {1} User Name
+>- {2} Security Key (string)
+>- {3} QR Code (graphic)
+#### Inscription Mail
+>- {0} Company
+>- {1} User Name
+>- {2} Mail address
+>- {3} Phone number
+>- {4} Preferred MFA method (code, mail sms)
+#### Notification Mail
+>- {0} User Name
+>- {1} Company
+
+
 ## Managing MFA SMTP Provider with MMC
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
