@@ -193,4 +193,4 @@ You must provide an ldap path.
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
-![MMC USERS](users.png)
+![MMC USERS](Users.png)
