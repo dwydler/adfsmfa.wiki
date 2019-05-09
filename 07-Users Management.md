@@ -189,6 +189,7 @@ You must provide an ldap path.
 >Import-MFAUsersADDS -LDAPPath "dc=domain,dc=com" -Method Code 
 >                             -ModifiedSince ([DateTime]::UtcNow.AddMinutes(-30))
 >```
+You can put this kind of in a PowerShell file and run this script with Windows Task Scheduler
 ## Managing Users with MMC
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
