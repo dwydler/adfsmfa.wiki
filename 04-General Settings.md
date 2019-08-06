@@ -34,6 +34,7 @@ Properties|Values |Comments
 **KeepMySelectedOptionOn**|True|Allow users to select their default provider (otp, mail sms, etc...)
 **ChangeNotificationsOn**|True|Send Email notifications after each profile modification
 **DefaultCountryCode**|specific|Country code, usefull when sending SMS
+**DefaultProviderMethod**|Choose|Default  Provider for each new activated user (Choose, Code, Email, External, Azure) V2.4.4720.0002
 **AdminContact**|valid email|Default administrative email (admin@contoso.com or noreply@contoso.com)
 **UserFeatures**||Used to configure how users can register or enable their MFA account, and if users can manage their options alone. Values must be mixed with a binary OR.It’s more simple to use **Set-MFAPolicyTemplate** and use predefined models. Models are described later
 **UiKind**|Default|ADFS UI configuration **Default**: Standard UI, **Default2019**: Centered UI (ADFS 2019 only or custom theme), it's bette to use **Set-MFAThemeMode** cmdlet to change this values
