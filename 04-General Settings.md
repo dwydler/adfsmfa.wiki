@@ -40,6 +40,7 @@ Properties|Values |Comments
 **UiKind**|Default|ADFS UI configuration **Default**: Standard UI, **Default2019**: Centered UI (ADFS 2019 only or custom theme), it's bette to use **Set-MFAThemeMode** cmdlet to change this values
 **UseUIPaginated**|False|Use of paginated UI introduced with ADFS 2019. it's bette to use **Set-MFAThemeMode** cmdlet to change this values
 **AdvertisingDays**|1-31|When users are prompted to register their account for MFA.Specifies the range of days during which a callback is imposed
+**ReplayLevel**|Disabled|Against the replay of totp code : **Disabled (0)** Replay detection is not active. **Intermediate (1)** Replay detection is active, but allow replays from the same computer (usefull for developers with multi browsers) **Full (2)** Replay detection is active (a TOTP code cannot be used multiple times)
 
 ### Some Samples
 >```powershell
@@ -49,6 +50,7 @@ Properties|Values |Comments
 >$c.AdvertisingDays.LastDay = 10
 > $c.UserFeatures = ([MFA.PSUserFeaturesOptions]::AdministrativeMode -bxor 
 >                    [MFA.PSUserFeaturesOptions]::AllowEnrollment)
+>$c.ReplayLevel = 2
 >Set-MFAConfig -Config $c
 >```
 
