@@ -1,6 +1,6 @@
 # Localizing adfsmfa
 
-Currently, adfsfma supports three languages, English (default), French and Spanish for the Web part, English and French for the management console.
+Currently, adfsfma supports four languages, English (default), French,Spanish and Italian for the Web part, English, French and Italian for the management console.
 
 ADFS is an identification platform, so code must be as reliable as possible.
 Rely on external resources not mastered is not recommended.

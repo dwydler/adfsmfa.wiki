@@ -42,14 +42,14 @@ In this version 2.3, you can replace all default Providers with your own impleme
 ><b>External Providers Samples List </b>
 >+ **Quiz Provider Sample**\
 >   A full implementation of IExternalProvider
->>   *Neos.IdentityServer.MultiFactor.Samples.QuizProviderSample, Neos.IdentityServer.MultiFactor.Samples, Version=2.3.0.0, Culture=neutral, PublicKeyToken=175aa5ee756d2aa2*
+>>   *Neos.IdentityServer.MultiFactor.Samples.QuizProviderSample, Neos.IdentityServer.MultiFactor.Samples, Version=2.4.0.0, Culture=neutral, PublicKeyToken=175aa5ee756d2aa2*
 >
 >+ **Azure SMS Provider Sample**\
 >   A full implementation of IExternalProvider
->>   *Neos.IdentityServer.Multifactor.SMS.NeosSMSProvider,Neos.IdentityServer.MultiFactor.SMS.Azure, Version=2.3.0.0, Culture=neutral, PublicKeyToken=175aa5ee756d2aa2*
+>>   *Neos.IdentityServer.Multifactor.SMS.NeosSMSProvider,Neos.IdentityServer.MultiFactor.SMS.Azure, Version=2.4.0.0, Culture=neutral, PublicKeyToken=175aa5ee756d2aa2*
 
->   A implementation of legacy interface IExternalOTPProvider and IExternalOTPProvider2
->>   *Neos.IdentityServer.MultiFactor.SMS.SMSCall, Neos.IdentityServer.MultiFactor.SMS.Samples, Version=2.3.0.0, Culture=neutral, PublicKeyToken=175aa5ee756d2aa2*
+>+ **An implementation of legacy interface IExternalOTPProvider**
+>>   *Neos.IdentityServer.MultiFactor.SMS.SMSCall, Neos.IdentityServer.MultiFactor.SMS.Samples, Version=2.4.0.0, Culture=neutral, PublicKeyToken=175aa5ee756d2aa2*
 >
 >This was the first sample running with Microsoft Azure (PhoneFactors) at the beginning of 2010's.\
 >We still have a subscription that works with this API :smiley:
