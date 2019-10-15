@@ -38,6 +38,7 @@ Property|Value|Comments
 **UserName**|string|Account used to connect and send message from your email server
 **Password**|string|Password user with the account
 **Anonymous**|False|If true no need to specify UserName and Password
+**AllowedDomains(1)(2)**|object|List of domains only allowed for users<br>Sample : your company domain or subdomains domains
 **BlockedDomains(1)(2)**|object|List of domains not allowed for users<br>Sample : your company domain or exotics domains
 **MailOTP(1)(3)**|object|Optional template for email sending TOTP code
 **MailInscription(1)(3)**|object|Optional template for email sending inscription request
@@ -57,6 +58,15 @@ Property|Value|Comments
 >$c.UseSSL = $True
 >$c.From = "noreply@contoso.com
 >$c.Company = "contoso corp"
+>Set-MFAProvider -ProviderType Email -Data $c
+>```
+## Allowing Domains
+Allow domain names specific to users
+>```powershell
+>$c = Get-MFAProvider -ProviderType Email
+>$c.AllowedDomains.AddDomain("contoso.com")
+>$c.AllowedDomains.AddDomain("yahoo.com")
+>$c.AllowedDomains.RemoveDomain("microsoft.com")
 >Set-MFAProvider -ProviderType Email -Data $c
 >```
 ## Blocking Domains
