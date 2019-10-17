@@ -89,6 +89,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 Property|Value|Comments
 :---|:---:|:---
 **Enabled**|True|Does the provider is accessible to users
+**IsRequired**|True|Does the user can not provide the required information and not use this provider
 **EnrollWizard**|True/False|Does the provider supports Wizards, and Wizard is accessible to users
 **ForceWizard(1)**|Disabled|Values can be **Disabled**, **Enabled**, **Strict**<br>When a user select "I do not have the code". After successfull authentication, if enabled or strict, the user MUST execute the wizard to register all the required properties<br>If **Strict** the user cannot cancel the opération
 **PinRequired**|False|Does MFA require an additional code PIN
