@@ -18,7 +18,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Get-MFAProvider –detailed** to get information.
 >+ type **get-help Set-MFAProvider –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >Get-MFAProvider -ProviderType Code
 >```
@@ -60,7 +60,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Get-MFAConfigKeys –detailed** to get information.
 >+ type **get-help Set-MFAConfigKeys –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >Get-MFAConfigKeys
 >```
@@ -104,7 +104,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Install-MFACertificate –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >$c = Get-MFAConfigKeys
 >$c.KeysFormat = [MFA.PSSecretKeyFormat]::RSA
@@ -129,7 +129,7 @@ In this case, only ADFS Servers can read database informations, not your DBA's..
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Get-MFAConfigKeys –detailed** to get information.
 >+ type **get-help Set-MFAConfigKeys –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >$c = Get-MFAConfigKeys
 >$c.KeysFormat = [MFA.PSSecretKeyFormat]::CUSTOM
@@ -154,7 +154,7 @@ If using Encrypted Columns
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help New-MFASecretKeysDatabase –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 ># Using an SQL account for connecting to the MFA Keys Database
 >New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB

@@ -11,7 +11,7 @@ To manage users you must use PowerShell applets or the MMC.
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help <b>\*MFAU\*</b>** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >Get-MFAUsers
 >```
@@ -29,7 +29,7 @@ To Select users with PowerShell applets .
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Get-MFAUsers -detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >#----------  EXAMPLE 1  ----------
 ># Get All active Users
@@ -57,7 +57,7 @@ To Add users users with PowerShell applets .
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Add-MFAUsers -detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >#----------  EXAMPLE 1  ----------
 ># Add all users in collection.
@@ -80,7 +80,7 @@ To Update users with PowerShell applets .
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Set-MFAUsers -detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >#----------  EXAMPLE 1  ----------
 ># Update all users in collection.
@@ -103,7 +103,7 @@ To Remove users with PowerShell applets .
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Remove-MFAUsers -detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >#----------  EXAMPLE 1  ----------
 ># remove all users in collection.
@@ -119,7 +119,7 @@ To Remove users with PowerShell applets .
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Enable-MFAUsers -detailed** to get information.
 >+ type **get-help Disable-MFAUsers -detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >#----------  EXAMPLE 1  ----------
 ># enable all users in collection.
@@ -146,7 +146,7 @@ You can find a sample CSV file in **C:\Program Files\MFA\import.csv**.
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Import-MFAUsersCSV  -detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >#----------  EXAMPLE 1  ----------
 >Import-MFAUsersCSV -LitteralPath c:\temp\import.csv
@@ -159,7 +159,7 @@ You can find a sample XML file in **C:\Program Files\MFA\import.xml**.
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Import-MFAUsersXML  -detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >#----------  EXAMPLE 1  ----------
 >Import-MFAUsersXML -LitteralPath c:\temp\import.xml
@@ -172,7 +172,7 @@ You must provide an ldap path.
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Import-MFAUsersADDS  -detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >#----------  EXAMPLE 1  ----------
 >Import-MFAUsersADDS -LDAPPath "dc=domain,dc=com"

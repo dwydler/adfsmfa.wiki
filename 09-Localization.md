@@ -47,7 +47,7 @@ How to do ?
 - 9- Execute: __1-edit_resources.cmd__
 - 10- Move to the directory __.. \Manage_Resources\Sources__
 - 11- With a text editor of your choice (__Notepad__, __TextPad__, __VS__, but not MSWord) modify the labels present in the different .resx files.
-- 12- Execute: __2-Build_resources.cmd (ES or FR)__ you can add more languages if you want
+- 12- Execute: __2-Build_resources.cmd (ES or FR or Other)__ you can add more languages if you want
 - 13- Get the __.resources__ files corresponding to the .resx files you have modified
 - 14- Copy the __.resources__ files on the different ADFS servers in __C:\Program Files\MFA\ResourceSet__
 - 15- Restart the ADFS services (net stop adfssrv and net start adfssrv)

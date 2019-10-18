@@ -23,7 +23,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Get-MFAProvider –detailed** to get information.
 >+ type **get-help Set-MFAProvider –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >Get-MFAProvider -ProviderType External
 >```

@@ -13,7 +13,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Get-MFAProvider –detailed** to get information.
 >+ type **get-help Set-MFAProvider –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >Get-MFAProvider -ProviderType Email
 >```
@@ -82,7 +82,7 @@ Prohibit domain names specific to users
 You must provide an html file as an email template
 
 **For mail templates you must provide 3 properties**
- - LCID for localization (1033, 1034, 1036, 3082)
+ - LCID for localization (1033, 1034, 1036, 3082, and more, watch for supported LCIDs)
  - FileName path to html file
  - Enabled Is the template active
 

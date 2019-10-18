@@ -9,7 +9,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Get-MFAConfig –detailed** to get information.
 >+ type **get-help Set-MFAConfig –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >Get-MFAConfig
 >```
@@ -98,4 +98,4 @@ To switch from the classic interface (2012r2/2016/2019) to the new interface (20
 ># Set UI to Paginated 2019 (2019)
 >Set-MFAThemeMode -UIKind Default2019 -Theme MyTheme2019 -Paginated
 >```
-*Changing UI Themes is only available with PowerShell Cmdlet*
+*Changing UI Themes is only available with PowerShell Cmdlet*>

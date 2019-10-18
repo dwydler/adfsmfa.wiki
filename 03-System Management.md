@@ -7,7 +7,7 @@ Some PowerShell Cmdlet are only running on primary servers, and MMC is limited t
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Enable-MFASystem –detailed** to get information.
 >+ type **get-help Disable-MFASystem –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >Enable-MFASystem
 >```
@@ -20,7 +20,7 @@ Some PowerShell Cmdlet are only running on primary servers, and MMC is limited t
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Restart-MFAComputerServices –detailed** to get information.
 >+ type **get-help Restart-MFAFarmServices –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 > Restart-MFAComputerServices -Identity yourserver.fqdn
 >```
@@ -36,7 +36,7 @@ To enable communication between your ADFS servers you must :
 >+ Log on the ADFS server you want to manage firewal as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Set-MFAFirewallRules –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 
 >```powershell
 >Set-MFAFirewallRules  # using MFA Server list

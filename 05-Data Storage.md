@@ -20,7 +20,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Get-MFAConfigADDS –detailed** to get information.
 >+ type **get-help Set-MFAConfigADDS –detailed** to get information.
->+ Enter your command>
+>+ Enter your command
 >```powershell
 >Get-MFAConfigADDS
 >```
@@ -65,7 +65,7 @@ To Use SQL Mode, you must create a SQL Database on a full SQL Server instance (s
 >+ type **get-help Get-MFAConfigSQL –detailed** to get information.
 >+ type **get-help Set-MFAConfigSQL –detailed** to get information.
 >+ type **get-help New-MFADatabase -detailed** to get information
->+ Enter your commands>
+>+ Enter your commands
 >```powershell
 >Get-MFAConfigSQL
 >```
@@ -102,7 +102,7 @@ The account under witch you run **New-MFADatabase** Cmdlet must have the SQLServ
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help New-MFADatabase -detailed** to get information
->+ Enter your commands>
+>+ Enter your commands
 >```powershell
 ># Using an SQL account for connecting to the MFA Database
 >New-MFADatabase -ServerName SQLServer\Instance -DatabaseName MFADatabase 
