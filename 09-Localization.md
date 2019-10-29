@@ -1,6 +1,6 @@
 # Localizing adfsmfa
 
-Currently, adfsfma supports four languages, English (default), French,Spanish and Italian for the Web part, English, French and Italian for the management console.
+Currently, adfsfma supports four languages, English (default), French, Spanish, Italian, German, Dutch, Polish, Portuguese, Swedish, Romanian, Russian for the Web part, management console and PowerShell.
 
 ADFS is an identification platform, so code must be as reliable as possible.
 Rely on external resources not mastered is not recommended.
@@ -14,6 +14,57 @@ but injecting javascript into resources is also possible.
 
 We therefore encourage you to collaborate and send us your translations, which we will integrate without problems.
 
+## BuiltIn Languages
+
+List of Languages Integration in adfsmfa
+
+Country|Culture|LCID|Support
+:--------|:------:|:------:|:--------:
+**English**|en|1033|__Supported__
+**French**|fr|1036|__Supported__
+**Italian**|it|1040|Pull Request
+**Spanish**|es|1034|Pull Request only
+**German**|de|1031|Pull Request only
+**Dutch**|nl|1043|Pull Request only
+**Portuguese**|pt|2070|Pull Request only
+**Swedish**|sv|1053|Pull Request only
+**Romanian**|ro|1048|Pull Request only
+**Polish**|pl|1045|Pull Request only
+**Russian**|ru|1049|Pull Request only
+**All Others ADFS languages**|||Not Provided at this time, Pull Request only
+
+
+
+## ADFS Supported LCID
+
+List of Languages supported by ADFS
+
+LCID|Country|Status|LCID|Country|Status
+:----:|:--:|:---:|:----:|:--:|:---:
+**1025**|ar||**1026**|bg
+**5146**|bs||**1029**|cs
+**1030**|da||**1031**|**de**| *
+**1032**|el||**2057**|en-GB
+**1033**|**en-US**| **|**1034**|**es**| *
+**2058**|es-MX||**1061**|et
+**1035**|fi||**3084**|fr-CA
+**1036**|**fr-FR**| **|**1037**|he
+**1050**|hr||**1038**|hu
+**1040**|**it**| **|**1041**|ja
+**1042**|ko||**1063**|lt
+**1062**|lv||**1043**|**nl**| * 
+**1044**|no||**1045**|**pl**| *
+**2070**|**pt**| *|**1046**|pt-BR
+**1048**|**ro**| *|**1049**|**ru**| *
+**1051**|sk||**1060**|sl
+**2074**|sr-Latn-RS||**1053**|**sv**| *
+**1054**|th||**1055**|tr
+**1058**|uk||**4100**|zh-HANS
+**1028**|zh-HANT
+
+
+## Making your own translations
+
 However, if you want to test changes or new languages without having to recompile the project, you can do it by providing translated resources (interface elements and mail templates).
 Please follow the following.
 
@@ -25,7 +76,7 @@ Remember that this is an open-source project.
 If you think you have a better translation and that it can be shared with everyone. you must post a pull-request at https://github.com/neos-sdi/adfsmfa/pulls.
 If these proposals are integrated, they will be maintained in the future.
 
-You can also offer translations for unsupported languages (French, English, Spanish (draft)), such as German, Italian, Russian, etc.
+You can also offer translations for unsupported languages by sending a Pull Request with modified resources files.
 
 If you do not want or can not recompile the solution, we'll give you a simpler alternative that does not require software development skills.
 We think that this is not the best solution, but it can allow you to precisely test the interface you want to offer.
