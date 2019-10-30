@@ -41,7 +41,7 @@ Properties|Values |Comments
 **UseUIPaginated**|False|Use of paginated UI introduced with ADFS 2019. it's bette to use **Set-MFAThemeMode** cmdlet to change this values
 **AdvertisingDays**|1-31|When users are prompted to register their account for MFA.Specifies the range of days during which a callback is imposed
 **ReplayLevel**|Disabled|**Disabled (0)**<br>- Replay detection is not active (default)<br>**Intermediate (1)**<br>- Replay detection is active, but allow replays from the same computer<br>**Full (2)** <br>- Replay detection is active (a code cannot be used multiple times).
-
+**UseUserLanguages**|True|**False**<br>- Use language from the operating system (default .net localzation)<br>**True**<br>- Use language from the browser request at session startup (usefull with new browser versions that overrides default localization : Chrome, Edge Chromium, FireFox)
 ### Some Samples
 >```powershell
 >$c = Get-MFAConfig
