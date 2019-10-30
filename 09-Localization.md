@@ -1,6 +1,6 @@
 # Localizing adfsmfa
 
-Currently, adfsfma supports four languages, English (default), French, Spanish, Italian, German, Dutch, Polish, Portuguese, Swedish, Romanian, Russian for the Web part, management console and PowerShell.
+Currently, adfsfma supports 11 languages, English (default), French, Spanish, Italian, German, Dutch, Polish, Portuguese, Swedish, Romanian, Russian for the Web part, management console and PowerShell.
 
 ADFS is an identification platform, so code must be as reliable as possible.
 Rely on external resources not mastered is not recommended.
