@@ -1,7 +1,11 @@
 # PowerShell Commands
 
+List of PowerShell commands by themes.
+
+You can type  PS>get-help command -full view syntax.
 
 ### Managing Users 
+
 - Get-MFAUsers 
 - Set-MFAUsers
 - Add-MFAUsers
@@ -40,17 +44,20 @@
 - Get-MFAProvider
 - Set-MFAProvider
 
-### Managing ADDS Configuration
-- Get-MFAConfigADDS
-- Set-MFAConfigADDS
+### Managing Storage
+- Get-MFAStore
+- Set-MFAStore
+- Set-MFAActiveDirectoryTemplate
 
-### Managing SQL Configuration
-- Get-MFAConfigSQL
-- Set-MFAConfigSQL
 - New-MFADatabase
-
-### Managing Security Keys
-- Get-MFAConfigKeys
-- Set-MFAConfigKeys
-- Install-MFACertificate
+- Upgrade-MFADatabase
 - New-MFASecretKeysDatabase
+
+### Managing Security
+- Get-MFASecurity
+- Set-MFASecurity
+- Set-MFAEncryptionVersion
+- Install-MFACertificate
+- Install-MFACertificateForADFS
+- Update-MFACertificatesAccessControlList
+- Clear-MFAOrphanedRSAKeyPairs

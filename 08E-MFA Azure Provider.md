@@ -6,7 +6,10 @@ This is an implementation of the new model of Microsoft Azure, integrated with A
 >The registration procedure is the same.\
 >First read this : <https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-and-azure-mfa>
 
+
+
 ## Registering Azure MFA
+
 To view your configuration you must use PowerShell applets or the MMC.
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
@@ -18,7 +21,10 @@ To view your configuration you must use PowerShell applets or the MMC.
 >
 >Set-AdfsAzureMfaTenant -TenantId <tenant ID> -ClientId 981f26a1-7f43-403b-a875-f8b09b8cd720
 >```
+
+
 ## Managing Azure MFA Provider
+
 You can view or modify your Provider configuration.
 
 To view your configuration you must use PowerShell applets or the MMC.
@@ -36,7 +42,10 @@ To view your configuration you must use PowerShell applets or the MMC.
 >Set-MFAProvider -ProviderType Azure -Data $c
 >```
 
+
+
 ## MFA TOTP Provider Properties
+
 Property|Value|Comments
 :---|:---:|:---
 **Enabled**|True|Does the provider is accessible to users
@@ -57,9 +66,13 @@ Property|Value|Comments
 >$c.ThumbPrint = "FFFFF...0123"
 >Set-MFAProvider -ProviderType Azure -Data $c
 >```
+
+
+
 ## Managing Azure MFA Provider with MMC
+
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
 ![MMC AZPROV](azureproviderconfig.png)
-  
+

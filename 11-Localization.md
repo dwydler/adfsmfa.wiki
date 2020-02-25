@@ -14,15 +14,19 @@ but injecting javascript into resources is also possible.
 
 We therefore encourage you to collaborate and send us your translations, which we will integrate without problems.
 
+
+
 ## BuiltIn Languages
 
-List of Languages Integration in adfsmfa
+List of Languages Integration in adfsmfa.
+
+Not supported languages where translated with "Microsoft Cognitives Services" translator (so, it's not perfect ! )
 
 Country|Culture|LCID|Support
 :--------|:------:|:------:|:--------:
 **English**|en|1033|__Supported__
 **French**|fr|1036|__Supported__
-**Italian**|it|1040|Pull Request
+**Italian**|it|1040|Pull Request/**Supported**
 **Spanish**|es|1034|Pull Request only
 **German**|de|1031|Pull Request only
 **Dutch**|nl|1043|Pull Request only
@@ -61,6 +65,11 @@ LCID|Country|Status|LCID|Country|Status
 **1054**|th||**1055**|tr
 **1058**|uk||**4100**|zh-HANS
 **1028**|zh-HANT
+
+(**) Supported languages
+
+(*) Pull Requests only
+
 
 
 ## Making your own translations

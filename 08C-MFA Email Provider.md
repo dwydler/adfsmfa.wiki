@@ -1,11 +1,15 @@
 # MFA Email Provider
-The Email Provider is used to transmit an ephemeral code calculated by the algorithm RNG (Random Number Generator).\
-In order for users to access the transmitted email, the email account must not be subject to the use of the MFA.\
+The Email Provider is used to transmit an ephemeral code calculated by the algorithm RNG (Random Number Generator).
+In order for users to access the transmitted email, the email account must not be subject to the use of the MFA.
 That's why we will talk about personal email address.
-\
-Once the code is sent by email, the user will have 300 seconds (5 minutes) to enter this code on the ADFS page.\
-The delay can be set in the general parameters of the MFA
+
+Once the code is sent by email, the user will have 300 seconds (5 minutes) to enter this code on the ADFS page.
+The delay can be set in the Security parameters of the MFA
+
+
+
 ## Managing MFA SMTP Provider
+
 You can view or modify your Provider configuration.
 
 To view your configuration you must use PowerShell applets or the MMC.
@@ -23,7 +27,10 @@ To view your configuration you must use PowerShell applets or the MMC.
 >Set-MFAProvider -ProviderType Email -Data $c
 >```
 
+
+
 ## MFA SMTP Provider Properties
+
 Property|Value|Comments
 :---|:---:|:---
 **Enabled**|True|Does the provider is accessible to users
@@ -38,6 +45,7 @@ Property|Value|Comments
 **UserName**|string|Account used to connect and send message from your email server
 **Password**|string|Password user with the account
 **Anonymous**|False|If true no need to specify UserName and Password
+**DeliveryNotifications**|True/False|If the provider supports errors notifications, receive an email on error
 **AllowedDomains(1)(2)**|object|List of domains only allowed for users<br>Sample : your company domain or subdomains domains
 **BlockedDomains(1)(2)**|object|List of domains not allowed for users<br>Sample : your company domain or exotics domains
 **MailOTP(1)(3)**|object|Optional template for email sending TOTP code
@@ -47,10 +55,14 @@ Property|Value|Comments
 **FullQualifiedImplementation(1)**|string|If you want to replace default email provider with your own solution, you must specify the Full Qualified replacement class<br>You MUST implement **IExternalProvider** or subclass **BaseExternalProvider** abstract class
 **Parameters(1)**|string|Configuration parameters passed to the component
 
-(1) Only available with PowerShell\
-(2) See blocking domains\
+(1) Only available with PowerShell
+(2) See blocking domains
 (3) See replacing default emails
+
+
+
 ### Example
+
 >```powershell
 >$c = Get-MFAProvider -ProviderType Email
 >$c.Host = "smtp.office365.com"
@@ -60,7 +72,11 @@ Property|Value|Comments
 >$c.Company = "contoso corp"
 >Set-MFAProvider -ProviderType Email -Data $c
 >```
+
+
+
 ## Allowing Domains
+
 Allow domain names specific to users
 >```powershell
 >$c = Get-MFAProvider -ProviderType Email
@@ -69,7 +85,11 @@ Allow domain names specific to users
 >$c.AllowedDomains.RemoveDomain("microsoft.com")
 >Set-MFAProvider -ProviderType Email -Data $c
 >```
+
+
+
 ## Blocking Domains
+
 Prohibit domain names specific to users
 >```powershell
 >$c = Get-MFAProvider -ProviderType Email
@@ -78,7 +98,13 @@ Prohibit domain names specific to users
 >$c.BlockedDomains.RemoveDomain("microsoft.com")
 >Set-MFAProvider -ProviderType Email -Data $c
 >```
+
+> Allowed Domains and Blocked Domains are exclusive. If you enter an authorized domain, BlockedDomains will be ignored.
+
+
+
 ## Replacing default emails templates
+
 You must provide an html file as an email template
 
 **For mail templates you must provide 3 properties**
@@ -94,7 +120,10 @@ You must provide an html file as an email template
 >Set-MFAProvider -ProviderType Email -Data $c
 >```
 
+
+
 ### Your html files must contains placeholders
+
 #### TOTP Mail
 >- {0} Company
 >- {1} User Name
@@ -117,7 +146,9 @@ You must provide an html file as an email template
 >- {1} Company
 
 
+
 ## Managing MFA SMTP Provider with MMC
+
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 

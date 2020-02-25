@@ -1,12 +1,28 @@
 # MFA External Provider
-The external provider as no implementation, just some samples.\
-Initially, we implemented a module working with Azure MFA for mobile notifications,\
-we also realized modules for our customers working with SMS appliances.\
-To develop your own component you must implement the ```IExternalProvider``` interface or derive your component from the ```BaseExternalProvider``` abstract class.\
+The external provider as no implementation, just some samples.
+Initially, we implemented a module working with Azure MFA for mobile notifications,
+we also realized modules for our customers working with SMS appliances.
+To develop your own component you must implement the ```IExternalProvider``` interface or derive your component from the ```BaseExternalProvider``` abstract class.
 The interface ```IExternalOTPProvider``` is much simpler for the implementation, but it is deprecated today.\
-These interfaces and the necessary classes are found in the ```Neos.IdentityServer.MultiFactor.Common``` assembly.\
-More details in chapter "Development"
+These interfaces and the necessary classes are found in the ```Neos.IdentityServer.MultiFactor.Common``` assembly.
+More details in chapter "Development".
+
+
+
+> Usually, this extension is used for sending SMS or notifications to the user. 
+>
+> We have developed several solutions of this type for our customers.  
+>
+> (8 sim cards : "S100 gateway" see : www.iQSim.com)
+>
+> You can implement whatever you want ... 
+>
+> Please, look at the "Quiz" example,  which seems a good inspiration...
+
+
+
 ## Several examples are provided
+
 - **Neos.IdentityServer.MultiFactor.Samples**
   - **QuizProviderSample** a full implementation of ```IExternalProvider```, with one and two way interactions.<br>You must watch at this project if you want to develop your own provider.
   - **NeosOTPProvider430** a full implementation of ```IExternalProvider``` for OTP provider replacement (4 dgits every 30 seconds)
@@ -14,8 +30,12 @@ More details in chapter "Development"
   - **NeosSMSProvider** a full implementation of ```IExternalProvider``` for Azure MFA (old aPI, PhoneFactors)
   - **SMSCall** a legacy implementation of ```IExternalOTPProvider``` for Azure MFA (old api, PhoneFactors)
 - **Neos.IdentityServer.MultiFactor.SMS.Samples**
-  - **SMSCall** a legacy implementation of ```IExternalOTPProvider``` working with an hardware appliance (8 sim cards : "S100 gateway" see : www.iQSim.com)
+  - **SMSCall** a legacy implementation of ```IExternalOTPProvider``` working with an hardware appliance 
+
+
+
 ## Managing MFA External Provider
+
 You can view or modify your Provider configuration.
 
 To view your configuration you must use PowerShell applets or the MMC.
@@ -33,7 +53,10 @@ To view your configuration you must use PowerShell applets or the MMC.
 >Set-MFAProvider -ProviderType External -Data $c
 >```
 
+
+
 ## MFA External Provider Properties
+
 Property|Value|Comments
 :---|:---:|:---
 **Enabled**|True|Does the provider is accessible to users
@@ -42,7 +65,7 @@ Property|Value|Comments
 **PinRequired**|False|Does MFA require an additional code PIN
 **Company**|string|Name of your company (Contoso Corp),<br>This value can be displayed in the messages transmitted to users
 **Sha1Salt**|string|a text string, that can be used as a Salt
-**IsTwoWay**|boolean|boolean for information if one way or two way mode is used
+**IsTwoWay**|boolean|boolean for information if one way or two way mode is available
 **Timeout**|int|Information for Timeout
 **FullQualifiedImplementation**|string|To enlist your External provider, you must specify the Full Qualified replacement class<br>You MUST implement **IExternalProvider** or subclass **BaseExternalProvider** abstract class
 **Parameters**|string|Configuration parameters passed to the component
@@ -59,7 +82,10 @@ Property|Value|Comments
 >$c.Parameters = "My parameters string, value1=1, value2=2
 >Set-MFAProvider -ProviderType External -Data $c
 >```
+
+
 ## Managing MFA External Provider with MMC
+
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 

@@ -1,10 +1,13 @@
 # Users Management
 
-User management, what is it ?\
-In order to use the MFA, your users must have been registered in the system. as such they must provide you or you must provision some information for authentication 2 factors.\
+User management, what is it ?
+In order to use the MFA, your users must have been registered in the system. as such they must provide you or you must provision some information for authentication 2 factors.
 Depending on the configuration of the component (UserFeatures), your users may have to enter the information by their own means (Default Template), or you can do it more administratively by creating the accounts yourself.
 
+
+
 ## Managing Users
+
 You can view or modify All users properties.
 
 To manage users you must use PowerShell applets or the MMC.
@@ -20,11 +23,17 @@ To manage users you must use PowerShell applets or the MMC.
 >...
 >Set-MFAUsers $c
 >```
+
+
+
 ## Basic management operations (CRUD)
 
 List o PowerShell cmds to Add, Get, Delete or Update users
 
+
+
 ### Selecting Users
+
 To Select users with PowerShell applets .
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
@@ -52,7 +61,10 @@ To Select users with PowerShell applets .
 >Get-MFAUsers -Value neos -Operator StartWith -All -ShowCount -SortOrder UserName
 >```
 
+
+
 ### Adding Users
+
 To Add users users with PowerShell applets .
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
@@ -75,7 +87,10 @@ To Add users users with PowerShell applets .
 >Add-MFAUsers $users -Method Code -NoNewKey
 >```
 
+
+
 ### Updating Users
+
 To Update users with PowerShell applets .
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
@@ -98,7 +113,10 @@ To Update users with PowerShell applets .
 >Set-MFAUsers -Identity user@domain.com -ResetKey
 >Set-MFAUsers $users -ResetKey
 >```
+
+
 ### Removing Users
+
 To Remove users with PowerShell applets .
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
@@ -113,7 +131,10 @@ To Remove users with PowerShell applets .
 ># Remove a specific user.
 >Remove-MFAUsers -Identity user@domain.com
 >```
+
+
 ### Enabling/Disabling Users
+
 To Remove users with PowerShell applets .
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
@@ -137,11 +158,17 @@ To Remove users with PowerShell applets .
 ># Disable a specific user.
 >Disable-MFAUsers -Identity user@domain.com
 >```
+
+
+
 ## Import management operations
 
 PowerShell Import cmdlets
 
+
+
 ### Importing users with CSV files
+
 You can find a sample CSV file in **C:\Program Files\MFA\import.csv**.
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
@@ -154,7 +181,10 @@ You can find a sample CSV file in **C:\Program Files\MFA\import.csv**.
 >#----------  EXAMPLE 2  ----------
 >Import-MFAUsersCSV -LitteralPath c:\temp\import.csv -DisableAll -SendMail -NewKey
 >```
+
+
 ### Importing users with XML files
+
 You can find a sample XML file in **C:\Program Files\MFA\import.xml**.
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
@@ -167,7 +197,10 @@ You can find a sample XML file in **C:\Program Files\MFA\import.xml**.
 >#----------  EXAMPLE 2  ----------
 >Import-MFAUsersXML -LitteralPath c:\temp\import.xml -DisableAll -SendMail -NewKey
 >```
+
+
 ### Importing users from ADDS
+
 You must provide an ldap path.
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
@@ -190,7 +223,11 @@ You must provide an ldap path.
 >                             -ModifiedSince ([DateTime]::UtcNow.AddMinutes(-30))
 >```
 You can put this kind of in a PowerShell file and run this script with Windows Task Scheduler
+
+
+
 ## Managing Users with MMC
+
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
