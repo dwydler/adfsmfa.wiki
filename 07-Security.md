@@ -80,7 +80,7 @@ RNG are the simplest method to generate a random key for each user, these keys a
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
-![MMC RNG](RNGsecurityconfig.png)
+![MMC RNG](RNGSecurityconfig.png)
 
 ------
 
@@ -111,7 +111,7 @@ On each Adfs server you must run the cmdlet **Update-MFACertificatesAccessContro
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
-![MMC RSA](RSAsecurityconfig.png)
+![MMC RSA](RSASecurityconfig.png)
 
 ------
 
