@@ -57,7 +57,7 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
-![MMC PROV](securityconfig.png)
+![MMC SEC](securityconfig.png)
 
 ------
 
@@ -80,7 +80,7 @@ RNG are the simplest method to generate a random key for each user, these keys a
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
-![MMC PROV](RNGsecurityconfig.png)
+![MMC RNG](RNGsecurityconfig.png)
 
 ------
 
@@ -111,7 +111,7 @@ On each Adfs server you must run the cmdlet **Update-MFACertificatesAccessContro
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
-![MMC PROV](RSAsecurityconfig.png)
+![MMC RSA](RSAsecurityconfig.png)
 
 ------
 
@@ -147,7 +147,7 @@ This brings many benefits, such as easier and safer logins and makes phishing at
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
-![MMC PROV](BIOsecurityconfig.png)
+![MMC BIO](BIOsecurityconfig.png)
 
 
 
