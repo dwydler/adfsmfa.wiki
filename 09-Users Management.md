@@ -115,6 +115,7 @@ To Update users with PowerShell applets .
 >```
 
 
+
 ### Removing Users
 
 To Remove users with PowerShell applets .
@@ -131,6 +132,7 @@ To Remove users with PowerShell applets .
 ># Remove a specific user.
 >Remove-MFAUsers -Identity user@domain.com
 >```
+
 
 
 ### Enabling/Disabling Users

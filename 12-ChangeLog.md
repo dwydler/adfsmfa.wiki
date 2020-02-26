@@ -64,7 +64,9 @@ See : https://github.com/abergs/fido2-net-lib/pull/65
 Uninstall prior msi (2.5.0.0)
 install this one (2.5.4720.3001)
 
-_Something strange on my different platforms : When Adfs service is restarted (with or without ADFSMFA), 2 new files are created in __C:\ProgramData\Microsoft\Crypto\RSA\MachineKeys__ One for the siging and decrypting certificates. this do not appen on ADFS2012 R2 with Framework 4.8 (Wid or SQL), but this behavior is reproductible on ADFS 2016 and 2019 (Wid or SQL) with Framework 4.7.2 or 4.8. Have you experienced same behavior ?_
+_Something strange on my different platforms : When Adfs service is restarted (with or without ADFSMFA), 2 new files are created in __C:\ProgramData\Microsoft\Crypto\RSA\MachineKeys__ for the SSL certificate._
+
+_This do not appen on ADFS2012 R2 with Framework 4.8 (Wid or SQL), but this behavior is reproducible on ADFS 2016 and 2019 (Wid or SQL) with Framework 4.7.2 or 4.8. Have you experienced same behavior ?_
 
 # MFA for ADFS (Windows 2012 r2/2016/2019) Release 2.5 (2.5.4720.3000)
 02/04/2020

@@ -36,9 +36,10 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 
 | Properties         |      Values      | Comments                                                     |
 | :----------------- | :--------------: | :----------------------------------------------------------- |
-| **DeliveryWindow** |       300        | An OTP code change every 30 seconds, no network transmission occurs, it’s computed.<br>But for external systems we rely on the transmission of the data like email providers or SMS gateways, the time to distribute the access code to the user is not guaranteed. DeliveryWindow is the maximun time allowed for submitting the OTP Code. this value is in seconds 300 (5 minutes). |
+| **DeliveryWindow** |       300        | A totp code change every 30 seconds, no network transmission occurs, it’s computed.<br>But for external systems we rely on the transmission of the data like email providers or SMS gateways, the time to distribute the access code to the user is not guaranteed. DeliveryWindow is the maximum time allowed for submitting the totp code. this value is in seconds 300 (5 minutes). |
 | **MaxRetries**     |        3         | Maximum number of identification errors befor rejecting the connection |
 | **LibVersion**     |        V2        | Encryption library version<br/>**V1** : All versions before 2.4<br/>**V2** : version 2.4 and upper |
+| **ReplayLevel**    |     Disabled     | - **Disabled** : No replay detection<br>- **Full** : replay detection enabled<br>- **Intermediate** : replay detection enabled except from the same ip address (useful for developers) |
 | **XORSecret**      |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with AES128 |
 | **PinLength(1)**   |        4         | PIN length wehen using pin (activation on each provider)     |
 | **DefaultPin(1)**  |       1234       | Default PIN value                                            |

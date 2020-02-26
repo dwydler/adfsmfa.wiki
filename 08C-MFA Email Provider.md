@@ -35,7 +35,7 @@ Property|Value|Comments
 :---|:---:|:---
 **Enabled**|True|Does the provider is accessible to users
 **EnrollWizard**|True/False|Does the provider supports Wizards, and Wizard is accessible to users
-**ForceWizard(1)**|Disabled|Values can be **Disabled**, **Enabled**, **Strict**<br>When a user select "I do not have the code". After successfull authentication, if enabled or strict, the user MUST execute the wizard to register all the required properties<br>If **Strict** the user cannot cancel the opération
+**ForceWizard(1)**|Disabled|Values can be **Disabled**, **Enabled**, **Strict**<br>When a user select "I do not have the code". After successful authentication, if enabled or strict, the user MUST execute the wizard to register all the required properties<br>If **Strict** the user cannot cancel the operation
 **PinRequired**|False|Does MFA require an additional code PIN
 **Company**|string|Name of your company (Contoso Corp),<br>This value will be displayed in the emails transmitted to users
 **From**|string|Sender's email account, must be a real account<br>Samples : admin@contoso.com, noreply@contoso.com, secure@contoso.com
@@ -43,12 +43,12 @@ Property|Value|Comments
 **Port**|int|Your email server port<br>Sample : 587
 **UseSSL**|True/False|Does your email server use secure connection
 **UserName**|string|Account used to connect and send message from your email server
-**Password**|string|Password user with the account
-**Anonymous**|False|If true no need to specify UserName and Password
+**Password**|string| Password user with the account<br>this value is encrypted in config file with AES128 
+ **Anonymous**                      |False|If true no need to specify UserName and Password
 **DeliveryNotifications**|True/False|If the provider supports errors notifications, receive an email on error
-**AllowedDomains(1)(2)**|object|List of domains only allowed for users<br>Sample : your company domain or subdomains domains
+**AllowedDomains(1)(2)**|object|List of domains only allowed for users<br>Sample : your company domain or sub domains
 **BlockedDomains(1)(2)**|object|List of domains not allowed for users<br>Sample : your company domain or exotics domains
-**MailOTP(1)(3)**|object|Optional template for email sending TOTP code
+**MailOTP(1)(3)**|object|Optional template for email sending totp code
 **MailInscription(1)(3)**|object|Optional template for email sending inscription request
 **MailSecureKey(1)(3)**|object|Optional template for email sending Secure key
 **MailNotifications(1)(3)**|object|Optional template for email sending notification to users after config update
