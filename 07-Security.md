@@ -238,3 +238,64 @@ There is no MMC interface for this mode
 >         -UserName Domain\ADFSManagedAccount$ -Encrypted -ReuseCertificate
 >         -ThumPrint  0123456789ABCDEF... -EncryptedKeyName mykey
 > ```
+
+------
+
+
+
+# Create a highly secure configuration
+
+
+
+## General Settings
+
+- Choose the adequate User Policy Template : **Mixed**, **Strict** or **Administrative** template are good choices
+- Enable custom password management (disable /adfs/portal/updatepassword in adfs endpoints)
+- Enable Notifications on configuration changes (email provider must be active)
+- Make ADFS Account member of ADFS Admin group
+- Remove Local Administrator privileges for the ADFS Account.
+- Ajust Rights on Certificates with appropriate cmdlet
+- Enable firewall rules between Farm servers
+
+
+
+## Data Storage
+
+- Active Directory : Deploy our **Secure Schema extension** on your domains.
+- Active Directory : Use the Super User Account
+- SQL Server : Use "Always Encrypted Columns" if you have SQL Server 2016 and Up.
+
+*If you are using the MFA Extension Schema with **CONFIDENTIAL** flags, the account accessing the different ADDS forests (ADFS Account or SuperUser Account) **MUST** have **Read/Write** rights on all Users MFA Properties.*
+
+*With CONDITIONAL flag set, this account can be a Domain Admin or a member of the "Account Operators" group for each domain. Account Operators cannot Read or Write Confidential Attributes of Domain Administrators*
+
+------
+
+
+
+## Security
+
+- Select **RSA** for keys encryption. and **RSA per user** is better.
+- If you select **RNG**, keysize must be 512 bits
+- Enable ReplayLevel : **Full** or **Intermediate**
+- Change the **XORKey** with your own. do it at installation, changing XORKey invalidate all stored password and keys 
+- Set the library Version to **V2**, only if you have an old config set the library to **V1**
+- Setup the super  user account 
+- Set **DeliveryWindow** to 300 seconds
+- Set **MaxRetries** to 3
+
+------
+
+
+
+## Providers
+
+- Totp Provider : **TOTPShadows** = 2
+- Totp Provider : **Algorithm** = SHA512
+- Totp Provider : **KeysFormat** = RSA
+- Totp Provider : **KeySize** = 1024 bits or up
+- Email Provider : **UseSSL** = true
+- Email Provider : do not use **Anonymous**
+- Email Provider : **DeliveryNotification** = true
+- Biometric Provider : **ChallengeSize** = 32 or up if possible (compatibility with some devices)
+- Biometric Security Options : choose defaults
