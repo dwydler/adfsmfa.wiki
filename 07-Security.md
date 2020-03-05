@@ -37,7 +37,7 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 | Properties         |      Values      | Comments                                                     |
 | :----------------- | :--------------: | :----------------------------------------------------------- |
 | **DeliveryWindow** |       300        | A totp code change every 30 seconds, no network transmission occurs, it’s computed.<br>But for external systems we rely on the transmission of the data like email providers or SMS gateways, the time to distribute the access code to the user is not guaranteed. DeliveryWindow is the maximum time allowed for submitting the totp code. this value is in seconds 300 (5 minutes). |
-| **MaxRetries**     |        3         | Maximum number of identification errors befor rejecting the connection |
+| **MaxRetries**     |        3         | Maximum number of identification errors before rejecting the connection |
 | **LibVersion**     |        V2        | Encryption library version<br/>**V1** : All versions before 2.4<br/>**V2** : version 2.4 and upper |
 | **ReplayLevel**    |     Disabled     | - **Disabled** : No replay detection<br>- **Full** : replay detection enabled<br>- **Intermediate** : replay detection enabled except from the same ip address (useful for developers) |
 | **XORSecret**      |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with AES128 |
@@ -267,7 +267,7 @@ There is no MMC interface for this mode
 
 *If you are using the MFA Extension Schema with **CONFIDENTIAL** flags, the account accessing the different ADDS forests (ADFS Account or SuperUser Account) **MUST** have **Read/Write** rights on all Users MFA Properties.*
 
-*With CONDITIONAL flag set, this account can be a Domain Admin or a member of the "Account Operators" group for each domain. Account Operators cannot Read or Write Confidential Attributes of Domain Administrators*
+*With CONFIDENTIAL flag set, this account can be a Domain Admin or a member of the "Account Operators" group for each domain. Account Operators cannot Read or Write Confidential Attributes of Domain Administrators*
 
 ------
 
