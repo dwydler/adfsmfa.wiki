@@ -61,3 +61,13 @@ You can type  PS>get-help command -full view syntax.
 - Install-MFACertificateForADFS
 - Update-MFACertificatesAccessControlList
 - Clear-MFAOrphanedRSAKeyPairs
+
+### MFA as Primary authentication method (Adfs 2019)
+
+- Set-MFAPrimaryAuthenticationStatus (adfsmfa must be removed from second factors)
+
+### Managing Threat Detection (Adfs 2019)
+
+- Register-MFAThreatDetectionSystem
+- Unregister-MFAThreatDetectionSystem
+- Update-MFAThreatDetectionData
