@@ -1,20 +1,3 @@
-﻿# MFA 2.5 for ADFS (2019/2016/2012R2)
-02/27/2020
-### Version 2.5 with Biometric authentication (WebAuthN)
-Build : 2.5.4720.8000
-
-Small update for Adfs 2019
-#### Enhacements : 
-- Added support for Adfs 2019 to set adfsmfa as Primary Authenticator.<br>In this case you must disable all secondary methods or choose another than adfsmfa
-
-__Remember that this version require that your servers have the Microsoft .Net Framework 4.7.2 up to date !!
-Biometric Provider require that.__
-See : https://github.com/abergs/fido2-net-lib/pull/65
-
-Uninstall prior msi (2.5.0.0)
-install this one (2.5.4720.8000)
-
-
 # MFA 2.5 for ADFS (2019/2016/2012R2)
 
 02/27/2020
