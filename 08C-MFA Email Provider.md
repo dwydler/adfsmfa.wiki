@@ -99,7 +99,7 @@ Prohibit domain names specific to users
 >Set-MFAProvider -ProviderType Email -Data $c
 >```
 
-> Allowed Domains and Blocked Domains are exclusive. If you enter an authorized domain, BlockedDomains will be ignored.
+> **AllowedDomains** and **BlockedDomains** are **exclusive**. If you enter an authorized domain, **BlockedDomains** will be ignored.
 
 
 
@@ -125,25 +125,34 @@ You must provide an html file as an email template
 ### Your html files must contains placeholders
 
 #### TOTP Mail
->- {0} Company
->- {1} User Name
->- {2} Mail address
->- {3} Phone number
->- {4} Preferred MFA method (code, mail sms)
+>- {0} Company (string)
+>- {1} User Name (string)
+>- {2} Mail address (string)
+>- {3} Phone number (string)
+>- {4} Preferred MFA method (code, mail, sms) (string)
 #### Secure Key Mail
->- {0} Company
->- {1} User Name
+>- {0} Company (string)
+>
+>- {1} User Name (string)
+>
 >- {2} Security Key (string)
->- {3} QR Code (graphic)
+>
+>- {3} QR Code (graphic)  // Something like that in your HTML file 
+>
+>  ```html
+>  <img id="qr" src="cid:{3}"/>
+>  ```
+>
+>  
 #### Inscription Mail
->- {0} Company
->- {1} User Name
->- {2} Mail address
->- {3} Phone number
->- {4} Preferred MFA method (code, mail sms)
+>- {0} Company (string)
+>- {1} User Name (string)
+>- {2} Mail address (string)
+>- {3} Phone number (string)
+>- {4} Preferred MFA method (code, mail, sms) (string)
 #### Notification Mail
->- {0} User Name
->- {1} Company
+>- {0} User Name (string)
+>- {1} Company (string)
 
 
 

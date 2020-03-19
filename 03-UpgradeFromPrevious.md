@@ -126,7 +126,7 @@ Obviously, you can indicate the attributes you want. However we provide three te
 >For ADDS schema version 85 and up
 >the multivalued attribute is **msDS-KeyCredentialLink**
 >If not accurate, you can change it with PowerShell or MMC
->Remark : this attribute is used by Microsoft to store **Device Registration** Informations, (not recommended)
+>Remark : this attribute is used by Microsoft to store **Windows Hello For Business** or **Device Registration** Informations, (not recommended)
 >
 >+ **SchemaMFA**
 >Custom schema for ADDS
