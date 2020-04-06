@@ -21,15 +21,16 @@ You can type  PS>get-help command -full view syntax.
 - Unregister-MFASystem
 - Enable-MFASystem
 - Disable-MFASystem
-- Set-MFAFirewallRules
-- Get-MFAFarmInformation
 - Import-MFASystemConfiguration
 - Export-MFASystemConfiguration
+- Set-MFAFirewallRules
+- Get-MFAFarmInformation
 
 ### Managing ADFS Servers
 - Get-MFAComputers
 - Register-MFAComputer
 - Unregister-MFAComputer
+- Restart-MFAFarmServices
 - Restart-MFAComputerServices
 
 ### Managing Config Properties
@@ -37,6 +38,7 @@ You can type  PS>get-help command -full view syntax.
 - Set-MFAConfig
 - Set-MFAThemeMode
 - Set-MFAPolicyTemplate
+- Set-MFAEncryptionVersion
 
 ### Managing Providers
 - Get-MFAProvider
@@ -59,12 +61,6 @@ You can type  PS>get-help command -full view syntax.
 - Install-MFACertificateForADFS
 - Update-MFACertificatesAccessControlList
 - Clear-MFAOrphanedRSAKeyPairs
-
-### Configuration Cache Management
-
-- Refresh-MFAConfigurationCache
-- Update-MFAConfigurationCache
-- Clear-MFAConfigurationCache
 
 ### MFA as Primary authentication method (Adfs 2019)
 

@@ -20,26 +20,32 @@ Some PowerShell Cmdlet are only running on primary servers, and MMC is limited t
 
 
 
-## Restarting Servers Services
+## Restarting Servers or Farm Services
 
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Restart-MFAComputerServices –detailed** to get information.
+>+ type **get-help Restart-MFAFarmServices –detailed** to get information.
 >+ Enter your command
 >```powershell
->Restart-MFAComputerServices -Identity yourserver.fqdn
-> ```
+> Restart-MFAComputerServices -Identity yourserver.fqdn
+>```
+>```powershell
+>Restart-MFAFarmServices
+>```
 
 
 
 ## Manage Firewall between ADFS Servers
 
-MFA is using notifications between servers. Notifications are working with **WinRM** (http/https)
+MFA is using notifications between servers. Notifications are working with a low level broadcast mechanism limited to the server farm (NamedPipes)
 To enable communication between your Adfs servers you must : 
 
->+ Open tcp ports between servers on firewall's domain zone (ports 5985, 5986, 5987)
+>+ Activate netbios over tcpip
 >
->+ Log on the Adfs server you want to manage firewall as administrator
+>+ Open tcp and udp ports between servers on firewall's domain zone
+>
+>+ Log on the Adfs server you want to manage firewal as administrator
 >
 >+ Launch a new PowerShell session as administrator
 >
@@ -47,13 +53,13 @@ To enable communication between your Adfs servers you must :
 >
 >+ Enter your command
 >
-> ```powershell
-> Set-MFAFirewallRules  # using MFA Server list
-> ```
-> ```powershell
-> Set-MFAFirewallRules -ComputersAllowed '172.16.0.1, 172.17.0.50'
-> ```
-> *Managing firewall rules is only possible with PowerShell (not in MMC)*
+>  ```powershell
+>  Set-MFAFirewallRules  # using MFA Server list
+>  ```
+>  ```powershell
+>  Set-MFAFirewallRules -ComputersAllowed '172.16.0.1, 172.17.0.50'
+>  ```
+>  *Managing firewall rules is only possible with PowerShell (not in MMC)*
 
 
 
@@ -85,14 +91,6 @@ This problem concerns precisely the key of the SSL certificate.
 
 To avoid ending up with several thousand files in this directory (it's a security problem), you can either use a PowerShell command from time to time or activate a regular cleaning process.
 
-> **Warning !** 
->
-> Depending of your configuration, this operation is very intrusive, private keys that not belongs to an installed certificate will be deleted (except the one dedicated to RDP connection).
->
-> You must backup your VM or take a snapshot and test before applying this in production.
-
-
-
 > - Log on the ADFS server you want to manage certificates as administrator
 >
 > - Launch a new PowerShell session as administrator
@@ -101,10 +99,13 @@ To avoid ending up with several thousand files in this directory (it's a securit
 >
 > ```powershell
 > Clear-MFAOrphanedRSAKeyPairs
-> 
-> # Enable automatic garbage every 30 mn
-> Clear-MFAOrphanedRSAKeyPairs -AutoCleanUp $true -CleanUpDelay 30
 > ```
+>
+> To enable the garbage job you must lauch **Regedit** on each server concerned
+>
+> - Navigate to  **HKLM\Software\MFA** 
+>
+> - Change the value of **PrivateKeysCleanUpEnabled** to **1**
 >
 > - Restart the MFA Service with powershell   
 >

@@ -99,13 +99,13 @@ Remember that a schema modification is irreversible, however the auxiliary class
 >Locate the 2 LDF files in _**C:\Program Files\MFA\ADDSTools**_\
 >Choose between the confidential version or the standard version (the only difference is the searchFlags set to 0x80 or 0)
 >
->Edit selected LDF and replace each occurrence of ",DC=X" with the distinguished name of your domain -> ",DC=mydomain,DC=com"
+>Edit selected LDF and replace each occurence of ",DC=X" with the distinguished name of your domain -> ",DC=mydomain,DC=com"
 >
 >Copy the modified LDF file on your domain controller
 >Deploy the schema extension as domain administrator.
 
 >```
->LDIFDE -i -u -f MFA.MODIFIED.SCHEMA.LDF
+>LDIFDE -i -u -f MFA.SCHEMA.LDF
 >```
 
 
