@@ -13,11 +13,11 @@ Please follow these steps in sequence
 >+ type **get-help Export-MFASystemConfiguration –detailed** to get information.
 >+ Enter your command
 >```powershell
->Export-MFASystemConfiguration -ExportFilePath "c:\temp\config 2.4.xml"
+>Export-MFASystemConfiguration -ExportFilePath "c:\temp\config 2.5.xml"
 >```
->- Make a copy -> config 2.5.xml
->- Edit the config 2.5.xml file and change all assemblies references 2.x.x.x to 2.5.0.0. 
->- Save the changes in config 2.5.xml
+>- Make a copy -> config 3.0.xml
+>- Edit the config 3.0.xml file and change all assemblies references 2.x.x.x to 3.0.0.0. 
+>- Save the changes in config 3.0.xml
 
 
 
@@ -29,30 +29,46 @@ Please follow these steps in sequence
 >```powershell
 >$prov = (Get-AdfsGlobalAuthenticationPolicy).AdditionalAuthenticationProvider
 >
->Remove all MFA Authentication Providers
+>'Remove all Authentication Providers'
 >Set-AdfsGlobalAuthenticationPolicy -AdditionalAuthenticationProvider $null
->
->Or remove selected MFA Authentication Provider
+>'Or'
+>'Remove selected MFA Authentication Provider'
 >Set-AdfsGlobalAuthenticationPolicy -AdditionalAuthenticationProvider $prov[index]
 >
 >UnRegister-AdfsAuthenticationProvider -Name "MultifactorAuthenticationProvider" -Confirm:$false
 >```
 
 
+
+### UnRegister ADFSMFA ThreatDetection Provider - Optional (PowerShell - Adfs 2019 only)
+
+> - Log on the a primary Adfs server  as administrator
+> - Launch a new PowerShell session as administrator
+> - Enter theses commands
+>
+> ```powershell
+> UnRegister-AdfsThreatDetectionModule -Name MFABlockPlugin
+> ```
+
+
+
 ### UnInstall Binaries (prior msi)
 
-### Install the release 2.5 msi
+### Install the release 3.0 msi
+
+
 
 ### Register ADFSMFA Authentication Provider (PowerShell)
+
 >+ Log on the a primary Adfs server  as administrator
 >+ Launch a new PowerShell session as administrator
 >+ Enter theses commands
->+ Register the Provider with your new modified config file (config 2.5.xml)
+>+ Register the Provider with your new modified config file (config 3.0.xml)
 >```powershell
->$typeName = "Neos.IdentityServer.MultiFactor.AuthenticationProvider, Neos.IdentityServer.MultiFactor, Version=2.5.0.0, Culture=neutral,PublicKeyToken=175aa5ee756d2aa2"
+>$typeName = "Neos.IdentityServer.MultiFactor.AuthenticationProvider, Neos.IdentityServer.MultiFactor, Version=3.0.0.0, Culture=neutral,PublicKeyToken=175aa5ee756d2aa2"
 >
 >Register-AdfsAuthenticationProvider -TypeName $typeName -Name "MultiFactorAuthenticationProvider"
->-Verbose -ConfigurationFilePath "c:\temp\config 2.5.xml"
+>-Verbose -ConfigurationFilePath "c:\temp\config 3.0.xml"
 >
 >net stop adfssrv
 >net start adfssrv
@@ -70,6 +86,21 @@ Please follow these steps in sequence
 
 
 
+### Register ADFSMFA ThreatDetection Provider - Optional (PowerShell - Adfs 2019 only)
+
+> - Log on the a primary Adfs server  as administrator
+> - Launch a new PowerShell session as administrator
+> - Enter theses commands
+>
+> ```powershell
+> $TypeName = "Neos.IdentityServer.MultiFactor.ThreatAnalyzer, Neos.IdentityServer.MultiFactor.ThreatDetection, Version=3.0.0.0, Culture=neutral, PublicKeyToken=175aa5ee756d2aa2"
+> 
+> Register-AdfsThreatDetectionModule -Name MFABlockPlugin -ConfigurationFilePath "C:\Program Files\MFA\Config\threatconfig.db" -Typename $TypeName
+> 
+> ```
+
+
+
 ### If MMC not loading in 2.5.0.0
 
 see issue https://github.com/neos-sdi/adfsmfa/issues/20
@@ -77,7 +108,7 @@ see issue https://github.com/neos-sdi/adfsmfa/issues/20
 >Lauch Regedit as administrator
 >Select HKEY_LOCAL_MACHINE
 >Search for : FX:{9627f1f3-a6d2-4cf8-90a2-10f85a7a4ee7}
->In the right pane look at the Type attribute and modify the version with 2.5.0.0 if needed.
+>In the right pane look at the Type attribute and modify the version with 3.0.0.0 if needed.
 >```
 
 

@@ -1,9 +1,9 @@
 # MFA for Microsoft ADFS 2019 / 2016 / 2012r2
 
-**What I Know** (password) and **What I Hold** (device) are the keys of MFA.
+**What I Know** (password) and **What I Hold** (device) or **Who I Am** (biometric) are the keys of MFA.
 
 ___
-## Installation & Documentation (Version 2.5)
+## Installation & Documentation (Version 3.0)
 * [Installation](01-Installation)
 * [UnInstallation](02-UnInstallation)
 * [Upgrade from previous versions](03-UpgradeFromPrevious)
@@ -22,7 +22,7 @@ ___
 ___
 ## Change Log
 
-- [Change Log version 2.5](12-ChangeLog)
+- [Change Log](12-ChangeLog)
 
 ___
 ## Downloads

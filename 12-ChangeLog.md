@@ -1,11 +1,35 @@
+
+
+# MFA 2.5 for ADFS (2019/2016/2012R2)
+03/05/2020
+### Version 2.5 with Biometric authentication (WebAuthN)
+Build : 2.5.4720.9000
+
+#### Enhacements :  ADFS 2019
+- Added support for Adfs 2019 to set adfsmfa as Primary Authenticator.<br>In this case you must disable all secondary methods or choose another than adfsmfa.
+- Added cmdlet to set Primary Authentication Enabled. User Registration is disabled, and some providers are not available (email, external and Azure)<br><b>Set-MFAPrimaryAuthenticationStatus $True ou $False</b>
+- Added Component for Threat management (first version), with small database of IPs to blackList<br><b>- Register-MFAThreatDetectionSystem</b> to activate threat detection.<br><b>- UnRegister-MFAThreatDetectionSystem</b> to unregister threat detection.<br><b>- Update-MFAThreatDetectionData</b> to update ips from the modified threat config database (\ProgramFiles\MFA\Config\threatconfig.db). You can edit this file as text file, ips must be separated by <b>;</b> 
+
+#### Bug Correction : ALL Versions
+- JavaScript correction when detecting biometric device.
+
+__Remember that this version require that your servers have the Microsoft .Net Framework 4.7.2 up to date !!
+Biometric Provider require that.__
+See : https://github.com/abergs/fido2-net-lib/pull/65
+
+Uninstall prior msi (2.5.0.0)
+install this one (2.5.4720.9000)
+
 ﻿# MFA 2.5 for ADFS (2019/2016/2012R2)
+
 02/27/2020
 ### Version 2.5 with Biometric authentication (WebAuthN)
 Build : 2.5.4720.8000
 
 Small update for Adfs 2019
 #### Enhacements : 
-- Added support for Adfs 2019 to set adfsmfa as Primary Authenticator.<br>In this case you must disable all secondary methods or choose another than adfsmfa
+- Added support for Adfs 2019 to set adfsmfa as Primary Authenticator.
+- In this case you must disable all secondary methods or choose another than adfsmfa
 
 __Remember that this version require that your servers have the Microsoft .Net Framework 4.7.2 up to date !!
 Biometric Provider require that.__

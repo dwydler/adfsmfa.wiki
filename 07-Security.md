@@ -7,6 +7,7 @@ When the component is registered, and you have fixed the storage mode, it's impo
 - Super User Credentials 
 - Encryption library version
 - Protection against Replay
+- WinRM parameters
 
 
 
@@ -130,6 +131,14 @@ The standard is not limited to web applications with support coming to Active Di
 
 This brings many benefits, such as easier and safer logins and makes phishing attempts extremely hard.
 
+
+
+> - Log on the a primary ADFS server as administrator
+> - Launch a new PowerShell session as administrator
+> - type **get-help Get-MFASecurity –detailed** to get information.
+> - type **get-help Set-MFASecurity –detailed** to get information.
+> - Enter your command
+
 | Properties                          |  Values   | Comments                                                     |
 | :---------------------------------- | :-------: | :----------------------------------------------------------- |
 | **AuthenticatorAttachment**         | Platform  | - **Platform**<br>- **Cross-Platform** (NFC, BlueTooth,...)<br>https://w3c.github.io/webauthn/#attachment |
@@ -198,6 +207,8 @@ More details in chapter "Development".
 
 There is no MMC interface for this mode
 
+
+
 ## Creating MFA Custom Keys Database
 
 > - Log on the a primary ADFS server as administrator
@@ -240,6 +251,38 @@ There is no MMC interface for this mode
 > ```
 
 ------
+
+
+
+# WinRM Security Properties Description
+
+List of all properties you can access using **Get-MFASecurity -Kind WSMAN** and update with **Set-MFASecurity -Kind WSMAN**
+
+
+
+> - Log on the a primary ADFS server as administrator
+> - Launch a new PowerShell session as administrator
+> - type **get-help Get-MFASecurity –detailed** to get information.
+> - type **get-help Set-MFASecurity –detailed** to get information.
+> - Enter your command
+
+
+
+| Property     |                            Value                             | Comments                                         |
+| ------------ | :----------------------------------------------------------: | ------------------------------------------------ |
+| **AppName**  |                            wsman                             | Name of WinRM configuration name (default wsman) |
+| **ShellUri** | http://schemas.microsoft.com/powershell/Microsoft.PowerShell | Default WinRM shell Uri                          |
+| **Port**     |                             5985                             | Default http port                                |
+| **TimeOut**  |                            30000                             | Default 30 seconds                               |
+
+
+
+## Managing WSMAN configuration with MMC
+
+> + Log on the a primary ADFS server  as administrator
+> + Launch MMC snappin
+
+![](D:\github\adfsmfa.wiki\WSMAN.png)
 
 
 
