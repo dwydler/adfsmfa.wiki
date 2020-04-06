@@ -1,5 +1,3 @@
-
-
 # MFA 2.5 for ADFS (2019/2016/2012R2)
 03/05/2020
 ### Version 2.5 with Biometric authentication (WebAuthN)
