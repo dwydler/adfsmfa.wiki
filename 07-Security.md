@@ -282,7 +282,7 @@ List of all properties you can access using **Get-MFASecurity -Kind WSMAN** and 
 > + Log on the a primary ADFS server  as administrator
 > + Launch MMC snappin
 
-![MMC WSMAN](D:\github\adfsmfa.wiki\WSMAN.png)
+![MMC WSMAN](WSMAN.png)
 
 
 
