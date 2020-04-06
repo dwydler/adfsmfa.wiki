@@ -2,27 +2,41 @@
 ## Prerequisites
 
 All installation operations must be run by a user who have **Local Administration** rights on each Adfs server.
-Starting with ADFS 2016, this user must be in the **Adfs administration group**
+Starting with ADFS 2016, this user can be in the **Adfs administration group**
 
 - **Framework .Net**
   - The version of the .Net framework installed on the Adfs servers as well as the proxies must be version **4.7.2** with the latest updates.
     The biometric provider requires this version for the use of **CNG** encryption functionalities.
 
-+ **ADDS Configuration** (default)
-    
-    + **Adfs service account** used to access ADDS forests, must have **read/write** rights on all users properties (or ensure correct acces to the properties described in ADDS configuration).
-    + **Adfs service account** , is a "**Domain Administrator**" (not recommended)
-    + **Adfs service account** is member of the "**Account Operators**" group in all forests (suitable), this account cannot create or write attributes of privileged accounts like domain administrators 
-    + **Adfs service account** is a "**Standard User**" (recommended), yous must set privileged account credentials in Security mangement.
-    + **Selected account** must have the same rights on other forests
-    + ADDS Schema must be conform to the Adfs prerequisites (FL 2003)
-    
-+ **SQL Configuration**
+- **WinRM** (Windows Remote Mangement)
+
+  - WinRM, is the protocol used for all notifications and operations between Adfs servers.
+
+  - To quickly enable WinRM, at command prompt type **WinRM quickconfig**.
+
+  - To configure WinRM more precisely please follow the MS documentation : https://docs.microsoft.com/en-us/windows/win32/winrm/installation-and-configuration-for-windows-remote-management
+
+  - WinRM must be enabled on each Adfs Server of your Farm.
+
+  
+
+- **ADDS Configuration** (default)
+  - **Adfs service account** used to access ADDS forests, must have **read/write** rights on all users properties (or ensure correct access to the properties described in ADDS configuration).
+
+  - **Adfs service account** , is a "**Domain Administrator**" (not recommended)
+
+  + **Adfs service account** is member of the "**Account Operators**" group in all forests (suitable), this account cannot create or write attributes of privileged accounts like domain administrators 
+  + **Adfs service account** is a "**Standard User**" (recommended), yous must set privileged account credentials in Security management.
+  + **Selected account** must have the same rights on other forests
+  + ADDS Schema must be conform to the Adfs prerequisites (FL 2003)
+
+- **SQL Configuration**
+
     + **Interactive Account** (MMC, PowerShell) and the **Adfs service account** must be **dbCreator** and **dbSecurityAdmin** on your SQL Server instance
     + SQL version must be 2008 and up. some features require SQL Server 2016 (always encrypted columns)
-    
+
     See How to build a **High Trust Configuration** in [Security Management](07-Security)
-    
+
     
 ## Installing Product
 + Download adfsmfa.msi from github : <https://github.com/neos-sdi/adfsmfa/releases>
@@ -96,14 +110,14 @@ For all versions of Adfs (2012r2, 2016, and 2019) you will need to use this comm
 
 
 
-#### If MMC not loading in 2.5.0.0
+#### If MMC not loading in 3.0.0.0
 Sometime after an major upgrade, registry key are not well updated by windows installer
 
 >```
 >Lauch Regedit as administrator
 >Select HKEY_LOCAL_MACHINE
 >Search for : FX:{9627f1f3-a6d2-4cf8-90a2-10f85a7a4ee7}
->In the right pane look at the Type attribute and modify the version with 2.5.0.0 if needed.
+>In the right pane look at the Type attribute and modify the version with 3.0.0.0 if needed.
 >```
 
 
@@ -140,6 +154,15 @@ To allow proper informations exchange in real time (Notifications, Anti Replay, 
 >Set-MFAFirewallRules -ComputersAllowed '172.16.100.1, 172.16.100.2'
 >```
 
+This command opens 3 port in your server Firewall (Scope Domain)
+
+1. WinRM (http) : **5985**
+
+2. WinRM (https) : **5986**
+
+3. MFA Replay Service (tcp) : **5987**
+
+   
 
 ### Manage certificates private keys
 
