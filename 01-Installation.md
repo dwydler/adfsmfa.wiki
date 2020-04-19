@@ -4,10 +4,16 @@
 All installation operations must be run by a user who have **Local Administration** rights on each Adfs server.
 Starting with ADFS 2016, this user can be in the **Adfs administration group**
 
-- **Framework .Net**
-  - The version of the .Net framework installed on the Adfs servers as well as the proxies must be version **4.7.2** with the latest updates.
-    The biometric provider requires this version for the use of **CNG** encryption functionalities.
+- **Identity Claim**
+  - the Identity claim is **by design UPN** (common and recommended in federation projects 
+  -  http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn
+  - The identity claim is stored by Adfs at registration, so it not possible to change it
 
+- **Framework .Net**
+  
+  - The version of the .Net framework installed on the Adfs servers as well as the proxies must be version **4.7.2** with the latest updates.
+  The biometric provider requires this version for the use of **CNG** encryption functionalities.
+  
 - **WinRM** (Windows Remote Mangement)
 
   - WinRM, is the protocol used for all notifications and operations between Adfs servers.
