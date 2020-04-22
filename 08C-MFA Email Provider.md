@@ -107,7 +107,7 @@ Prohibit domain names specific to users
 
 You must provide an html file as an email template
 
-**For mail templates you must provide 3 properties**
+**For mail templates you must provide some properties**
  - LCID for localization (1033, 1034, 1036, 3082, and more, watch for supported LCIDs)
  - FileName path to html file
  - Enabled Is the template active
