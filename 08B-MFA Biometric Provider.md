@@ -25,7 +25,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >```powershell
 > $c = Get-MFAProvider -ProviderType Biometrics
 >...
->Set-MFAProvider -ProviderType Email -Data $c
+>Set-MFAProvider -ProviderType Biometrics $c
 >```
 
 
@@ -59,7 +59,7 @@ Property|Value|Comments
 >$c = Get-MFAProvider -ProviderType Biometrics
 >$c.Timeout = 60000
 >$c.ChallengeSize = 32
->Set-MFAProvider -ProviderType Biometrics -Data $c
+>Set-MFAProvider -ProviderType Biometrics $c
 >```
 
 

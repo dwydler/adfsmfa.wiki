@@ -24,7 +24,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >```powershell
 > $c = Get-MFAProvider -ProviderType Email
 >...
->Set-MFAProvider -ProviderType Email -Data $c
+>Set-MFAProvider -ProviderType Email $c
 >```
 
 
@@ -70,7 +70,7 @@ Property|Value|Comments
 >$c.UseSSL = $True
 >$c.From = "noreply@contoso.com
 >$c.Company = "contoso corp"
->Set-MFAProvider -ProviderType Email -Data $c
+>Set-MFAProvider -ProviderType Email $c
 >```
 
 
@@ -83,7 +83,7 @@ Allow domain names specific to users
 >$c.AllowedDomains.AddDomain("contoso.com")
 >$c.AllowedDomains.AddDomain("yahoo.com")
 >$c.AllowedDomains.RemoveDomain("microsoft.com")
->Set-MFAProvider -ProviderType Email -Data $c
+>Set-MFAProvider -ProviderType Email $c
 >```
 
 
@@ -96,7 +96,7 @@ Prohibit domain names specific to users
 >$c.BlockedDomains.AddDomain("contoso.com")
 >$c.BlockedDomains.AddDomain("yahoo.com")
 >$c.BlockedDomains.RemoveDomain("microsoft.com")
->Set-MFAProvider -ProviderType Email -Data $c
+>Set-MFAProvider -ProviderType Email $c
 >```
 
 > **AllowedDomains** and **BlockedDomains** are **exclusive**. If you enter an authorized domain, **BlockedDomains** will be ignored.
@@ -117,7 +117,7 @@ You must provide an html file as an email template
 >$c.MailOTP.AddTemplate(1033, "c:\yourpath\yourtemplate.html", $True)
 >$c.MailOTP.RemoveTemplate(1036)
 >$c.MailOTP.Templates
->Set-MFAProvider -ProviderType Email -Data $c
+>Set-MFAProvider -ProviderType Email $c
 >```
 
 

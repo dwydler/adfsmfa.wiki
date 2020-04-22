@@ -29,7 +29,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >```powershell
 > $c = Get-MFAProvider -ProviderType Code
 >...
->Set-MFAProvider -ProviderType Code -Data $c
+>Set-MFAProvider -ProviderType Code $c
 >```
 
 
@@ -58,7 +58,7 @@ Property|Value|Comments
 >$c.WizardOptions = ([MFA.PSOTPWizardOptions]::NoAuthyAuthenticator
 >               -bxor [MFA.PSOTPWizardOptions]::NoGoogleAuthenticator)
 >$c.Algorithm = [MFA.PSHashMode]::SHA512
->Set-MFAProvider -ProviderType code -Data $c
+>Set-MFAProvider -ProviderType code $c
 >```
 
 

@@ -39,7 +39,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >```powershell
 > $c = Get-MFAProvider -ProviderType Azure
 >...
->Set-MFAProvider -ProviderType Azure -Data $c
+>Set-MFAProvider -ProviderType Azure $c
 >```
 
 
@@ -64,7 +64,7 @@ Property|Value|Comments
 >$c = Get-MFAProvider -ProviderType Azure
 >$c.Tenantid = "yourtenant.onmicrosoft.com"
 >$c.ThumbPrint = "FFFFF...0123"
->Set-MFAProvider -ProviderType Azure -Data $c
+>Set-MFAProvider -ProviderType Azure $c
 >```
 
 
