@@ -1,6 +1,6 @@
 # Localizing adfsmfa
 
-Currently, adfsfma supports 11 languages, English (default), French, Spanish, Italian, German, Dutch, Polish, Portuguese, Swedish, Romanian, Russian for the Web part, management console and PowerShell.
+Currently, adfsfma supports 11 languages, English (default), French, Spanish, Italian, German, Dutch, Polish, Portuguese, Swedish, Romanian, Russian, Danish and Japanese for the Web part, management console and PowerShell.
 
 ADFS is an identification platform, so code must be as reliable as possible.
 Rely on external resources not mastered is not recommended.
@@ -26,15 +26,18 @@ Country|Culture|LCID|Support
 :--------|:------:|:------:|:--------:
 **English**|en|1033|__Supported__
 **French**|fr|1036|__Supported__
-**Italian**|it|1040|Pull Request/**Supported**
-**Spanish**|es|1034|Pull Request only
-**German**|de|1031|Pull Request only
-**Dutch**|nl|1043|Pull Request only
-**Portuguese**|pt|2070|Pull Request only
-**Swedish**|sv|1053|Pull Request only
-**Romanian**|ro|1048|Pull Request only
-**Polish**|pl|1045|Pull Request only
-**Russian**|ru|1049|Pull Request only
+**Italian**|it|1040|Pull Requests/**Supported**
+**Spanish**|es|1034|Pull Requests only
+**German**|de|1031|Pull Requests only
+**Dutch**|nl|1043|Pull Requests only
+**Portuguese**|pt|2070|Pull Requests only
+**Swedish**|sv|1053|Pull Requests only
+**Romanian**|ro|1048|Pull Requests only
+**Polish**|pl|1045|Pull Requests only
+**Russian**|ru|1049|Pull Requests only
+**Danish**|da|1030|Pull Requests only
+**Japanese**|ja|1041|Pull Requests only
+**Quebec|fr-CA|3084|Pull Requests only
 **All Others ADFS languages**|||Not Provided at this time, Pull Request only
 
 
@@ -45,26 +48,26 @@ List of Languages supported by ADFS
 
 LCID|Country|Status|LCID|Country|Status
 :----:|:--:|:---:|:----:|:--:|:---:
-**1025**|ar||**1026**|bg
-**5146**|bs||**1029**|cs
-**1030**|da||**1031**|**de**| *
-**1032**|el||**2057**|en-GB
+**1025**|ar||**1026**|bg|
+**5146**|bs||**1029**|cs|
+**1030**|**da**|*|**1031**|**de**| *
+**1032**|el||**2057**|en-GB|
 **1033**|**en-US**| **|**1034**|**es**| *
-**2058**|es-MX||**1061**|et
-**1035**|fi||**3084**|fr-CA
-**1036**|**fr-FR**| **|**1037**|he
-**1050**|hr||**1038**|hu
-**1040**|**it**| **|**1041**|ja
-**1042**|ko||**1063**|lt
+**2058**|es-MX||**1061**|et|
+**1035**|fi||**3084**|**fr-CA**|*
+**1036**|**fr-FR**| **|**1037**|he|
+**1050**|hr||**1038**|hu|
+**1040**|**it**| **|**1041**|**ja**|*
+**1042**|ko||**1063**|lt|
 **1062**|lv||**1043**|**nl**| * 
 **1044**|no||**1045**|**pl**| *
-**2070**|**pt**| *|**1046**|pt-BR
+**2070**|**pt**| *|**1046**|pt-BR|
 **1048**|**ro**| *|**1049**|**ru**| *
-**1051**|sk||**1060**|sl
+**1051**|sk||**1060**|sl|
 **2074**|sr-Latn-RS||**1053**|**sv**| *
-**1054**|th||**1055**|tr
-**1058**|uk||**4100**|zh-HANS
-**1028**|zh-HANT
+**1054**|th||**1055**|tr|
+**1058**|uk||**4100**|zh-HANS|
+**1028**|zh-HANT||||
 
 (**) Supported languages
 
