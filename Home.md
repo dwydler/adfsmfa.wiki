@@ -19,6 +19,7 @@ ___
   * [Microsoft Azure Provider](08E-MFA%20Azure%20Provider)
 * [Users management](09-Users%20Management)
 * [PowerShell Commands](10-PowerShell%20Commands)
+* [Localization](11-Localization)
 ___
 ## Change Log
 
