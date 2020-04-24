@@ -37,7 +37,7 @@ Country|Culture|LCID|Support
 **Russian**|ru|1049|Pull Requests only
 **Danish**|da|1030|Pull Requests only
 **Japanese**|ja|1041|Pull Requests only
-**Quebec|fr-CA|3084|Pull Requests only
+**Quebec**|fr-CA|3084|Pull Requests only
 **All Others ADFS languages**|||Not Provided at this time, Pull Request only
 
 
