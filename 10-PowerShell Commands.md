@@ -41,6 +41,7 @@ You can type  PS>get-help command -full view syntax.
 ### Managing Providers
 - Get-MFAProvider
 - Set-MFAProvider
+- Export-MFAMailTemplates (email provider)
 
 ### Managing Storage
 - Get-MFAStore
@@ -55,6 +56,7 @@ You can type  PS>get-help command -full view syntax.
 - Get-MFASecurity
 - Set-MFASecurity
 - Set-MFAEncryptionVersion
+- Update-MFACredentials
 - Install-MFACertificate
 - Install-MFACertificateForADFS
 - Update-MFACertificatesAccessControlList

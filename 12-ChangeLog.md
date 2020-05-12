@@ -1,4 +1,73 @@
+# MFA 3.0 for ADFS (2019/2016/2012R2)
+04/24/2020
+### Version 3.0 with Biometric authentication (WebAuthN)
+##### Build : 3.0.0.10
 
+#### Enhancements
+- New languages generated with "Azure Cognitive Services" So, it's not perfect...
+-- **Danish**
+-- **Japanese**
+-- **Quebec** 
+
+If you have better translations, you can make a pull request with your modified resources files
+
+Uninstall prior msi (3.0.0.x)
+install this one (3.0.0.10)
+
+# MFA 3.0 for ADFS (2019/2016/2012R2)
+04/22/2020
+### Version 3.0 with Biometric authentication (WebAuthN)
+##### Build : 3.0.0.3
+
+#### Enhancements
+- administrative emails are send now by default the "default country language", no change for mails initiated by users. see :  https://github.com/neos-sdi/adfsmfa/issues/99
+
+Uninstall prior msi (3.0.0.x)
+install this one (3.0.0.3)
+
+# MFA 3.0 for ADFS (2019/2016/2012R2)
+04/16/2020
+### Version 3.0 with Biometric authentication (WebAuthN)
+##### Build : 3.0.0.2
+
+#### Enhancements
+- ADDS added support for multiple subdomains and multiple forests. see :  https://github.com/neos-sdi/adfsmfa/issues/97
+
+Uninstall prior msi (3.0.0.x)
+install this one (3.0.0.2)
+
+# MFA 3.0 for ADFS (2019/2016/2012R2)
+04/07/2020
+### Version 3.0 with Biometric authentication (WebAuthN)
+##### Build : 3.0.0.1
+
+#### Bug corrections
+- Registry keys problem resolved. see :  https://github.com/neos-sdi/adfsmfa/issues/96
+
+Uninstall prior msi (3.0.0.0)
+install this one (3.0.0.1)
+
+
+# MFA 3.0 for ADFS (2019/2016/2012R2)
+04/04/2020
+### Version 3.0 with Biometric authentication (WebAuthN)
+##### Build : 3.0.0.0
+
+#### Enhancements
+- All communications between Adfs Server ar now made with __WinRM__ (WsMan). Legacy protocols have been removed.
+- You have to run the PS cmdlet __Set-MFAFirewallRules__
+- Ports __5985__ (WinRM http), __5986__ (WinRM https), __5987__ (MFA TCP Service) must be open in local firewalls
+- You must enable WinRM on each Adfs Server : at command prompt type __WinRM quickconfig__.
+- Installation and Configuration Windows Remote Management : https://docs.microsoft.com/en-us/windows/win32/winrm/installation-and-configuration-for-windows-remote-management.
+- Added 3 PowerShell cmdlet to manage configuration cache 
+
+__Remember that this version require that your servers have the Microsoft .Net Framework 4.7.2 up to date !!
+Biometric Provider require that.__
+See : https://github.com/abergs/fido2-net-lib/pull/65
+
+follow steps : https://github.com/neos-sdi/adfsmfa/wiki/03-UpgradeFromPrevious
+Uninstall prior msi (2.x.x.x)
+install this one (3.0.0.0)
 
 # MFA 2.5 for ADFS (2019/2016/2012R2)
 03/05/2020

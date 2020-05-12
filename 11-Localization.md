@@ -24,20 +24,32 @@ Not supported languages where translated with "Microsoft Cognitives Services" tr
 
 Country|Culture|LCID|Support
 :--------|:------:|:------:|:--------:
-**English**|en|1033|__Supported__
-**French**|fr|1036|__Supported__
+**English**|en|9|__Supported__
+**English - US**|en-US|1033|**Supported**
+**English - GB**|en-GB|2057|**Supported**
+**French**|fr|12|__Supported__
+**French - France**|fr-FR|1036|**Supported**
+**French - Canada**|fr-CA|3084|Pull Requests only
 **Italian**|it|1040|Pull Requests/**Supported**
-**Spanish**|es|1034|Pull Requests only
-**German**|de|1031|Pull Requests only
+**Spanish**|es|10|Pull Requests only
+**Spanish - Spain**|es-ES|3082|Pull Requests only
+**Spanish - Traditional**|es-ES|1034|Pull Requests only
+**Spanish - Mexico**|es-MX|2058|Pull Requests only
+**German**|de|7|Pull Requests only
+**German - Germany**|de-DE|1031|Pull Requests only
+**German - Austria**|de-AT|3079|Pull Requests only
+**German - Switzerland**|de-CH|2055|Pull Requests only
 **Dutch**|nl|1043|Pull Requests only
-**Portuguese**|pt|2070|Pull Requests only
+**Portuguese**|pt|22|Pull Requests only
+**Portuguese - Portugal**|pt-PT|2070|Pull Requests only
+**Portuguese - Brazil**|pt-BR|1046|Pull Requests only
 **Swedish**|sv|1053|Pull Requests only
 **Romanian**|ro|1048|Pull Requests only
 **Polish**|pl|1045|Pull Requests only
 **Russian**|ru|1049|Pull Requests only
-**Danish**|da|1030|Pull Requests only
+**Danish**|da|6|Pull Requests only
+**Danish - Danemark**|da-DK|1030|Pull Requests only
 **Japanese**|ja|1041|Pull Requests only
-**Quebec**|fr-CA|3084|Pull Requests only
 **All Others ADFS languages**|||Not Provided at this time, Pull Request only
 
 
@@ -51,9 +63,9 @@ LCID|Country|Status|LCID|Country|Status
 **1025**|ar||**1026**|bg|
 **5146**|bs||**1029**|cs|
 **1030**|**da**|*|**1031**|**de**| *
-**1032**|el||**2057**|en-GB|
+**1032**|el||**2057**|**en-GB**|*
 **1033**|**en-US**| **|**1034**|**es**| *
-**2058**|es-MX||**1061**|et|
+**2058**|**es-MX**|*|**1061**|et|
 **1035**|fi||**3084**|**fr-CA**|*
 **1036**|**fr-FR**| **|**1037**|he|
 **1050**|hr||**1038**|hu|
@@ -61,7 +73,7 @@ LCID|Country|Status|LCID|Country|Status
 **1042**|ko||**1063**|lt|
 **1062**|lv||**1043**|**nl**| * 
 **1044**|no||**1045**|**pl**| *
-**2070**|**pt**| *|**1046**|pt-BR|
+**2070**|**pt**| *|**1046**|**pt-BR**|*
 **1048**|**ro**| *|**1049**|**ru**| *
 **1051**|sk||**1060**|sl|
 **2074**|sr-Latn-RS||**1053**|**sv**| *
@@ -114,5 +126,79 @@ How to do ?
 - 13- Get the __.resources__ files corresponding to the .resx files you have modified
 - 14- Copy the __.resources__ files on the different ADFS servers in __C:\Program Files\MFA\ResourceSet__
 - 15- Restart the ADFS services (net stop adfssrv and net start adfssrv)
-
 - 16- Done!
+
+
+
+## Replacing default emails templates
+
+You must provide an html file as an email template
+
+**For mail templates you must provide some properties**
+
+ - LCID for localization (1033, 1034, 1036, 3082, and more, watch for supported LCIDs)
+ - FileName path to html file
+ - Enabled Is the template active
+
+>```powershell
+>$c = Get-MFAProvider -ProviderType Email
+>$c.MailOTP.AddTemplate(1033, "c:\yourpath\yourtemplate.html", $True)
+>$c.MailOTP.RemoveTemplate(1036)
+>$c.MailOTP.Templates
+>Set-MFAProvider -ProviderType Email $c
+>```
+
+
+
+## Cloning default emails templates
+
+You can clone all email templates in **Program Files\MFA\MailTemplates\LCID** for a specific Language/LCID.
+
+> ```powershell
+> Export-MFAMailTemplates -LCID 1033
+> Export-MFAMailTemplates -LCID 7  # All German languages
+> ```
+
+And modify these files according your needs.
+
+
+
+### Your html files must contains placeholders
+
+#### TOTP Mail
+
+>- {0} Company (string)
+>- {1} User Name (string)
+>- {2} Mail address (string)
+>- {3} Phone number (string)
+>- {4} Preferred MFA method (code, mail, sms) (string)
+
+#### Secure Key Mail
+
+>- {0} Company (string)
+>
+>- {1} User Name (string)
+>
+>- {2} Security Key (string)
+>
+>- {3} QR Code (graphic)  // Something like that in your HTML file 
+>
+> ```html
+> <img id="qr" src="cid:{3}"/>
+> ```
+>
+> 
+
+#### Inscription Mail
+
+>- {0} Company (string)
+>- {1} User Name (string)
+>- {2} Mail address (string)
+>- {3} Phone number (string)
+>- {4} Preferred MFA method (code, mail, sms) (string)
+
+#### Notification Mail
+
+>- {0} User Name (string)
+>- {1} Company (string)
+
