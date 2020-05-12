@@ -43,7 +43,7 @@ Property|Value|Comments
 **Port**|int|Your email server port<br>Sample : 587
 **UseSSL**|True/False|Does your email server use secure connection
 **UserName**|string|Account used to connect and send message from your email server
-**Password**|string| Password user with the account<br>this value is encrypted in config file with AES128 
+**Password**|string| Password user with the account<br>this value is encrypted in config file with AES256 
  **Anonymous**                      |False|If true no need to specify UserName and Password
 **DeliveryNotifications**|True/False|If the provider supports errors notifications, receive an email on error
 **AllowedDomains(1)(2)**|object|List of domains only allowed for users<br>Sample : your company domain or sub domains
@@ -108,6 +108,7 @@ Prohibit domain names specific to users
 You must provide an html file as an email template
 
 **For mail templates you must provide some properties**
+
  - LCID for localization (1033, 1034, 1036, 3082, and more, watch for supported LCIDs)
  - FileName path to html file
  - Enabled Is the template active
@@ -119,6 +120,18 @@ You must provide an html file as an email template
 >$c.MailOTP.Templates
 >Set-MFAProvider -ProviderType Email $c
 >```
+
+
+
+**Export and register all email templates for a language**
+
+All mail templates for a specific LCID are exported to C:\Program Files\MFA\MailTemplates\{LCID} as html files.
+
+> ```powershell
+> Export-MFAMailTemplates -LCID 1033
+> Export-MFAMailTemplates -LCID 1036
+> Export-MFAMailTemplates -LCID 7
+> ```
 
 
 

@@ -41,14 +41,14 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 | **MaxRetries**     |        3         | Maximum number of identification errors before rejecting the connection |
 | **LibVersion**     |        V2        | Encryption library version<br/>**V1** : All versions before 2.4<br/>**V2** : version 2.4 and upper |
 | **ReplayLevel**    |     Disabled     | - **Disabled** : No replay detection<br>- **Full** : replay detection enabled<br>- **Intermediate** : replay detection enabled except from the same ip address (useful for developers) |
-| **XORSecret**      |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with AES128 |
+| **XORSecret**      |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with AES256 |
 | **PinLength(1)**   |        4         | PIN length wehen using pin (activation on each provider)     |
 | **DefaultPin(1)**  |       1234       | Default PIN value                                            |
 |                    |                  |                                                              |
 |                    |                  | **Super User Account**                                       |
 | **DomainAddress**  | empty (optional) | domain address in LDAP format -> mydomain.com                |
 | **Account**        | empty (optional) | All request to ADDS are made under ADFS Service Account.<br> If you have authentication problems, you can specify the "Super User" account to use to access ADDS forests.<br/>**domain\account** is the required format<br>or<br>**domain\account$** for managed service account |
-| **Password**       | empty (optional) | Password used with account<br>this value is encrypted in config file with AES128 |
+| **Password**       | empty (optional) | Password used with account<br>this value is encrypted in config file with AES256 |
 
 *(1) Only available with PowerShell*
 
@@ -297,7 +297,7 @@ List of all properties you can access using **Get-MFASecurity -Kind WSMAN** and 
 - Enable Notifications on configuration changes (email provider must be active)
 - Make ADFS Account member of ADFS Admin group
 - Remove Local Administrator privileges for the ADFS Account.
-- Ajust Rights on Certificates with appropriate cmdlet
+- Adjust Rights on Certificates with appropriate cmdlet
 - Enable firewall rules between Farm servers
 
 
