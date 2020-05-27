@@ -3,7 +3,7 @@
 **What I Know** (password) and **What I Hold** (device) or **Who I Am** (biometric) are the keys of MFA.
 
 ___
-## Installation & Documentation (Version 3.0)
+## Installation & Documentation (version 3.0)
 * [Installation](01-Installation)
 * [UnInstallation](02-UnInstallation)
 * [Upgrade from previous versions](03-UpgradeFromPrevious)
@@ -41,6 +41,6 @@ Founded in Paris in 2001, the source of Neos-SDI’s success is attributed to ov
 
 Feel free to follow our projects on Github
 
-[Multi-Factor Authentication for ADFS](https://github.com/neos-sdi/adfsmfa)
+[Multi-Factor Authentication for Microsoft ADFS](https://github.com/neos-sdi/adfsmfa)
 
 [SharePoint Identity Service Application (Claim Provider for SharePoint)](https://github.com/neos-sdi/spidenityservice)
