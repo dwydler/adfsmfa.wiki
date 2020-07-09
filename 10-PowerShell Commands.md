@@ -42,6 +42,7 @@ You can type  PS>get-help command -full view syntax.
 - Get-MFAProvider
 - Set-MFAProvider
 - Export-MFAMailTemplates (email provider)
+- Install-MFASamples (samples for developpers)
 
 ### Managing Storage
 - Get-MFAStore
@@ -50,7 +51,6 @@ You can type  PS>get-help command -full view syntax.
 
 - New-MFADatabase
 - Upgrade-MFADatabase
-- New-MFASecretKeysDatabase
 
 ### Managing Security
 - Get-MFASecurity

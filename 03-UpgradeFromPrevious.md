@@ -101,7 +101,7 @@ Please follow these steps in sequence
 
 
 
-### If MMC not loading in 2.5.0.0
+### If MMC not loading in 3.0
 
 see issue https://github.com/neos-sdi/adfsmfa/issues/20
 >```

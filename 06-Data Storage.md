@@ -1,8 +1,11 @@
 # Managing Data Storage
 During the initial configuration of the component, there is a very important configuration parameter to take into account : How to store users metadata ? 
-You can decide whether to store users' MFA metadata in ADDS attributes or to use SQLServer as a repository.
+You can decide whether to store users' MFA metadata in **ADDS** attributes or to use **SQLServer** as a repository.
 Below are a few items that can help you choose.
-The default is to use ADDS as repository
+<u>The default is to use ADDS as repository</u>
+
+You also have the possibility of implementing your own component allowing to store the information of the users according to your wishes.<BR>The first thing to come to mind is not to use SQL-Server, whose license cost is significant (even under Linux ...), therefore new types of databases, Web services or a security appliance. <BR>For this, you must develop a custom component that you can integrate into the configuration of MFA. <BR>This component must be deployed by you on each adfs server on your farm. <BR>This component should derive from the class provided: **DataRepositoryService**, as well as from the **IWebAuthNDataRepositoryService** interface.
+The easiest way is to take inspiration from the standard code (ADDS, SQL) or the example provided **InMemoryDataRepositoryService**, and **InMemoryKeys(2)RepositoryService**
 
 
 
@@ -55,6 +58,7 @@ Property|Default Value|Comments
 **RSACertificateAttribute**| msDS-cloudExtensionAttribute17 |Attribute used to store RSA Certificate when using RSA per user
 **EnabledAttribute**| msDS-cloudExtensionAttribute18 |Boolean, specify if the user account for MFA is enabled. Access would be allowed depending of the Policy Template you choose.
 **MaxRows**|10000|Maximum rows per ldap query
+**UseSSL**|False|By default, LDAP requests pass in clear on the network, but the authentication phase is secure, the identification informations (credentials) are encrypted (challenge).<BR>You can, if you deploy the appropriate SSL certificates on your domain controllers, the use of ldaps (port 636) to secure all of the ldap streams. However port 389 cannot be disabled, this is required for the initialization of the secure connection.
 
 
 
@@ -229,3 +233,47 @@ And you must deploy this cert on all others ADFS servers*
 >Update-MFACertificatesAccessControlList 
 >```
 
+
+
+## Configuring Custom Storage Mode
+
+If you have choose to use CUSTOM Storage, you must verify or modify your config.
+
+To view your configuration you must use PowerShell applets or the MMC.
+To Use Custom Mode, you must create a .Net component and deploy it on each adfs server (not proxies)<br>One component must derive form **DataRepositoryService**, and implement the **IWebAuthNDataRepositoryService** interface.<BR>And another component must derive from **KeysRepositoryService** for Keys storage
+
+Log on the a primary Adfs server  as administrator
+
+>+ Launch a new PowerShell session as administrator
+>+ type **get-help Get-MFAStore –detailed** to get information.
+>+ type **get-help Set-MFAStore –detailed** to get information.
+>+ Enter your commands
+>
+>```powershell
+>Get-MFAStore -Store CUSTOM
+>```
+>
+>```powershell
+>$c = Get-MFAStore -Store CUSTOM
+>...
+>Set-MFAStore -Store CUSTOM -Config $c
+>```
+
+
+### Properties Description
+
+| Property                                       |  Default Value   | Comments                                                     |
+| :--------------------------------------------- | :--------------: | :----------------------------------------------------------- |
+| **Active**                                     |      False       | True if Custom Mode is Enabled                               |
+| **ConnectionString**                           | empty (required) | Connection string used to connect to your repository         |
+| **MaxRows**                                    |      10000       | Maximum rows per SQL query                                   |
+| **DataRepositoryFullyQualifiedImplementation** |      string      | Fully Qualified Class implementation for **DataRepositoryService** |
+| **KeysRepositoryFullyQualifiedImplementation** |      string      | Fully Qualified Class implementation for **KeysRepositoryService** |
+| **Parameters**                                 |      string      | Your custom parameters                                       |
+
+### Configuring Custom Mode with MMC
+
+>+ Log on the a primary Adfs server  as administrator
+>+ Launch MMC snappin
+
+![MMC CUST](CustomStore.png)

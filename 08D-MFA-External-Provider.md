@@ -25,12 +25,10 @@ More details in chapter "Development".
 
 - **Neos.IdentityServer.MultiFactor.Samples**
   - **QuizProviderSample** a full implementation of ```IExternalProvider```, with one and two way interactions.<br>You must watch at this project if you want to develop your own provider.
-  - **NeosOTPProvider430** a full implementation of ```IExternalProvider``` for OTP provider replacement (4 dgits every 30 seconds)
-- **Neos.IdentityServer.MultiFactor.SMS.Azure**
+  - **NeosOTPProvider430** a full implementation of ```IExternalProvider``` for **TOTP** provider replacement (4 dgits every 30 seconds)
+
   - **NeosSMSProvider** a full implementation of ```IExternalProvider``` for Azure MFA (old aPI, PhoneFactors)
   - **SMSCall** a legacy implementation of ```IExternalOTPProvider``` for Azure MFA (old api, PhoneFactors)
-- **Neos.IdentityServer.MultiFactor.SMS.Samples**
-  - **SMSCall** a legacy implementation of ```IExternalOTPProvider``` working with an hardware appliance 
 
 
 
@@ -81,6 +79,7 @@ Property|Value|Comments
 >     $c.Parameters = "My parameters string, value1=1, value2=2
 >Set-MFAProvider -ProviderType External $c
 >```
+
 
 
 ## Managing MFA External Provider with MMC

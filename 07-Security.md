@@ -49,6 +49,7 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 | **DomainAddress**  | empty (optional) | domain address in LDAP format -> mydomain.com                |
 | **Account**        | empty (optional) | All request to ADDS are made under ADFS Service Account.<br> If you have authentication problems, you can specify the "Super User" account to use to access ADDS forests.<br/>**domain\account** is the required format<br>or<br>**domain\account$** for managed service account |
 | **Password**       | empty (optional) | Password used with account<br>this value is encrypted in config file with AES256 |
+| **UseSSL**         |      False       | - **False** ADDS Request made with **ldap** (ldap://domain:389)<BR>- **True** ADDS Requests made with **ldaps** (ldap://domain:636)<BR>      You must deploy SSL certificates on all your domain controllers |
 
 *(1) Only available with PowerShell*
 
@@ -86,7 +87,26 @@ RNG are the simplest method to generate a random key for each user, these keys a
 
 ------
 
+# AES Security Properties Description
 
+List of all properties you can access using **Get-MFASecurity -Kind AES** and update with **Set-MFASecurity -Kind AES**
+
+AES is a strong and secure symmetric encryption method to generate a random key for each user, these keys are only encrypted with the security XORKey property, these keys are stored with other metadata in ADDS attribute or in SQL database.
+
+| Properties          | Default Values | Comments                                                     |
+| :------------------ | :------------: | :----------------------------------------------------------- |
+| **AESKeyGenerator** | AESSecret1024  | Key length for **AES** generator<br/><br/>**AESSecret512**<br/>**AESSecret1024** |
+
+
+
+## Managing AES Security with MMC
+
+>+ Log on the a primary ADFS server  as administrator
+>+ Launch MMC snappin
+
+![MMC AES](AESSecurityconfig.png)
+
+------
 
 # RSA Security Properties Description
 
@@ -117,7 +137,33 @@ On each Adfs server you must run the cmdlet **Update-MFACertificatesAccessContro
 
 ------
 
+# Custom Security Properties Description
 
+List of all properties you can access using **Get-MFASecurity -Kind Custom** and update with **Set-MFASecurity -Kind Custom**
+
+If the different encryption systems do not suit you or you have specific problems, you can develop your own encryption solution.<br>You must develop a component that implements the **ISecretKeyManager** interface and optionally the **ISecretKeyManagerActivator** interface.<br>See the example: Caesar's code
+
+| Properties                             | Default Values | Comments                                                     |
+| :------------------------------------- | :------------: | :----------------------------------------------------------- |
+| **CustomFullyQualifiedImplementation** |     string     | Fully Qualified Class implementation for **ISecretKeyManager** and **ISecretKeyManagerActivator** interfaces |
+| **CustomParameters**                   |     string     | You custom parameters                                        |
+
+
+
+## Managing Custom Security with MMC
+
+>+ Log on the a primary ADFS server  as administrator
+>+ Launch MMC snappin
+
+![MMC CUSTKEYS](CustomSecurityconfig.png)
+
+
+
+
+
+
+
+------
 
 # BIOMETRICS Security Properties Description
 
@@ -165,95 +211,6 @@ This brings many benefits, such as easier and safer logins and makes phishing at
 
 
 
-# CUSTOM Security Properties Description
-
-List of all prperties you can access using **Get-MFASecurity -Kind CUSTOM** and update with **Set-MFASecurity -Kind CUSTOM**
-
-The Secret Key Manager as no implementation, just one sample working with an SQL Database.
-To develop your own component you must implement the ```ISecretKeyManager``` interface and derive your component from the ```KeysRepositoryService``` abstract class.
-These interfaces and the necessary classes are found in the ```Neos.IdentityServer.MultiFactor.Common``` assembly.
-
-When choosing **CUSTOM** mode, we use a certificate par user to encrypt the random key, and we include inside the name of the user
-A verification is made when the user logon. the key can not be shared between multiple users.
-Encryption is done with RSA 2048 bits and CNG padding is used if available.
-User key must be nenewed when the certificate expires or simply if you change it.
-Because users keys and certificates are store in SQL Server database, you must create a database on a full instance of SQL Server with **New-MFASecretKeysDatabase** PowerShell cmdlet.
-If you are using an SQL Server 2016 instance or up, you can use **encrypted columns** to be compliant with **RGPD** (GDPR).
-In this case, only ADFS Servers can read database informations, not your DBA's... otherwise you need to deploy the certificate on your database server.
-
-This sample is now deprecated and superseded by RSA per user mode.
-
-More details in chapter "Development".
-
-**Neos.IdentityServer.Multifactor.Keys.Sample**
-
-- **DBKeysRepositoryService** a full implementation of ```KeysRepositoryService``` and ```ISecretKeyManager```.<br>You must watch at this project if you want to develop your own Secret Keys Repository Service or interact with an appliance.
-
-  
-
-## Managing MFA External Keys Manager Properties
-
-| Property                        | Value       | Comments                                                     |
-| ------------------------------- | ----------- | ------------------------------------------------------------ |
-| **ConnectionString**            | string      | Database connection string                                   |
-| **FullQualifiedImplementation** | string      | If you want to replace default Key manager with your own solution, you must specify the Full Qualified replacement Class This implementation MUST implement **ISecretKeyManager** interface |
-| **Parameters**                  | string      | Configuration parameters passed to the component             |
-| **IsAlwaysEncrypted**           | False       | If True, using SQL Server 2016 encrypted columns             |
-| If using Encrypted Columns      |             |                                                              |
-| **ThumbPrint**                  | 89C4...CB28 | Encrypted columns certificate ThumbPrint This certificate must be deployed on each ADFS Server, password is blank, at **machine/personal** level in certstore |
-| **CertificateValidity**         | 5           | Validity of the certificate (in years)                       |
-| **CertReuse**                   | False       | if True, do not generate a new certificate for columns encryption |
-| **KeyName**                     | adfsmfa     | Name of the encryption columns SQLServer Key, you can change it if you want |
-
-There is no MMC interface for this mode
-
-
-
-## Creating MFA Custom Keys Database
-
-> - Log on the a primary ADFS server as administrator
-> - Launch a new PowerShell session as administrator
-> - type **get-help New-MFASecretKeysDatabase –detailed** to get information.
-> - Enter your command
->
-> ```
-> # Using an SQL account for connecting to the MFA Keys Database
-> New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
->        -UserName sqlaccount -Password pass
-> 
-> # Using a domain account for connection to the MFA Keys Database
-> New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
->        -UserName Domain\ADFSaccount
-> 
-> # Using ADFS managed account for connecting to the new MFA Keys Database
-> New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
->         -UserName Domain\ADFSManagedAccount$
-> ```
->
-> Creating a MFA Database with **Always Encrypted Columns** (SQLServer 2016+)
->
-> ```
-> # Using an SQL account for connecting to the MFA Keys Database
-> New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
->        -UserName Domain\ADFSaccount -Encrypted
-> 
-> # Using a domain account for connection to the MFA Keys Database
-> New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
->        -UserName Domain\ADFSaccount -Encrypted -EncryptedKeyName mykey
-> 
-> # Using ADFS managed account for connecting to the new MFA Keys Database
-> New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
->        -UserName Domain\ADFSManagedAccount$ -Encrypted -ReuseCertificate
->        -ThumPrint  0123456789ABCDEF...
-> New-MFASecretKeysDatabase -ServerName SQLServer\Instance -DatabaseName MFAKeysDB
->         -UserName Domain\ADFSManagedAccount$ -Encrypted -ReuseCertificate
->         -ThumPrint  0123456789ABCDEF... -EncryptedKeyName mykey
-> ```
-
-------
-
-
-
 # WinRM Security Properties Description
 
 List of all properties you can access using **Get-MFASecurity -Kind WSMAN** and update with **Set-MFASecurity -Kind WSMAN**
@@ -285,6 +242,8 @@ List of all properties you can access using **Get-MFASecurity -Kind WSMAN** and 
 ![MMC WSMAN](WSMAN.png)
 
 
+
+------
 
 # Create a highly secure configuration
 
