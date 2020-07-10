@@ -29,16 +29,16 @@ Country|Culture|LCID|Support
 **English - GB**|en-GB|2057|**Supported**
 **French**|fr|12|__Supported__
 **French - France**|fr-FR|1036|**Supported**
-**French - Canada**|fr-CA|3084|Pull Requests only
+**French - Canada**|fr-CA|3084|**Supported**
 **Italian**|it|1040|Pull Requests/**Supported**
 **Spanish**|es|10|Pull Requests only
 **Spanish - Spain**|es-ES|3082|Pull Requests only
 **Spanish - Traditional**|es-ES|1034|Pull Requests only
 **Spanish - Mexico**|es-MX|2058|Pull Requests only
-**German**|de|7|Pull Requests only
-**German - Germany**|de-DE|1031|Pull Requests only
-**German - Austria**|de-AT|3079|Pull Requests only
-**German - Switzerland**|de-CH|2055|Pull Requests only
+**German**|de|7|Pull Requests/**Supported**
+**German - Germany**|de-DE|1031|Pull Requests/**Supported**
+**German - Austria**|de-AT|3079|Pull Requests/**Supported**
+**German - Switzerland**|de-CH|2055|Pull Requests/**Supported**
 **Dutch**|nl|1043|Pull Requests only
 **Portuguese**|pt|22|Pull Requests only
 **Portuguese - Portugal**|pt-PT|2070|Pull Requests only
@@ -62,11 +62,11 @@ LCID|Country|Status|LCID|Country|Status
 :----:|:--:|:---:|:----:|:--:|:---:
 **1025**|ar||**1026**|bg|
 **5146**|bs||**1029**|cs|
-**1030**|**da**|*|**1031**|**de**| *
-**1032**|el||**2057**|**en-GB**|*
+**1030**|**da**|*|**1031**|**de**| ** 
+**1032**|el||**2057**|**en-GB**|**
 **1033**|**en-US**| **|**1034**|**es**| *
 **2058**|**es-MX**|*|**1061**|et|
-**1035**|fi||**3084**|**fr-CA**|*
+**1035**|fi||**3084**|**fr-CA**|**
 **1036**|**fr-FR**| **|**1037**|he|
 **1050**|hr||**1038**|hu|
 **1040**|**it**| **|**1041**|**ja**|*
