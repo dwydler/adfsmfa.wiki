@@ -5,7 +5,7 @@ Below are a few items that can help you choose.
 <u>The default is to use ADDS as repository</u>
 
 You also have the possibility of implementing your own component allowing to store the information of the users according to your wishes.<BR>The first thing to come to mind is not to use SQL-Server, whose license cost is significant (even under Linux ...), therefore new types of databases, Web services or a security appliance. <BR>For this, you must develop a custom component that you can integrate into the configuration of MFA. <BR>This component must be deployed by you on each adfs server on your farm. <BR>This component should derive from the class provided: **DataRepositoryService**, as well as from the **IWebAuthNDataRepositoryService** interface.
-The easiest way is to take inspiration from the standard code (ADDS, SQL) or the example provided **InMemoryDataRepositoryService**, and **InMemoryKeys(2)RepositoryService**
+The easiest way is to take inspiration from the standard code (ADDS, SQL) or the example provided **InMemoryDataRepositoryService**, and **InMemoryKeys2RepositoryService**
 
 
 
@@ -15,9 +15,8 @@ Servers|ADDS|ADDS Comments|SQL|SQL Comments
 :---|:---:|:---|:---:|:---
 **Single<br> ADFS<br> Server**|Yes|**Pro**<br>- Most simple configuration<br>- No need of external platform.<br>- Data is replicated against All DCs<br>- Can work with any ADDS Schema version<br><br>**Cons**<br>- Data replication can take some time<br>- Not a good practice to write on AD :smiley:<br>- Default config require ADDS Schema 2012|Maybe|**Pro**<br>- Easy to share data with other applications<br>- No replication of data needed<br>- Must be used with “AdfsLocalClaimsProviderTrust” and <br>“AdfsLdapServerConnection” Adfs 2016<br><br>**Cons**<br>- Need of additional platform (SQL-Server).<br>- No replication of data, need backup strategy or Always On replication.<br>- Management is let to DBAs, not to security admins.
 **Multiple<br> ADFS<br> Servers**|Yes|**Pro**<br>- Most simple configuration<br>- No need of external platform.<br>- Data is replicated against All DCs<br>- Can work with any ADDS Schema version<br><br>**Cons**<br>- Data replication can take some time<br>- Not a good practice to write on AD :smiley:<br>- Default config require ADDS Schema 2012|Yes|**Pro**<br>- Easy to share data with other applications<br>- No replication of data needed<br>- Must be used with “AdfsLocalClaimsProviderTrust” and <br>“AdfsLdapServerConnection” Adfs 2016<br><br>**Cons**<br>- Need of additional platform (SQL-Server).<br>- No replication of data, need backup strategy.<br>- Management is let to DBAs, not to security admins.<br>- Depending of your network configuration (DMZ or other) access to SQL instance must be granted and secured.
-**I want to<br> use RSA<br> security options**|Yes|**Pro**<br>It's a feature|Yes|**Pro**<br>It's a feature
+**I want to<br> use RSA/AES<br> security options**|Yes|**Pro**<br>It's a feature|Yes|**Pro**<br>It's a feature
 **I want to<br> use RSA<br> security certificates<br>per user**|Yes|**Pro**<br>It's a feature|Yes|**Pro**<br>It's a feature
-**I want to<br> use CUSTOM RSA security options**|Yes|**Pro**<br>It's a feature<br><br>**Cons**<br>- Require additional configuration (New-MFASecretKeysDatabase)<br>- Require a full SQLServer Server for storage<br>- Deprecated and replaced by RSA|Yes|**Pro**<br>It's a feature<br><br>**Cons**<br>- Require additional configuration (New-MFASecretKeysDatabase)<br>- Require a full SQLServer Server for storage<br>- Deprecated and replaced by RSA
 **Can I use<br>Local Claim Providers Trust<br> to authenticate users stored<br>in LDAP server and use MFA**<br>ADFS 2016+|No|ADFS requirements by design.<br><br>We cannot store users metadata in external LDAP server.|Yes|LDAP users can be registered with MFA when using SQL Mode
 
 

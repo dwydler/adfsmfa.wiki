@@ -112,23 +112,55 @@ The console and PowerShell do not allow resource-based translation.
 How to do ?
 
 - 1- Retrieve the complete code of the solution (version 2.3 or upper)
+
 - 2- unpack the source code on your workstation (no development tool required).
+
 - 3- On your adfs server move to __C:\Program Files\MFA\ResourceSet__
+
 - 4- Copy __ResGen.exe__ on your Workstation
+
 - 5- On Workstation
+
 - 6- Move to the directory ..\Manage_Resources
+
 - 7- Paste the Resgen.exe
+
 - 8- Execute: __0-import_resources.cmd__
+
 - 9- Execute: __1-edit_resources.cmd__
+
 - 10- Move to the directory __.. \Manage_Resources\Sources__
+
 - 11- With a text editor of your choice (__Notepad__, __TextPad__, __VS__, but not MSWord) modify the labels present in the different .resx files.
+
 - 12- Execute: __2-Build_resources.cmd (ES or FR or Other)__ you can add more languages if you want
+
 - 13- Get the __.resources__ files corresponding to the .resx files you have modified
+
 - 14- Copy the __.resources__ files on the different ADFS servers in __C:\Program Files\MFA\ResourceSet__
+
 - 15- Restart the ADFS services (net stop adfssrv and net start adfssrv)
+
 - 16- Done!
 
+  
 
+## Removing unwanted and experimental translations
+
+As mentioned above, many translations are performed automatically by Azure Cognitive Service. This level of translation is far from perfect.
+If you want to remove a language for the UI and PS part, and switch to English by default, you can delete the satellite resource assemblies of the language concerned on your servers.
+
+In C:\Windows\Microsoft.NET\assembly\GAC_MSIL
+Neos.IdentityServer.MultiFactor.resources\ **
+Neos.IdentityServer.MultiFactor.Common.resources\ **
+Neos.IdentityServer.MultiFactor.Administration.resources\ **
+Neos.IdentityServer.MultiFactor.Samples.resources\ **
+Neos.IdentityServer.MultiFactor.WebAuthN.Provider.resources\ **
+
+In C:\Program Files\MFA the concerned sub-directory.
+In C:\Program Files\WindowsPowerShell\Modules\Neos.IdentityServer.MultiFactor.Cmdlets the concerned sub-directory.
+
+**We still insist on having courageous contributors who can provide us with PRs containing the best translations.**
 
 ## Replacing default emails templates
 

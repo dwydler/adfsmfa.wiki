@@ -41,6 +41,7 @@ List of all prperties you can access using **Get-MFAConfig** and update with **S
 | **DefaultProviderMethod**  |   Choose    | Default  Provider for each new activated user (Choose, Code, Biometric, Email, External, Azure) |
 | **UiKind (*)**             |   Default   | Adfs UI configuration **Default**: Standard UI, **Default2019**: Centered UI (Adfs 2019 only or custom theme), it's better to use **Set-MFAThemeMode** cmdlet to change this values |
 | **UseUIPaginated (*)**     |    False    | Use of paginated UI introduced with Adfs 2019. it's better to use **Set-MFAThemeMode** cmdlet to change this values |
+| **ForcedLanguage (*)**     |    empty    | Used to force UI localization to a unique country (eg: de,  en, pt, ...) |
 
 *(\*) only available with PowerShell*
 ### Some Samples

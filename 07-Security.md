@@ -104,7 +104,7 @@ AES is a strong and secure symmetric encryption method to generate a random key 
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
-![MMC AES](AESSecurityconfig.png)
+![MMC AES](AESSecurityConfig.png)
 
 ------
 
