@@ -120,7 +120,7 @@ see issue https://github.com/neos-sdi/adfsmfa/issues/20
 
 ## Configuration for the new Biometric provider 
 
-This procedure is only applicable if your current version is <u>lower than version 2.5</u>.
+This procedure is only applicable if your current version is <u>lower than version 3.0</u>.
 First update the component as indicated above , then apply the SQL or ADDS procedure
 
 ### SQL Configuration
