@@ -2,6 +2,11 @@
 All Upgrade operations must be run by a user who have **Local Administration** rights on each Adfs server.
 Starting with Adfs 2016, this user must be in the **ADFS administration group**
 
+You should only use this procedure when the Major and / or Minor .net (Assemblies) version numbers are different from the one you want to install.
+
+For example your version is **2.2**.0.470 and the version to install is version **3.0**.2008.0, yes in this case you can apply the following.
+If your version is **3.0**.2008.0 and you want to update to **3.0**.2010.3, you just need to uninstall your current version and deploy the new MSI.
+
 
 
 ## Installation Upgrade
@@ -115,7 +120,8 @@ see issue https://github.com/neos-sdi/adfsmfa/issues/20
 
 ## Configuration for the new Biometric provider 
 
-
+This procedure is only applicable if your current version is <u>lower than version 2.5</u>.
+First update the component as indicated above , then apply the SQL or ADDS procedure
 
 ### SQL Configuration
 
