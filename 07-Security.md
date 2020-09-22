@@ -205,6 +205,15 @@ This brings many benefits, such as easier and safer logins and makes phishing at
 
 ![MMC BIO](BIOsecurityconfig.png)
 
+> If you want to use a security key (Yubico) with Windows Hello and your phone, you will find a functional configuration below.
+>
+> - with Windows Hello, the key will be marked as **PACKED**
+> - with your phone (NFC) the key will be marked as **fido-u2f**
+>
+> In this case, the key will be usable with only one of the 2 devices (otherwise a security error will be generated when recording: same key of two distinct types)
+
+![MMC BIO](BIOsecurityconfig2.png)
+
 
 
 ------
