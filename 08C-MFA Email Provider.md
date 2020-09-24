@@ -156,7 +156,7 @@ All mail templates for a specific LCID are exported to C:\Program Files\MFA\Mail
 >  <img id="qr" src="cid:{3}"/>
 >  ```
 >
->  
+> -  {4} Mail address (string)
 #### Inscription Mail
 >- {0} Company (string)
 >- {1} User Name (string)
