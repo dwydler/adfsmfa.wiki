@@ -42,7 +42,7 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 | **LibVersion**     |        V2        | Encryption library version<br/>**V1** : All versions before 2.4<br/>**V2** : version 2.4 and upper |
 | **ReplayLevel**    |     Disabled     | - **Disabled** : No replay detection<br>- **Full** : replay detection enabled<br>- **Intermediate** : replay detection enabled except from the same ip address (useful for developers) |
 | **XORSecret**      |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with AES256 |
-| **PinLength(1)**   |        4         | PIN length wehen using pin (activation on each provider)     |
+| **PinLength(1)**   |        4         | PIN length when using pin (activation on each provider) **must be between 4 and 9 digits** |
 | **DefaultPin(1)**  |       1234       | Default PIN value                                            |
 |                    |                  |                                                              |
 |                    |                  | **Super User Account**                                       |
