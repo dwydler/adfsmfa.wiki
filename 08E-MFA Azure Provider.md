@@ -52,6 +52,7 @@ Property|Value|Comments
 **EnrollWizard**|False|Does not supports Wizards, a hyper link to the AAD user profile is provided
 **ForceWizard(1)**|Disabled|Values can be **Disabled**, **Enabled**, **Strict**<br>When a user select "I do not have the code". After successful authentication, if enabled or strict, the user MUST execute the wizard to register all the required properties<br>If **Strict** the user cannot cancel the operation
 **PinRequired**|False|Does MFA require an additional code PIN
+||
 **TenantId**|string|yourtenant.onmicrosoft.com
 **Thumbprint**|FFFFF...0123|ThumbPrint of the certificate used when registering with **Azure MFA**
 **FullQualifiedImplementation(1)**|string|If you want to replace this provider with your own solution, you must specify the Full Qualified replacement class<br>This implementation MUST implement **IExternalProvider** or subclass **BaseExternalProvider** abstract class

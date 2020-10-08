@@ -37,6 +37,7 @@ Property|Value|Comments
 **EnrollWizard**|True/False|Does the provider supports Wizards, and Wizard is accessible to users
 **ForceWizard(1)**|Disabled|Values can be **Disabled**, **Enabled**, **Strict**<br>When a user select "I do not have the code". After successful authentication, if enabled or strict, the user MUST execute the wizard to register all the required properties<br>If **Strict** the user cannot cancel the operation
 **PinRequired**|False|Does MFA require an additional code PIN
+||
 **Company**|string|Name of your company (Contoso Corp),<br>This value will be displayed in the emails transmitted to users
 **From**|string|Sender's email account, must be a real account<br>Samples : admin@contoso.com, noreply@contoso.com, secure@contoso.com
 **Host**|string|Your email server hostname or IP<br>Sample : smtp.office365.com

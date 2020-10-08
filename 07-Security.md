@@ -234,7 +234,7 @@ List of all properties you can access using **Get-MFASecurity -Kind WSMAN** and 
 > - type **get-help Set-MFASecurity –detailed** to get information.
 > - Enter your command
 
-
+WsMan is used for communication and configuration live updates between ADFS farm servers
 
 | Property     |                            Value                             | Comments                                         |
 | ------------ | :----------------------------------------------------------: | ------------------------------------------------ |
@@ -296,6 +296,7 @@ List of all properties you can access using **Get-MFASecurity -Kind WSMAN** and 
 - Setup the super  user account 
 - Set **DeliveryWindow** to 300 seconds
 - Set **MaxRetries** to 3
+- Use ldaps (if your configuration is ADDS, and if you have deployed the adequate certificates on your domain controllers)
 
 ------
 
@@ -305,10 +306,11 @@ List of all properties you can access using **Get-MFASecurity -Kind WSMAN** and 
 
 - Totp Provider : **TOTPShadows** = 2
 - Totp Provider : **Algorithm** = SHA512
-- Totp Provider : **KeysFormat** = RSA
+- Totp Provider : **KeysFormat** = RSA Or AES
 - Totp Provider : **KeySize** = 1024 bits or up
 - Email Provider : **UseSSL** = true
 - Email Provider : do not use **Anonymous**
 - Email Provider : **DeliveryNotification** = true
 - Biometric Provider : **ChallengeSize** = 32 or up if possible (compatibility with some devices)
 - Biometric Security Options : choose defaults
+- Biometric Provider : **PinRequirements**    to secure with a pin all unsecure WebAuthN requests

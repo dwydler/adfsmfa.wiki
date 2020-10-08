@@ -42,6 +42,7 @@ Property|Value|Comments
 **EnrollWizard**|True/False|Does the provider supports Wizards, and Wizard is accessible to users
 **ForceWizard(1)**|Disabled|Values can be **Disabled**, **Enabled**, **Strict**<br>When a user select "I do not have the code". After successfull authentication, if enabled or strict, the user MUST execute the wizard to register all the required properties<br>If **Strict** the user cannot cancel the opération
 **PinRequired**|False|Does MFA require an additional code PIN
+||
 **TOTPShadows**|2|Number of "historic" codes allowed.<br>Sometimes 30 seconds are not enough for a user, in this case the first code displayed will be accepted for 1 minute and 30 seconds
 **Algorithm**|SHA1|Hash algorythm used to generate the final Key (QRCode or App)<br>**SHA1**, **SHA256**, **SHA384** and **SHA512**.<br>Authy App is supporting all of these hash modes<br>If you use SHA512 for example, the component will try a "downgrade" in case your OTP Application supports only SHA1
 **KeysFormat**|RNG|Type of generated Keys for users<br>- **RNG** : Random Number Generator<br>**- AES** : Advanced Encryption Standard <br>- **RSA** : Rivest Shamir Adlerman 2048 bits CNG<br>- **CUSTOM** : Your custom encryption system

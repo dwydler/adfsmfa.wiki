@@ -61,6 +61,7 @@ Property|Value|Comments
 **EnrollWizard**|True/False|Does the provider supports Wizards, and Wizard is accessible to users
 **ForceWizard(1)**|Disabled|Values can be **Disabled**, **Enabled**, **Strict**<br>When a user select "I do not have the code". After successfull authentication, if enabled or strict, the user MUST execute the wizard to register all the required properties<br>If **Strict** the user cannot cancel the opération
 **PinRequired**|False|Does MFA require an additional code PIN
+||
 **Company**|string|Name of your company (Contoso Corp),<br>This value can be displayed in the messages transmitted to users
 **Sha1Salt**|string|a text string, that can be used as a Salt
 **IsTwoWay**|boolean|boolean for information if one way or two way mode is available
