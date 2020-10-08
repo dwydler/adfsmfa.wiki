@@ -288,7 +288,7 @@ WsMan is used for communication and configuration live updates between ADFS farm
 
 ## Security
 
-- Select **RSA** for keys encryption. and **RSA per user** is better.
+- Select **RSA** for keys encryption. and **RSA per user** is better. Or **AES256**
 - If you select **RNG**, keysize must be 512 bits
 - Enable ReplayLevel : **Full** or **Intermediate**
 - Change the **XORKey** with your own. do it at installation, changing XORKey invalidate all stored password and keys 
