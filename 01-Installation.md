@@ -5,10 +5,9 @@ All installation operations must be run by a user who have **Local Administratio
 Starting with ADFS 2016, this user can be in the **Adfs administration group**
 
 - **Identity Claim**
-  - the Identity claim is **by design UPN** (common and recommended in federation projects 
-  -  http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn
-  - The identity claim is stored by Adfs at registration, so it not possible to change it
-
+  - the Identity claim is **by default UPN** (common and recommended in federation projects)  http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn
+  - The identity claim is stored by Adfs at registration
+  
 - **Framework .Net**
   
   - The version of the .Net framework installed on the Adfs servers as well as the proxies must be version **4.7.2** with the latest updates.
