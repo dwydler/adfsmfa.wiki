@@ -59,7 +59,11 @@ For example when patching or deploying a new version. You can patch each server 
 ## Activating Product
 
 This task registers the adfsmfa product in your Adfs Farm. When completed, adfsmfa became a new MFA provider for your Adfs Farm.
-You must execute these task **only on one primary Adfs Server**
+You must execute these task only on one primary Adfs Server 
+
+> By default the component is using Upn ("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn") as Identity claim.<br>Alternatively you can use the WindowsAccountName ("http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname") as Identity claim<br>You, can change this behavior after installing the msi and before registering the component. to do that you must change a registry key on each adfs server : Computer\HKEY_LOCAL_MACHINE\SOFTWARE\MFA\IdentityClaim -> 0: Upn, 1: WindowsAccountName.
+
+
 
 + Using Adfs WID configuration, your actions will be replicated on others servers within 5 minutes or when restarting Adfs services.
 + Using Adfs SQL Configuration, everything is immediately available to all other servers, they share the same Adfs Databases.
