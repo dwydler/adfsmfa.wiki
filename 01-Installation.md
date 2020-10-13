@@ -64,11 +64,9 @@ You must execute these task only on one primary Adfs Server
 
 
 
-+ Using Adfs WID configuration, your actions will be replicated on others servers within 5 minutes or when restarting Adfs services. For the parameters of  ADFSMFA configuration, all parameters are synchronized immediately with all servers (See WinRM configuration - 
++ Using Adfs WID configuration, your actions will be replicated on others servers within 5 minutes or when restarting Adfs services. For the parameters of  ADFSMFA configuration, all parameters are synchronized immediately with all servers (See WsMan configuration in Security)
 
-  [WinRM]:(07-Security)
-
-+ Using Adfs SQL Configuration, everything is immediately available to all other servers, they share the same Adfs Databases.
++ Using Adfs SQL Configuration, everything is immediately available to all other servers, they share the same Adfs Databases. For the parameters of  ADFSMFA configuration, all parameters are synchronized immediately with all servers (See WsMan configuration in Security)
 
   
 
