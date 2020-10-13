@@ -64,8 +64,13 @@ You must execute these task only on one primary Adfs Server
 
 
 
-+ Using Adfs WID configuration, your actions will be replicated on others servers within 5 minutes or when restarting Adfs services.
++ Using Adfs WID configuration, your actions will be replicated on others servers within 5 minutes or when restarting Adfs services. For the parameters of  ADFSMFA configuration, all parameters are synchronized immediately with all servers (See WinRM configuration - 
+
+  [WinRM]:(07-Security)
+
 + Using Adfs SQL Configuration, everything is immediately available to all other servers, they share the same Adfs Databases.
+
+  
 
 >Component registration can only be done with a PS Cmdlet **Register-MFASystem**.
 The registration process create component Registration with ADFS Farm, and activate the component as an active MFA provider in your Adfs Farm with default configuration values.

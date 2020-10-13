@@ -222,7 +222,7 @@ This brings many benefits, such as easier and safer logins and makes phishing at
 
 
 
-# WinRM Security Properties Description
+# WsMan Security Properties Description
 
 List of all properties you can access using **Get-MFASecurity -Kind WSMAN** and update with **Set-MFASecurity -Kind WSMAN**
 
