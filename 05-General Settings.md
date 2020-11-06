@@ -41,7 +41,7 @@ List of all prperties you can access using **Get-MFAConfig** and update with **S
 | **DefaultProviderMethod**            |   Choose    | Default  Provider for each new activated user (Choose, Code, Biometric, Email, External, Azure) |
 | **UiKind (*)**                       |   Default   | Adfs UI configuration **Default**: Standard UI, **Default2019**: Centered UI (Adfs 2019 only or custom theme), it's better to use **Set-MFAThemeMode** cmdlet to change this values. <br>For relying parties (saml/wsfed) themes **Reset-MFAThemesList** cmdlet can be use to force reload for RL themes |
 | **UseUIPaginated (*)**               |    False    | Use of paginated UI introduced with Adfs 2019. it's better to use **Set-MFAThemeMode** cmdlet to change this values |
-| **PrimaryAuthenticationOptions** (*) |    None     | Options available only when MFA is configured as Primary authentification method (ADFS 2019)<br>**None**<br> - No registration process available, External Providers are disable(Amail, Phone, Azure)<br>**Externals**<br>- Allow the usage of External providers at primary authentication leve<br>**Register**<br>- Allow registration process for new users |
+| **PrimaryAuthenticationOptions** (*) |    None     | Options available only when MFA is configured as Primary authentication method (ADFS 2019)<br>**None**<br> - No registration process available, External Providers are disable(E-Mail, Phone, Azure)<br>**Externals**<br>- Allow the usage of External providers at primary authentication level<br>**Register**<br>- Allow registration process for new users |
 | **ForcedLanguage (*)**               |    empty    | Used to force UI localization to a unique country (eg: de,  en, pt, ...) |
 
 *(\*) only available with PowerShell*
