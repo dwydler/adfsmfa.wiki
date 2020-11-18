@@ -37,6 +37,7 @@ You can type  PS>get-help command -full view syntax.
 - Set-MFAConfig
 - Set-MFAThemeMode
 - Set-MFAPolicyTemplate
+- Reset-MFAThemesList
 
 ### Managing Providers
 - Get-MFAProvider
