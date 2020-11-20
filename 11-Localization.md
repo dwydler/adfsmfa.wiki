@@ -46,10 +46,10 @@ Country|Culture|LCID|Support
 **Swedish**|sv|1053|Pull Requests only
 **Romanian**|ro|1048|Pull Requests only
 **Polish**|pl|1045|Pull Requests only
-**Russian**|ru|1049|Pull Requests only
+**Russian**|ru|1049|Pull Requests/**Supported**
 **Danish**|da|6|Pull Requests only
 **Danish - Danemark**|da-DK|1030|Pull Requests only
-**Japanese**|ja|1041|Pull Requests only
+**Japanese**|ja|1041|Pull Requests/**Supported**
 **All Others ADFS languages**|||Not Provided at this time, Pull Request only
 
 
@@ -69,12 +69,12 @@ LCID|Country|Status|LCID|Country|Status
 **1035**|fi||**3084**|**fr-CA**|**
 **1036**|**fr-FR**| **|**1037**|he|
 **1050**|hr||**1038**|hu|
-**1040**|**it**| **|**1041**|**ja**|*
+**1040**|**it**| **|**1041**|**ja**|**
 **1042**|ko||**1063**|lt|
 **1062**|lv||**1043**|**nl**| * 
 **1044**|no||**1045**|**pl**| *
 **2070**|**pt**| *|**1046**|**pt-BR**|*
-**1048**|**ro**| *|**1049**|**ru**| *
+**1048**|**ro**| *|**1049**|**ru**| ** 
 **1051**|sk||**1060**|sl|
 **2074**|sr-Latn-RS||**1053**|**sv**| *
 **1054**|th||**1055**|tr|
