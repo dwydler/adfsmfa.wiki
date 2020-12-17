@@ -181,9 +181,6 @@ This brings many benefits, such as easier and safer logins and makes phishing at
 
 > - Log on the a primary ADFS server as administrator
 > - Launch a new PowerShell session as administrator
-> - type **get-help Get-MFASecurity –detailed** to get information.
-> - type **get-help Set-MFASecurity –detailed** to get information.
-> - Enter your command
 
 | Properties                          |  Values   | Comments                                                     |
 | :---------------------------------- | :-------: | :----------------------------------------------------------- |
@@ -195,8 +192,11 @@ This brings many benefits, such as easier and safer logins and makes phishing at
 | **Location**                        |   true    | https://www.w3.org/TR/webauthn/#sctn-location-extension      |
 | **UserVerificationMethod**          |   true    | https://www.w3.org/TR/webauthn/#sctn-uvm-extension           |
 | **RequireResidentKey**              |   false   |                                                              |
+| **HmacSecret (*)**                  |   null    | https://fidoalliance.org/specs/fido2/fido-client-to-authenticator-protocol-v2.1-rd-20191217.html#sctn-hmac-secret-extension |
+| **CredProtect (*)**                 |   null    | https://fidoalliance.org/specs/fido2/fido-client-to-authenticator-protocol-v2.1-rd-20191217.html#sctn-credProtect-extension |
+| **EnforceCredProtect (*)**          |   null    | https://fidoalliance.org/specs/fido2/fido-client-to-authenticator-protocol-v2.1-rd-20191217.html#sctn-credProtect-extension |
 
-
+(*) Preview in development and testing
 
 ## Managing BIOMETRIC Security with MMC
 
@@ -207,7 +207,7 @@ This brings many benefits, such as easier and safer logins and makes phishing at
 
 > If you want to use a security key (Yubico) with Windows Hello and your phone, you will find a functional configuration below.
 >
-> - with Windows Hello, the key will be marked as **PACKED**
+> - with Windows Hello, the key will be marked as **PACKED** 
 > - with your phone (NFC) the key will be marked as **fido-u2f**
 >
 > In this case, the key will be usable with only one of the 2 devices (otherwise a security error will be generated when recording: same key of two distinct types)
