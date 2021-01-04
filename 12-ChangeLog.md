@@ -282,6 +282,9 @@ install this one (3.0.2006.0)
 
 
 # MFA 3.0 (May 2020) for ADFS (2019/2016/2012R2)
+
+### Version 3.0 with Biometric authentication (WebAuthN)
+
 ### 05/28/2020 / Build : **3.0.2005.6**
 
 #### Enhancements
@@ -358,9 +361,11 @@ install this one (3.0.2005.0)
 
 
 
-04/24/2020
+# MFA 3.0 (April 2020) for ADFS (2019/2016/2012R2)
+
 ### Version 3.0 with Biometric authentication (WebAuthN)
-##### Build : 3.0.0.10
+
+### 04/24/2020 / Build 3.0.0.10
 
 #### Enhancements
 - New languages generated with "Azure Cognitive Services" So, it's not perfect...
@@ -373,10 +378,9 @@ If you have better translations, you can make a pull request with your modified 
 Uninstall prior msi (3.0.0.x)
 install this one (3.0.0.10)
 
-# MFA 3.0 for ADFS (2019/2016/2012R2)
-04/22/2020
-### Version 3.0 with Biometric authentication (WebAuthN)
-##### Build : 3.0.0.3
+
+
+### 04/22/2020 / Build 3.0.0.3
 
 #### Enhancements
 - administrative emails are send now by default the "default country language", no change for mails initiated by users. see :  https://github.com/neos-sdi/adfsmfa/issues/99
@@ -384,10 +388,9 @@ install this one (3.0.0.10)
 Uninstall prior msi (3.0.0.x)
 install this one (3.0.0.3)
 
-# MFA 3.0 for ADFS (2019/2016/2012R2)
-04/16/2020
-### Version 3.0 with Biometric authentication (WebAuthN)
-##### Build : 3.0.0.2
+
+
+### 04/22/2020 / Build 3.0.0.2
 
 #### Enhancements
 - ADDS added support for multiple subdomains and multiple forests. see :  https://github.com/neos-sdi/adfsmfa/issues/97
@@ -395,10 +398,9 @@ install this one (3.0.0.3)
 Uninstall prior msi (3.0.0.x)
 install this one (3.0.0.2)
 
-# MFA 3.0 for ADFS (2019/2016/2012R2)
-04/07/2020
-### Version 3.0 with Biometric authentication (WebAuthN)
-##### Build : 3.0.0.1
+
+
+### 04/07/2020 / Build 3.0.0.1
 
 #### Bug corrections
 - Registry keys problem resolved. see :  https://github.com/neos-sdi/adfsmfa/issues/96
@@ -407,10 +409,8 @@ Uninstall prior msi (3.0.0.0)
 install this one (3.0.0.1)
 
 
-# MFA 3.0 for ADFS (2019/2016/2012R2)
-04/04/2020
-### Version 3.0 with Biometric authentication (WebAuthN)
-##### Build : 3.0.0.0
+
+### 04/04/2020 / Build 3.0.0.0
 
 #### Enhancements
 - All communications between Adfs Server ar now made with __WinRM__ (WsMan). Legacy protocols have been removed.
@@ -428,12 +428,15 @@ follow steps : https://github.com/neos-sdi/adfsmfa/wiki/03-UpgradeFromPrevious
 Uninstall prior msi (2.x.x.x)
 install this one (3.0.0.0)
 
-# MFA 2.5 for ADFS (2019/2016/2012R2)
-03/05/2020
-### Version 2.5 with Biometric authentication (WebAuthN)
-Build : 2.5.4720.9000
 
-#### Enhacements :  ADFS 2019
+
+# MFA 2.5 (March 2020) for ADFS (2019/2016/2012R2)
+
+### Version 2.5 with Biometric authentication (WebAuthN)
+
+### 03/05/2020 / Build 2.5.4720.9000
+
+#### Enhancements :  ADFS 2019
 - Added support for Adfs 2019 to set adfsmfa as Primary Authenticator.<br>In this case you must disable all secondary methods or choose another than adfsmfa.
 - Added cmdlet to set Primary Authentication Enabled. User Registration is disabled, and some providers are not available (email, external and Azure)<br><b>Set-MFAPrimaryAuthenticationStatus $True ou $False</b>
 - Added Component for Threat management (first version), with small database of IPs to blackList<br><b>- Register-MFAThreatDetectionSystem</b> to activate threat detection.<br><b>- UnRegister-MFAThreatDetectionSystem</b> to unregister threat detection.<br><b>- Update-MFAThreatDetectionData</b> to update ips from the modified threat config database (\ProgramFiles\MFA\Config\threatconfig.db). You can edit this file as text file, ips must be separated by <b>;</b> 
@@ -448,14 +451,16 @@ See : https://github.com/abergs/fido2-net-lib/pull/65
 Uninstall prior msi (2.5.0.0)
 install this one (2.5.4720.9000)
 
-﻿# MFA 2.5 for ADFS (2019/2016/2012R2)
 
-02/27/2020
+
+# MFA 2.5 (February 2020) for ADFS (2019/2016/2012R2)
+
 ### Version 2.5 with Biometric authentication (WebAuthN)
-Build : 2.5.4720.8000
+
+### 02/27/2020 / Build 2.5.4720.8000
 
 Small update for Adfs 2019
-#### Enhacements : 
+#### Enhancements : 
 - Added support for Adfs 2019 to set adfsmfa as Primary Authenticator.
 - In this case you must disable all secondary methods or choose another than adfsmfa
 
@@ -467,30 +472,13 @@ Uninstall prior msi (2.5.0.0)
 install this one (2.5.4720.8000)
 
 
-# MFA 2.5 for ADFS (2019/2016/2012R2)
 
-02/27/2020
-### Version 2.5 with Biometric authentication (WebAuthN)
-Build : 2.5.4720.8000
+### 02/25/2020 / Build 2.5.4720.7000
 
-Small update for Adfs 2019
-#### Enhacements : 
-- Added support for Adfs 2019 to set adfsmfa as Primary Authenticator.<br>In this case you must disable all secondary methods or choose another than adfsmfa
-
-__Remember that this version require that your servers have the Microsoft .Net Framework 4.7.2 up to date !!
-Biometric Provider require that.__
-See : https://github.com/abergs/fido2-net-lib/pull/65
-
-Uninstall prior msi (2.5.0.0)
-install this one (2.5.4720.8000)
-
-# MFA 2.5 for ADFS (2019/2016/2012R2)
-
-02/25/2020
 ### Version 2.5 with Biometric authentication (WebAuthN)
 Build : 2.5.4720.7000
 
-#### Enhacements : 
+#### Enhancements : 
 - bug correction for Windows 2012r2 and 2016 Console crash when saving MMC
 - __Wiki and PDF help files__
 
@@ -502,13 +490,10 @@ Uninstall prior msi (2.5.0.0)
 install this one (2.5.4720.7000)
 
 
-# MFA 2.5 for ADFS (2019/2016/2012R2)
 
-02/20/2020
-### Version 2.5 with Biometric authentication (WebAuthN)
-Build : 2.5.4720.6000
+### 02/20/2020 / Build 2.5.4720.6000
 
-#### Enhacements : 
+#### Enhancements : 
 - bug correction in generation of certificates on Windows 2012R2 (evolution CERTENROLLLib Com Object)
 - bug correction for Windows 2012r2 on WebAuthN (the claim is case sensitive in W2012r2)
 - added a job in the MFA Hub Service to clean orphaned private keys (you can change this behavior in registry of each server HKLM\Software\MFA) but deactivated by default. 
@@ -527,12 +512,9 @@ install this one (2.5.4720.6000)
 
 
 
-# MFA for ADFS (Windows 2012 r2/2016/2019) Release 2.5 (2.5.4720.3001)
+### 02/06/2020 / Build 2.5.4720.3001
 
-02/06/2020
-### Version 2.5 with Biometric authentication (WebAuthN)
-
-#### Enhacements : 
+#### Enhancements : 
 - bug correction in cmdlet  __Update-MFACertificatesAccessControlList__
 
 __The future next version (.5000 ??) will include Wiki and PDF help files, more auto-completion in Cmdlets.__
@@ -548,11 +530,13 @@ _Something strange on my different platforms : When Adfs service is restarted (w
 
 _This do not appen on ADFS2012 R2 with Framework 4.8 (Wid or SQL), but this behavior is reproducible on ADFS 2016 and 2019 (Wid or SQL) with Framework 4.7.2 or 4.8. Have you experienced same behavior ?_
 
-# MFA for ADFS (Windows 2012 r2/2016/2019) Release 2.5 (2.5.4720.3000)
-02/04/2020
-### Version 2.5 with Biometric authentication (WebAuthN)
 
-#### Enhacements : 
+
+
+
+### 02/04/2020 / Build 2.5.4720.3000
+
+#### Enhancements : 
 - Cmdlets refactoring for __Register-MFASystem__ and __UnRegister-MFASystem__
 - Refactoring and stability for Notifications Service (communications betwwen farm's servers)
 - bug correction in MMC
@@ -566,11 +550,15 @@ See : https://github.com/abergs/fido2-net-lib/pull/65
 Uninstall prior msi (2.5.0.0)
 install this one (2.5.4720.3000)
 
-# MFA for ADFS (Windows 2012 r2/2016/2019) Release 2.5 (2.5.4720.2000)
-01/30/2020
+
+
+# MFA 2.5 (January 2020) for ADFS (2019/2016/2012R2)
+
 ### Version 2.5 with Biometric authentication (WebAuthN)
 
-#### Enhacements : 
+### 01/30/2020 / Build 2.5.4720.2000
+
+#### Enhancements : 
 - Cmdlets refactoring for Config, DataStores, Security (eg : __Get-MFAStore -Store SQL__)
 - bugs correction in MMC
 
@@ -580,9 +568,9 @@ install this one (2.5.4720.3000)
 Uninstall prior msi (2.5.0.0)
 install this one (2.5.4720.2000)
 
-# MFA for ADFS (Windows 2012 r2/2016/2019) Release 2.5 (2.5.4720.1000)
-01/22/2020
-### Version 2.5 with Biometric authentication (WebAuthN)
+
+
+### 01/22/2020 / Build 2.5.4720.1000
 
 #### Enhacements : 
 - Added MMC/PS to update MFA Certificates ACLs fter deployment on other ADFS Servers
@@ -592,11 +580,11 @@ install this one (2.5.4720.2000)
 Uninstall prior msi (2.5.0.0)
 install this one (2.5.4720.1000)
 
-# MFA for ADFS (Windows 2012 r2/2016/2019) Release 2.5 (2.5.4720.0000)
-01/21/2020
-### Version 2.5 with Biometric authentication (WebAuthN)
 
-#### Enhacements : 
+
+### 01/21/2020 / Build 2.5.4720.0000
+
+#### Enhancements : 
 - Added full support of acl on certificates privatekey
 - Many bug corrections in MMC
 - Fully tested all possible configuration
@@ -609,13 +597,13 @@ install this one (2.5.4720.1000)
 
 feel free to post your comments and ideas, and __star__ this project if you like it
 
-# MFA for ADFS (Windows 2012 r2/2016/2019) 2.5 Beta 1 (2.5.1.0000)
-01/14/2020
-Version 2.5 Beta 1
 
-Release 2.5 for ADFS 2012r2/2016 and  2019
 
-#### Enhacements : 
+
+
+### 01/14/2020 / Build 2.5.1.0 Beta 1
+
+#### Enhancements : 
 - Added native support of __certificates per user for ADDS and SQL configuration__
 - Remove MMC node for CUSTOM certificates sample (always available and configurable with PowerShell. Sample is deprecated, in the future perhaps a new sample...)
 
@@ -634,11 +622,13 @@ feel free to post your comments and ideas
 Uninstall prior msi (2.5.0.0)
 install this one (2.5.1.0000)
 
-# MFA for ADFS (Windows 2012 r2/2016/2019) 2.5 Preview 6 (2.5.0.0006)
-01/13/2020
-Version 2.5 Preview
 
-Release 2.5 for ADFS 2012r2/2016 and  2019
+
+
+
+### 01/13/2020 / Build 2.5.0.6 Preview 6
+
+#### Enhancements : 
 
 - bug correction in sql scripts
 - final structures of tables for SQL
@@ -646,13 +636,13 @@ Release 2.5 for ADFS 2012r2/2016 and  2019
 Uninstall prior msi (2.5.0.0)
 install this one (2.5.0.0006)
 
-# MFA for ADFS (Windows 2012 r2/2016/2019) 2.5 Preview 5 (2.5.0.0005)
-01/10/2020
-Version 2.5 Preview
 
-Release 2.5 for ADFS 2012r2/2016 and  2019
 
-#### Enhacements : 
+
+
+### 01/10/2020 / Build 2.5.0.5 Preview 5
+
+#### Enhancements : 
 - Bugs correction in MMC.
 - Schema Templates for ADDS (MMC/PS)
 - LDIF file for custom schema extension for ADDS
@@ -675,14 +665,14 @@ Please test this one on a lab before**
 Uninstall prior msi (2.5.0.0)
 install this one (2.5.0.0005)
 
-# MFA for ADFS (Windows 2012 r2/2016/2019) Preview 4 (2.5.0.0004)
-01/06/2020
-Version 2.5 Preview
 
-Release 2.5 for ADFS 2012r2/2016 and  2019
 
-#### Enhacements : 
-- Fast authentification for biometrics (MMC).
+
+
+### 01/06/2020 / Build 2.5.0.4 Preview 4
+
+#### Enhancements : 
+- Fast authentication for biometrics (MMC).
   _if user wants to access options, he must cancel the first solicitation, and after he can go the manage options_
 - Select ADDS templates for choosing attributes (MMC)
 
@@ -692,11 +682,11 @@ Release 2.5 for ADFS 2012r2/2016 and  2019
 Uninstall prior msi (2.5.0.0)
 install this one (2.5.0.0004)
 
-# MFA for ADFS (Windows 2012 r2/2016/2019)2.5 Preview 3 (2.5.0.0003)
-01/02/2020
-Version 2.5 Preview
 
-Release 2.5 for ADFS 2012r2/2016 and  2019
+
+
+
+### 01/02/2020 / Build 2.5.0.3 Preview 3
 
 #### Bugs corrections
 
@@ -719,14 +709,16 @@ install this one (2.5.0.0003)
 
 
 
-# MFA for ADFS (Windows 2012 r2/2016/2019) 2.5 Preview 2  (2.5.0.0002)
+# MFA 2.5 (December 2019) for ADFS (2019/2016/2012R2)
 
-12/23/2019
-Version 2.5 Preview
+### Version 2.5 with Biometric authentication (WebAuthN)
 
-Release 2.5 for ADFS 2012r2/2016 and  2019
+### 12/23/2020 / Build 2.5.0.2 Preview 2
 
-#### Enhacements : 
+
+
+#### Enhancements : 
+
 - UI and Wizards
 
 #### Next : 
@@ -737,13 +729,11 @@ Some bugs finded, so, please wait for a quickly release 2.5.0.0003.
 Uninstall prior msi (2.5.0.0)
 install this one (2.5.0.0002)
 
-# MFA for ADFS (Windows 2012 r2/2016/2019) 2.5 Preview 1  (2.5.0.0001)
-12/17/2019
-Version 2.5 Preview
 
-Release 2.5 for ADFS 2012r2/2016 and  2019
 
-#### Enhacements : 
+### 12/17/2020 / Build 2.5.0.1 Preview 1
+
+#### Enhancements : 
 - __Biometric WebAuthN Provider__
 - Console and Cmdlets
 
