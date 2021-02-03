@@ -1,51 +1,80 @@
 # Installation
 ## Prerequisites
 
-All installation operations must be run by a user who have **Local Administration** rights on each Adfs server.
-Starting with ADFS 2016, this user can be in the **Adfs administration group**
+#### Installation operations
 
-- **Identity Claim**
-  - the Identity claim is **by default UPN** (common and recommended in federation projects)  http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn
-  - The identity claim is stored by Adfs at registration
-  
-- **Framework .Net**
-  
-  - The version of the .Net framework installed on the Adfs servers as well as the proxies must be version **4.7.2** with the latest updates.
-  The biometric provider requires this version for the use of **CNG** encryption functionalities.
-  
-- **WinRM** (Windows Remote Mangement)
-
-  - WinRM, is the protocol used for all notifications and operations between Adfs servers.
-
-  - To quickly enable WinRM, at command prompt type **WinRM quickconfig**.
-
-  - To configure WinRM more precisely please follow the MS documentation : https://docs.microsoft.com/en-us/windows/win32/winrm/installation-and-configuration-for-windows-remote-management
-
-  - WinRM must be enabled on each Adfs Server of your Farm.
+- must be run by a user who have **Local Administration** rights on each Adfs server.
 
   
 
-- **ADDS Configuration** (default)
-  - **Adfs service account** used to access ADDS forests, must have **read/write** rights on all users properties (or ensure correct access to the properties described in ADDS configuration).
+#### Configuration operations
 
-  - **Adfs service account** , is a "**Domain Administrator**" (not recommended)
+- must be run by a user who have **Local Administration** rights or belongs to the **ADFS Delegated administration group** , depending of your ADFS configuration. 
 
-  + **Adfs service account** is member of the "**Account Operators**" group in all forests (suitable), this account cannot create or write attributes of privileged accounts like domain administrators 
-  + **Adfs service account** is a "**Standard User**" (recommended), yous must set privileged account credentials in Security management.
-  + **Selected account** must have the same rights on other forests
-  + ADDS Schema must be conform to the Adfs prerequisites (FL 2003)
+- **Local System Administration** must be enabled on your ADFS configuration (can be changed with extended configuration tasks). 
 
-- **SQL Configuration**
+- **ADFS 2012 R2** must be run with a user who is in the **Local Administrators group** of each ADFS server.
 
-    + **Interactive Account** (MMC, PowerShell) and the **Adfs service account** must be **dbCreator** and **dbSecurityAdmin** on your SQL Server instance
-    + SQL version must be 2008 and up. some features require SQL Server 2016 (always encrypted columns)
+ 
 
-    See How to build a **High Trust Configuration** in [Security Management](07-Security)
+#### .Net Framework
 
-    
+- The version of the .Net framework installed on the Adfs servers as well as the proxies must be version **4.7.2** or up with the latest updates.
+The biometric provider requires this version for the use of **CNG** encryption functionalities.
+
+
+
+#### ADDS Configuration for MFA users profiles
+
+- **Adfs service account** used to access ADDS forests, must have **read/write** rights on all users properties (or ensure correct access to the properties described in ADDS configuration).
+
+- **Adfs service account** , is a "**Domain Administrator**" (not recommended)
+
++ **Adfs service account** is member of the "**Account Operators**" group in all forests (suitable), this account cannot create or write attributes of privileged accounts like domain administrators 
+
++ **Adfs service account** is a "**Standard User**" (recommended), yous must set privileged account credentials in Security management.
+
++ **Selected account** must have the same rights on other forests
+
++ ADDS Schema must be conform to the Adfs prerequisites (FL 2003)
+
+  
+
+#### SQL Configuration for MFA users profiles
+
++ **Adfs service account** must be **dbCreator** and **dbSecurityAdmin** on your MFA SQL Server Database (done in database Creation/Upgrade)
++ **Adfs Delegated administration group** members must have read/write rights on your MFA SQL Database (done in database Creation/Upgrade)
++ **Interactive Account**  (MMC, PowerShell) must have read/write rights on your MFA SQL Database.
++ SQL version must be 2008 and up. some features require SQL Server 2016 (always encrypted columns)
+
+
+
+#### Identity Claim
+
+- Identity claim is **by default UPN** (common and recommended in federation projects)  http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn
+- The identity claim is stored by Adfs at registration
+
+
+
+> In version 3.1, all administrators and operators rights are governed by the ADFS configuration with :
+>
+> - Local System Accounts (required)
+>
+> - Local Administrators Accounts
+>
+> - ADFS Delegated Administrators Accounts (recommended)
+>
+> For ADFS 2012 R2 only Local Administrators Accounts are suitable
+
+
+
+See How to build a **High Trust Configuration** in [Security Management](07-Security)
+
+
+
 ## Installing Product
 + Download adfsmfa.msi from github : <https://github.com/neos-sdi/adfsmfa/releases>
-+ Log on **each Adfs server** (2012r2, 2016 or 2019) as administrator
++ Log on **each Adfs server** (2012r2, 2016 or 2019) as Local administrator user
 + Launch installation of the **adfsmfa.msi** file on each Adfs server.
 
 >msi installation does not configure adfsmfa,
@@ -60,20 +89,20 @@ For example when patching or deploying a new version. You can patch each server 
 This task registers the adfsmfa product in your Adfs Farm. When completed, adfsmfa became a new MFA provider for your Adfs Farm.
 You must execute these task only on one primary Adfs Server 
 
-> By default the component is using Upn ("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn") as Identity claim.<br>Alternatively you can use the WindowsAccountName ("http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname") as Identity claim<br>You, can change this behavior after installing the msi and before registering the component. to do that you must change a registry key on each adfs server : Computer\HKEY_LOCAL_MACHINE\SOFTWARE\MFA\IdentityClaim -> 0: Upn, 1: WindowsAccountName.
+> By default the component is using **Upn** ("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn") as Identity claim.<br>Alternatively you can use the **WindowsAccountName** ("http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname") as Identity claim<br>You, can change this behavior after installing the msi and before registering the component. to do that you must change a registry key on each adfs server : Computer\HKEY_LOCAL_MACHINE\SOFTWARE\MFA\IdentityClaim -> 0: Upn, 1: WindowsAccountName.
 
 
 
-+ Using Adfs WID configuration, your actions will be replicated on others servers within 5 minutes or when restarting Adfs services. For the parameters of  ADFSMFA configuration, all parameters are synchronized immediately with all servers (See WsMan configuration in Security)
++ Using Adfs WID configuration, your actions will be replicated on others servers within 5 minutes or when restarting Adfs services. For the parameters of  ADFSMFA configuration, all parameters are synchronized immediately with all servers (cache file)
 
-+ Using Adfs SQL Configuration, everything is immediately available to all other servers, they share the same Adfs Databases. For the parameters of  ADFSMFA configuration, all parameters are synchronized immediately with all servers (See WsMan configuration in Security)
++ Using Adfs SQL Configuration, everything is immediately available to all other servers, they share the same Adfs Databases. For the parameters of  ADFSMFA configuration, all parameters are synchronized immediately with all servers (cache file)
 
   
 
 >Component registration can only be done with a PS Cmdlet **Register-MFASystem**.
 The registration process create component Registration with ADFS Farm, and activate the component as an active MFA provider in your Adfs Farm with default configuration values.
 
->+ Log a **Primary** ADFS server of your farm as **Adfs administrator**
+>+ Log a **Primary** ADFS server of your farm as **Adfs administrator** or **Delegated administration group** member
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Register-MFASystem –detailed** to get information.
 >+ Enter your command
@@ -85,12 +114,12 @@ The registration process create component Registration with ADFS Farm, and activ
 
 ### Add an Adfs Server
 
-This operation is **required** if you have multiple Adfs servers running Windows **2012 R2**.
+This operation is **required** if you have multiple Adfs servers running **Windows 2012 R2**.
 With that version (2012r2) the different servers are not automatically referenced.
 
 For all versions of Adfs (2012r2, 2016, and 2019) you will need to use this command when adding a server to an existing farm.
 
-+ Log on a **Primary** Adfs server as **Adfs administrator**
++ Log on a **Primary** Adfs server as **Adfs administrator** or **Delegated administration group** member
 + Launch a new PowerShell session as administrator
 + type **get-help Register-MFAComputer –detailed** to get information.
 - Enter your command
@@ -108,7 +137,7 @@ For all versions of Adfs (2012r2, 2016, and 2019) you will need to use this comm
 
 ### Get ADFS Farm information
 
->+ Log on a primary Adfs server as administrator
+>+ Log on a any Adfs server as **Adfs administrator** or **Delegated administration group** member
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Get-MFAFarmInformation –detailed** to get information.
 >+ Enter your command
@@ -122,7 +151,7 @@ For all versions of Adfs (2012r2, 2016, and 2019) you will need to use this comm
 
 
 
-#### If MMC not loading in 3.0.0.0
+#### If MMC not loading
 Sometime after an major upgrade, registry key are not well updated by windows installer
 
 >```
@@ -137,7 +166,7 @@ Sometime after an major upgrade, registry key are not well updated by windows in
 ## Backup and Restore MFA configuration
 
 Once the configuration is set you can Backup your configuration in a xml file and of course you can restore it later
->+ Log on the Adfs server you want to add to your farm for MFA as administrator
+>+ Log on a **Primary** Adfs server as **Adfs administrator** or **Delegated administration group** member
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Export-MFAConfiguration –detailed** to get information.
 >+ type **get-help Import-MFAConfiguration –detailed** to get information.
@@ -155,8 +184,8 @@ Once the configuration is set you can Backup your configuration in a xml file an
 
 ### Configure Windows Firewall Rules
 
-To allow proper informations exchange in real time (Notifications, Anti Replay, etc) between Adfs servers (farm configuration), you must run a PowerShell command
->+ Log on a primary Adfs server as administrator
+To allow proper informations exchange in real time (Notifications, Anti Replay, etc) between Adfs servers (farm configuration), you must run a PowerShell command on each Adfs Server
+>+ Log on each Adfs server as **Adfs administrator** or **Delegated administration group** member
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Set-MFAFirewallRules –detailed** to get information.
 >+ Enter your command
@@ -168,18 +197,15 @@ To allow proper informations exchange in real time (Notifications, Anti Replay, 
 
 This command opens 3 port in your server Firewall (Scope Domain)
 
-1. WinRM (http) : **5985**
-
-2. WinRM (https) : **5986**
-
-3. MFA Replay Service (tcp) : **5987**
+1. MFA Notification Hub Service (tcp) : **5987**
 
    
+
 
 ### Manage certificates private keys
 
 If you have created MFA certificates (RSA) in previous installations, you must update Access Control List, to give the good rights on the certificates private keys for the Adfs service and the Adfs account 
->+ Log on each Adfs server as administrator
+>+ Log on a **Primary** Adfs server as **Adfs administrator** or **Delegated administration group** member
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Update-MFACertificatesAcessControlList  –detailed** to get information.
 >+ Enter your command

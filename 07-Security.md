@@ -220,42 +220,6 @@ This brings many benefits, such as easier and safer logins and makes phishing at
 
 ------
 
-
-
-# WsMan Security Properties Description
-
-List of all properties you can access using **Get-MFASecurity -Kind WSMAN** and update with **Set-MFASecurity -Kind WSMAN**
-
-
-
-> - Log on the a primary ADFS server as administrator
-> - Launch a new PowerShell session as administrator
-> - type **get-help Get-MFASecurity –detailed** to get information.
-> - type **get-help Set-MFASecurity –detailed** to get information.
-> - Enter your command
-
-WsMan is used for communication and configuration live updates between ADFS farm servers
-
-| Property     |                            Value                             | Comments                                         |
-| ------------ | :----------------------------------------------------------: | ------------------------------------------------ |
-| **AppName**  |                            wsman                             | Name of WinRM configuration name (default wsman) |
-| **ShellUri** | http://schemas.microsoft.com/powershell/Microsoft.PowerShell | Default WinRM shell Uri                          |
-| **Port**     |                             5985                             | Default http port                                |
-| **TimeOut**  |                            30000                             | Default 30 seconds                               |
-
-
-
-## Managing WSMAN configuration with MMC
-
-> + Log on the a primary ADFS server  as administrator
-> + Launch MMC snappin
-
-![MMC WSMAN](WSMAN.png)
-
-
-
-------
-
 # Create a highly secure configuration
 
 

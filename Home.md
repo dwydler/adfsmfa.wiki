@@ -3,7 +3,7 @@
 **What I Know** (password) and **What I Hold** (device) or **Who I Am** (biometric) are the keys of MFA.
 
 ___
-## Installation & Documentation (version 3.0)
+## Installation & Documentation (version 3.1)
 * [Installation](01-Installation)
 * [UnInstallation](02-UnInstallation)
 * [Upgrade from previous versions](03-UpgradeFromPrevious)

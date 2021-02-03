@@ -6,7 +6,7 @@ Some PowerShell Cmdlet are only running on primary servers, and MMC is limited t
 
 ## Enable or Disable MFA
 
->+ Log on the a primary ADFS server  as administrator
+>+ Log on a **Primary** Adfs server as **Adfs administrator** or **Delegated administration group** member
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Enable-MFASystem –detailed** to get information.
 >+ type **get-help Disable-MFASystem –detailed** to get information.
@@ -22,7 +22,7 @@ Some PowerShell Cmdlet are only running on primary servers, and MMC is limited t
 
 ## Restarting Servers Services
 
->+ Log on the a primary ADFS server  as administrator
+>+ Log on a **Primary** Adfs server as **Adfs administrator** or **Delegated administration group** member
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Restart-MFAComputerServices –detailed** to get information.
 >+ Enter your command
@@ -37,9 +37,9 @@ Some PowerShell Cmdlet are only running on primary servers, and MMC is limited t
 MFA is using notifications between servers. Notifications are working with **WinRM** (http/https)
 To enable communication between your Adfs servers you must : 
 
->+ Open tcp ports between servers on firewall's domain zone (ports 5985, 5986, 5987)
+>+ Open tcp ports between servers on firewall's domain zone (ports 5987)
 >
->+ Log on the Adfs server you want to manage firewall as administrator
+>+ Log on a each Adfs server as **Adfs administrator** or **Delegated administration group** member
 >
 >+ Launch a new PowerShell session as administrator
 >
@@ -61,7 +61,7 @@ To enable communication between your Adfs servers you must :
 
 If you have created MFA certificates (RSA) in previous installations, you must update Access Control List. to give the good rights on the certificates private keys for the Adfs service and the Adfs account 
 
->+ Log on the ADFS server you want to manage certificates as administrator
+>+ Log on a each Adfs server as **Adfs administrator** or **Delegated administration group** member
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Update-MFACertificatesAccessControlList  –detailed** to get information.
 >+ Enter your command
@@ -93,7 +93,7 @@ To avoid ending up with several thousand files in this directory (it's a securit
 
 
 
-> - Log on the ADFS server you want to manage certificates as administrator
+> - Log on a each Adfs server as **Adfs administrator** or **Delegated administration group** member
 >
 > - Launch a new PowerShell session as administrator
 >

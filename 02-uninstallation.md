@@ -11,7 +11,7 @@ Removing an Adfs Server from the MFA farm doesn’t remove the server from Adfs 
 Server is removed from MFA servers list. So, no notification can occur, and some commands will not operate.
 You can use this command if you only want to remove a server from your farm
 
->+ Log on the **Primary** Adfs server of your farm as administrator
+>+ Log on a **Primary** Adfs server as **Adfs administrator** or **Delegated administration group** member
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help UnRegister-MFAComputer –detailed** to get information.
 >+ Enter your command
@@ -31,7 +31,7 @@ adfsmfa is removed from Adfs’s MFA providers list and configuration is deleted
 Component unregistration can only be done with a PS Cmdlet **UnRegister-MFASystem**.
 The unregistration process remove configuration from the ADFS Farm, and optionally backup your actual configuration.
 
-> + Log on the Primary Adfs server of your farm as administrator
+> + Log on a **Primary** Adfs server as **Adfs administrator** or **Delegated administration group** member
 > + Launch a new PowerShell session as administrator
 > + type **get-help UnRegister-MFASystem –detailed** to get information.
 > + Enter your command
@@ -43,5 +43,8 @@ The unregistration process remove configuration from the ADFS Farm, and optional
 
 ## UnInstall Binaries
 
-On each Adfs server, you can now uninstall adfsmfa from the control panel.
+Log on **each Adfs server** (2012r2, 2016 or 2019) as Local administrator user, 
+
+you can uninstall adfsmfa from the control panel.
+
 > *All MFA databases, certificates are not removed. you must do it manually*
