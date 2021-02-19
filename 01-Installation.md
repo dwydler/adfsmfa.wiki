@@ -32,7 +32,9 @@ The biometric provider requires this version for the use of **CNG** encryption f
 
 + **Adfs service account** is member of the "**Account Operators**" group in all forests (suitable), this account cannot create or write attributes of privileged accounts like domain administrators 
 
-+ **Adfs service account** is a "**Standard User**" (recommended), yous must set privileged account credentials in Security management.
++ **Adfs service account** is a "**Standard User**" (recommended), yous must set privileged account credentials in Security management (Super User).
+
++ **ADDS Data Access User**  is required to perform PowerShell Remoting on Cmdlets that support it.
 
 + **Selected account** must have the same rights on other forests
 
@@ -45,6 +47,7 @@ The biometric provider requires this version for the use of **CNG** encryption f
 + **Adfs service account** must be **dbCreator** and **dbSecurityAdmin** on your MFA SQL Server Database (done in database Creation/Upgrade)
 + **Adfs Delegated administration group** members must have read/write rights on your MFA SQL Database (done in database Creation/Upgrade)
 + **Interactive Account**  (MMC, PowerShell) must have read/write rights on your MFA SQL Database.
++ **SQL Data Access User**  is required to perform PowerShell Remoting on Cmdlets that support it. this Account must be an SQL Account (not a Windows account) and must be must be **dbCreator** and **dbSecurityAdmin** on your MFA SQL Server Database, with this account there's no need to give SQL rights to **Adfs service account**, **Adfs Delegated administration group**, **Interactive Account**
 + SQL version must be 2008 and up. some features require SQL Server 2016 (always encrypted columns)
 
 
@@ -102,7 +105,7 @@ You must execute these task only on one primary Adfs Server
 >Component registration can only be done with a PS Cmdlet **Register-MFASystem**.
 The registration process create component Registration with ADFS Farm, and activate the component as an active MFA provider in your Adfs Farm with default configuration values.
 
->+ Log a **Primary** ADFS server of your farm as **Adfs administrator** or **Delegated administration group** member
+>+ Log a **Primary** ADFS server of your farm as **Adfs administrator**
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Register-MFASystem –detailed** to get information.
 >+ Enter your command
@@ -119,7 +122,7 @@ With that version (2012r2) the different servers are not automatically reference
 
 For all versions of Adfs (2012r2, 2016, and 2019) you will need to use this command when adding a server to an existing farm.
 
-+ Log on a **Primary** Adfs server as **Adfs administrator** or **Delegated administration group** member
++ Log on a **Primary** Adfs server as **Adfs administrator**
 + Launch a new PowerShell session as administrator
 + type **get-help Register-MFAComputer –detailed** to get information.
 - Enter your command
@@ -166,7 +169,7 @@ Sometime after an major upgrade, registry key are not well updated by windows in
 ## Backup and Restore MFA configuration
 
 Once the configuration is set you can Backup your configuration in a xml file and of course you can restore it later
->+ Log on a **Primary** Adfs server as **Adfs administrator** or **Delegated administration group** member
+>+ Log on a **Primary** Adfs server as **Adfs administrator**
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Export-MFAConfiguration –detailed** to get information.
 >+ type **get-help Import-MFAConfiguration –detailed** to get information.
