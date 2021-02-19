@@ -47,9 +47,11 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 |                    |                  |                                                              |
 |                    |                  | **Super User Account**                                       |
 | **DomainAddress**  | empty (optional) | domain address in LDAP format -> mydomain.com                |
-| **Account**        | empty (optional) | All request to ADDS are made under ADFS Service Account.<br> If you have authentication problems, you can specify the "Super User" account to use to access ADDS forests.<br/>**domain\account** is the required format<br>or<br>**domain\account$** for managed service account |
+| **Account**        | empty (optional) | All request to ADDS are made under ADFS Service Account.<br> If you have authentication problems, you can specify the "Super User" account to use to access ADDS forests.<br/>**domain\account** is the required format<br>or<br>**domain\account$** for managed service account<br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
 | **Password**       | empty (optional) | Password used with account<br>this value is encrypted in config file with AES256 |
 | **UseSSL**         |      False       | - **False** ADDS Request made with **ldap** (ldap://domain:389)<BR>- **True** ADDS Requests made with **ldaps** (ldap://domain:636)<BR>      You must deploy SSL certificates on all your domain controllers |
+| **SQLAccount**     | empty (optional) | All request to SQL are made under ADFS Service Account. or interactive user<br/> If you have authentication problems, you can specify the "Super User" account to use to access SQL Database.<br/>**SQL Server Account is required** , Not a windows user<br/><br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
+| **SQLPassword**    | empty (optional) | Password used with SQL account<br/>this value is encrypted in config file with AES256 |
 
 *(1) Only available with PowerShell*
 
