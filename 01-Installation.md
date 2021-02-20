@@ -52,6 +52,66 @@ The biometric provider requires this version for the use of **CNG** encryption f
 
 
 
+#### Summary
+
+| Requirements Summary                                         |     Values      | Comments                                                     |
+| ------------------------------------------------------------ | :-------------: | :----------------------------------------------------------- |
+| **ADFS & Operating System  Configuration**                   |                 |                                                              |
+| - Allow local system account for services administration     |  **required**   |                                                              |
+| - Allow local administrators group for services services     |  **required**   |                                                              |
+| - Enable delegation for service administration (Delegated Administration Group) |  **optional**   | **recommended**<br>2016 / 2019                               |
+| - Microsoft .Net Framework 4.7.2 or upper                    |  **required**   |                                                              |
+|                                                              |                 |                                                              |
+| **ADFS Account** (domain account)                            |                 |                                                              |
+| - Is a domain Administrator (all trusted ADDS forests)       |  **optional**   | **not recommended**                                          |
+| - is a member of the Local Administrator group               |  **optional**   | Windows 2012r2 or for administration                         |
+| - is an account operator member (all trusted ADDS forests)   |  **optional**   | **recommended**                                              |
+| - is a standard user account (all trusted ADDS forests with adequate read rights) |  **optional**   | **recommended**                                              |
+|                                                              |                 |                                                              |
+| **MFA Active Directory Configuration**                       |                 |                                                              |
+| - **ADFS Account** Is a domain Administrator (all trusted ADDS forests) |  **optional**   | **not recommended**                                          |
+| - **ADFS Account** and **Operators Accounts** are accounts **ADDS Account Operators members** read/write (all trusted ADDS forests) |  **optional**   | **recommended**<br/>Cannot read or write domain administrators group<br/> attributes with confidential flags 0x80 |
+| - **ADFS Account** is a standard user account (all trusted ADDS forests with adequate read/write rights) |  **optional**   | **recommended**, with adequate read/write on all users "MFA" attributes |
+| - **ADDS Data Access Account** is specified (all trusted ADDS forests with adequate read/write rights)<br/>- **ADFS Account** can be a standard domain user | **recommended** | Only requests to Active Directory are made with this account. <br/>**You must set this account** if you plan to<br/> use **PowerShell Remoting**, or allow **interactive operators** (Local admins or Deleagted Admins group members) who don't have the adequate rights on your trusted forests to manage MFA |
+|                                                              |                 |                                                              |
+| **MFA SQL Server Configuration**                             |                 |                                                              |
+| - **ADFS Account** is **dbcreator, securityadmin, dbowner** of the MFA database. | **recommended** | Delegated Administration Group must have read/write access to the MFA Database (done in Database creation) |
+| - **Delegated Administration Group** must have read/write on the MFA Database | **recommended** |                                                              |
+| - **SQL Data Access Account** is **dbcreator, securityadmin, dbowner**<br/>- **ADFS Account** hasn't access to the MFA Database | **recommended** | Only requests to SQL Server are made with this account. <br/>**You must set this account** if you plan to<br/> use **PowerShell Remoting**, or allow **interactive operators** (Local admins or Deleagted Admins group members) who don't have the adequate rights on your trusted forests to manage MFA |
+
+####  
+
+#### Recommended SQL Server Configurations
+
+| ADFS Account                |                                |                                                              |
+| --------------------------- | :----------------------------: | ------------------------------------------------------------ |
+|                             |      Standard domain user      | **must have  read on all MFA Attributes on all your forests**<br/>default Microsoft configuration requirements<br/>**must be dbcreator, securityadmin and dbowner on the MFA Database** |
+|                             |   Local Administrators users   | **must have  read/write access on the MFA Database**<br/>    can use PowerShell to manage MFA<br/>    can use MMC to manage MFA<br/>**must be securityadmin**<br/>     can manage certificates an encrypted columns |
+|                             | Delegated Administrators users | **must have  read/write access on the MFA Database**<br/>    can use PowerShell to manage MFA<br/>    can use MMC to manage MFA<br/>**must be securityadmin**<br/>     can manage certificates an encrypted columns |
+|                             |                                |                                                              |
+| **SQL Data Access Account** |        **Recommended**         |                                                              |
+|                             |     Privileged domain user     | **must be dbcreator, securityadmin and dbowner on the MFA Database** |
+|                             |   Local Administrators users   | can use PowerShell to manage MFA<br/>can use MMC to manage MFA |
+|                             | Delegated Administrators users | can use PowerShell to manage MFA<br/>can use PowerShell Remoting to manage MFA users<br/>can use MMC to manage MFA |
+
+
+
+#### Recommended ADDS Configurations
+
+| ADFS Account                 |                                |                                                              |
+| ---------------------------- | :----------------------------: | ------------------------------------------------------------ |
+|                              |      Standard domain user      | **must have  read/write on all MFA Attributes on all your forests** |
+|                              |   Local Administrators users   | **must have  read/write on all MFA Attributes on all your forests**<br/>    can use PowerShell to manage MFA<br/>    can use MMC to manage MFA |
+|                              | Delegated Administrators users | **must have  read/write on all MFA Attributes on all your forests**<br/>    can use PowerShell to manage MFA<br/>    can use MMC to manage MFA |
+|                              |                                |                                                              |
+| **ADDS Data Access Account** |        **Recommended**         |                                                              |
+|                              |     Privileged domain user     | **must have  read/write on all MFA Attributes on all your forests** |
+|                              |   Local Administrators users   | can use PowerShell to manage MFA<br/>can use MMC to manage MFA |
+|                              | Delegated Administrators users | can use PowerShell to manage MFA<br/>can use PowerShell Remoting to manage MFA users<br/>can use MMC to manage MFA |
+|                              |          ADFS Account          | **must have  read on all your forests**<br/>default Microsoft configuration requirements |
+
+
+
 #### Identity Claim
 
 - Identity claim is **by default UPN** (common and recommended in federation projects)  http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn
@@ -77,7 +137,7 @@ See How to build a **High Trust Configuration** in [Security Management](07-Secu
 
 ## Installing Product
 + Download adfsmfa.msi from github : <https://github.com/neos-sdi/adfsmfa/releases>
-+ Log on **each Adfs server** (2012r2, 2016 or 2019) as Local administrator user
++ Log on **each Adfs server** (2012r2, 2016 or 2019) as **Local administrator** user
 + Launch installation of the **adfsmfa.msi** file on each Adfs server.
 
 >msi installation does not configure adfsmfa,
@@ -105,7 +165,7 @@ You must execute these task only on one primary Adfs Server
 >Component registration can only be done with a PS Cmdlet **Register-MFASystem**.
 The registration process create component Registration with ADFS Farm, and activate the component as an active MFA provider in your Adfs Farm with default configuration values.
 
->+ Log a **Primary** ADFS server of your farm as **Adfs administrator**
+>+ Log a **Primary** ADFS server of your farm as **ADFS administrator**
 >+ Launch a new PowerShell session as administrator
 >+ type **get-help Register-MFASystem –detailed** to get information.
 >+ Enter your command
@@ -122,7 +182,7 @@ With that version (2012r2) the different servers are not automatically reference
 
 For all versions of Adfs (2012r2, 2016, and 2019) you will need to use this command when adding a server to an existing farm.
 
-+ Log on a **Primary** Adfs server as **Adfs administrator**
++ Log on a **Primary** Adfs server as **ADFS administrator**
 + Launch a new PowerShell session as administrator
 + type **get-help Register-MFAComputer –detailed** to get information.
 - Enter your command
