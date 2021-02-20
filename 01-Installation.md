@@ -93,6 +93,7 @@ The biometric provider requires this version for the use of **CNG** encryption f
 |                             |     Privileged domain user     | **must be dbcreator, securityadmin and dbowner on the MFA Database** |
 |                             |   Local Administrators users   | can use PowerShell to manage MFA<br/>can use MMC to manage MFA |
 |                             | Delegated Administrators users | can use PowerShell to manage MFA<br/>can use PowerShell Remoting to manage MFA users<br/>can use MMC to manage MFA |
+|                             |          ADFS Account          | **must have read on all your forests**<br/>default Microsoft configuration requirements |
 
 
 
