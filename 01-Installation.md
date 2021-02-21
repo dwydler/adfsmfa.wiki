@@ -111,7 +111,8 @@ The biometric provider requires this version for the use of **CNG** encryption f
 |                              | Delegated Administrators users | can use PowerShell to manage MFA<br/>can use PowerShell Remoting to manage MFA users<br/>can use MMC to manage MFA |
 |                              |          ADFS Account          | **must have  read on all your forests**<br/>default Microsoft configuration requirements |
 
-
+> For use of PowerShell Remoting, If the Interactive user is not a member of Local Administrators group but member of Delegated Administration Group. You must add the Delegated Administration Group to the "Remote Management Users Group" on the local server.
+>
 
 #### Identity Claim
 
