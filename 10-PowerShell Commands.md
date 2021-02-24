@@ -24,41 +24,42 @@ You can type  PS>get-help command -full view syntax.
 - Remove-MFAUsers (**A**)
 - Enable-MFAUsers (**A**)
 - Disable-MFAUsers (**A**)
-- Import-MFAUsersCSV (**A, N**)
-- Import-MFAUsersXML (**A, N**)
-- Import-MFAUsersADDS (**A, N**)
+- Import-MFAUsersCSV (**A**)
+- Import-MFAUsersXML (**A**)
+- Import-MFAUsersADDS (**A**)
 
 ### Managing Configuration
 - Register-MFASystem (**S, P, N**)
 - Unregister-MFASystem (**S, P, N**)
 - Enable-MFASystem (**S, P, N**)
 - Disable-MFASystem (**S, P, N**)
-- Set-MFAFirewallRules (**A, N**)
-- Get-MFAFarmInformation (**A**)
 - Import-MFASystemConfiguration (**S, P, N**)
 - Export-MFASystemConfiguration (**S, P, N**)
-
-### Managing ADFS Servers
-- Get-MFAComputers (**A**)
 - Register-MFAComputer (**S, P, N**)
 - Unregister-MFAComputer (**S, P, N**)
-- Restart-MFAComputerServices (**A, N**)
+
+### Managing Computers
+
+- Get-MFAComputers (**A**)
+- Get-MFAFarmInformation (**A**)
+- Restart-MFAComputerServices (**A**)
+- Set-MFAFirewallRules (**A**)
+- Reset-MFAThemesList (**A, P**)
 
 ### Managing Config Properties
-- Get-MFAConfig (**A, P, N**)
+- Get-MFAConfig (**A, P**)
 - Set-MFAConfig (**A, P, N**)
 - Set-MFAThemeMode (**A, P, N**)
 - Set-MFAPolicyTemplate (**A, P, N**)
-- Reset-MFAThemesList (**A, P, N**)
 
 ### Managing Providers
-- Get-MFAProvider (**A, P, N**)
+- Get-MFAProvider (**A, P**)
 - Set-MFAProvider (**A, P, N**)
 - Export-MFAMailTemplates (email provider) (**A, P, N**)
-- Install-MFASamples (samples for developpers) (**A, P, N**)
+- Install-MFASamples (samples for developers) (**A, P, N**)
 
 ### Managing Storage
-- Get-MFAStore (**A, P, N**)
+- Get-MFAStore (**A, P**)
 - Set-MFAStore (**A, P, N**)
 - Set-MFAActiveDirectoryTemplate (**A, P, N**)
 
@@ -66,7 +67,7 @@ You can type  PS>get-help command -full view syntax.
 - Upgrade-MFADatabase (**A, P, N**)
 
 ### Managing Security
-- Get-MFASecurity (**A, P, N**)
+- Get-MFASecurity (**A, P**)
 - Set-MFASecurity (**A, P, N**)
 - Set-MFAEncryptionVersion (**A, P, N**)
 - Update-MFACredentials (**A, P, N**)
