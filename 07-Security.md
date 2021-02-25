@@ -43,16 +43,16 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 | **XORSecret**      |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with AES256 |
 | **PinLength(1)**   |        4         | PIN length when using pin (activation on each provider) **must be between 4 and 9 digits** |
 | **DefaultPin(1)**  |       1234       | Default PIN value                                            |
-|                    |                  |                                                              |
-|                    |                  | **ADDS Data Access Account**   (Super User Account)          |
-| **DomainAddress**  | empty (optional) | domain address in LDAP format -> mydomain.com                |
-| **Account**        | empty (optional) | All request to ADDS are made under ADFS Service Account.<br> If you have authentication problems, you can specify the "Super User" account to use to access ADDS forests.<br/>**domain\account** is the required format<br>or<br>**domain\account$** for managed service account<br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
-| **Password**       | empty (optional) | Password used with account<br>this value is encrypted in config file with AES256 |
 | **UseSSL**         |      False       | - **False** ADDS Request made with **ldap** (ldap://domain:389)<BR>- **True** ADDS Requests made with **ldaps** (ldap://domain:636)<BR>      You must deploy SSL certificates on all your domain controllers |
 |                    |                  |                                                              |
-|                    |                  | **SQL Server Data Access Account**   (Super User Account)    |
-| **SQLAccount**     | empty (optional) | All request to SQL are made under ADFS Service Account. or interactive user<br/> If you have authentication problems, you can specify the "Super User" account to use to access SQL Database.<br/>**SQL Server Account is required** , Not a windows user<br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
-| **SQLPassword**    | empty (optional) | Password used with SQL account<br/>this value is encrypted in config file with AES256 |
+|                    |                  | **ADDS Data Access Account**                                 |
+| **DomainAddress**  | empty (optional) | domain address in fqdn format -> mydomain.com                |
+| **Account**        | empty (optional) | All request to ADDS are made under ADFS Service Account.<br> If you have authentication problems, you can specify the **ADDS Data Access** user account to access ADDS forests.<br/>**domain\account** is the required format<br>or<br>**domain\account$** for managed service account<br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
+| **Password**       | empty (optional) | Password used with **ADDS Data Access** account<br>this value is encrypted in config file with AES256 |
+|                    |                  |                                                              |
+|                    |                  | **SQL Server Data Access Account**                           |
+| **SQLAccount**     | empty (optional) | All request to SQL are made under ADFS Service Account. or interactive user<br/> If you have authentication problems, you can specify the **SQL Data Access** user account to access SQL Database.<br/>**SQL Server Account is required** , Not a windows user<br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
+| **SQLPassword**    | empty (optional) | Password used with **SQL Data Access** account<br/>this value is encrypted in config file with AES256 |
 
 *(1) Only available with PowerShell*
 
