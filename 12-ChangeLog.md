@@ -713,7 +713,7 @@ install this one (2.5.0.0003)
 
 ### Version 2.5 with Biometric authentication (WebAuthN)
 
-### 12/23/2020 / Build 2.5.0.2 Preview 2
+### 12/23/20190 / Build 2.5.0.2 Preview 2
 
 
 
@@ -731,7 +731,7 @@ install this one (2.5.0.0002)
 
 
 
-### 12/17/2020 / Build 2.5.0.1 Preview 1
+### 12/17/2019 / Build 2.5.0.1 Preview 1
 
 #### Enhancements : 
 - __Biometric WebAuthN Provider__
