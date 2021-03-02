@@ -243,6 +243,8 @@ This brings many benefits, such as easier and safer logins and makes phishing at
 - Remove Local Administrator privileges for the ADFS Account.
 - Adjust Rights on Certificates with appropriate cmdlet
 - Enable firewall rules between Farm servers
+- Enable Password Policy
+- Set **Data Access User**  credentials for ADDS and/or for SQL configuration
 
 
 
