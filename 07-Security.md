@@ -34,25 +34,32 @@ When the component is registered, and you have fixed the storage mode, it's impo
 
 List of all prperties you can access using **Get-MFASecurity** and update with **Set-MFASecurity**
 
-| Properties         |      Values      | Comments                                                     |
-| :----------------- | :--------------: | :----------------------------------------------------------- |
-| **DeliveryWindow** |       300        | A totp code change every 30 seconds, no network transmission occurs, it’s computed.<br>But for external systems we rely on the transmission of the data like email providers or SMS gateways, the time to distribute the access code to the user is not guaranteed. DeliveryWindow is the maximum time allowed for submitting the totp code. this value is in seconds 300 (5 minutes). |
-| **MaxRetries**     |        3         | Maximum number of identification errors before rejecting the connection |
-| **LibVersion**     |        V2        | Encryption library version<br/>**V1** : All versions before 2.4<br/>**V2** : version 2.4 and upper |
-| **ReplayLevel**    |     Disabled     | - **Disabled** : No replay detection<br>- **Full** : replay detection enabled<br>- **Intermediate** : replay detection enabled except from the same ip address (useful for developers) |
-| **XORSecret**      |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with AES256 |
-| **PinLength(1)**   |        4         | PIN length when using pin (activation on each provider) **must be between 4 and 9 digits** |
-| **DefaultPin(1)**  |       1234       | Default PIN value                                            |
-| **UseSSL**         |      False       | - **False** ADDS Request made with **ldap** (ldap://domain:389)<BR>- **True** ADDS Requests made with **ldaps** (ldap://domain:636)<BR>      You must deploy SSL certificates on all your domain controllers |
-|                    |                  |                                                              |
-|                    |                  | **ADDS Data Access Account**                                 |
-| **DomainAddress**  | empty (optional) | domain address in fqdn format -> mydomain.com                |
-| **Account**        | empty (optional) | All request to ADDS are made under ADFS Service Account.<br> If you have authentication problems, you can specify the **ADDS Data Access** user account to access ADDS forests.<br/>**domain\account** is the required format<br>or<br>**domain\account$** for managed service account<br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
-| **Password**       | empty (optional) | Password used with **ADDS Data Access** account<br>this value is encrypted in config file with AES256 |
-|                    |                  |                                                              |
-|                    |                  | **SQL Server Data Access Account**                           |
-| **SQLAccount**     | empty (optional) | All request to SQL are made under ADFS Service Account. or interactive user<br/> If you have authentication problems, you can specify the **SQL Data Access** user account to access SQL Database.<br/>**SQL Server Account is required** , Not a windows user<br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
-| **SQLPassword**    | empty (optional) | Password used with **SQL Data Access** account<br/>this value is encrypted in config file with AES256 |
+| Properties                             |      Values      | Comments                                                     |
+| :------------------------------------- | :--------------: | :----------------------------------------------------------- |
+| **DeliveryWindow**                     |       300        | A totp code change every 30 seconds, no network transmission occurs, it’s computed.<br>But for external systems we rely on the transmission of the data like email providers or SMS gateways, the time to distribute the access code to the user is not guaranteed. DeliveryWindow is the maximum time allowed for submitting the totp code. this value is in seconds 300 (5 minutes). |
+| **MaxRetries**                         |        3         | Maximum number of identification errors before rejecting the connection |
+| **LibVersion**                         |        V2        | Encryption library version<br/>**V1** : All versions before 2.4<br/>**V2** : version 2.4 and upper |
+| **ReplayLevel**                        |     Disabled     | - **Disabled** : No replay detection<br>- **Full** : replay detection enabled<br>- **Intermediate** : replay detection enabled except from the same ip address (useful for developers) |
+| **XORSecret**                          |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with AES256 |
+| **PinLength(1)**                       |        4         | PIN length when using pin (activation on each provider) **must be between 4 and 9 digits** |
+| **DefaultPin(1)**                      |       1234       | Default PIN value                                            |
+| **UseSSL**                             |      False       | - **False** ADDS Request made with **ldap** (ldap://domain:389)<BR>- **True** ADDS Requests made with **ldaps** (ldap://domain:636)<BR>      You must deploy SSL certificates on all your domain controllers |
+|                                        |                  |                                                              |
+|                                        |                  | **ADDS Data Access Account**                                 |
+| **DomainAddress**                      | empty (optional) | domain address in fqdn format -> mydomain.com                |
+| **Account**                            | empty (optional) | All request to ADDS are made under ADFS Service Account.<br> If you have authentication problems, you can specify the **ADDS Data Access** user account to access ADDS forests.<br/>**domain\account** is the required format<br>or<br>**domain\account$** for managed service account<br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
+| **Password**                           | empty (optional) | Password used with **ADDS Data Access** account<br>this value is encrypted in config file with AES256 |
+|                                        |                  |                                                              |
+|                                        |                  | **SQL Server Data Access Account**                           |
+| **SQLAccount**                         | empty (optional) | All request to SQL are made under ADFS Service Account. or interactive user<br/> If you have authentication problems, you can specify the **SQL Data Access** user account to access SQL Database.<br/>**SQL Server Account is required** , Not a windows user<br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
+| **SQLPassword**                        | empty (optional) | Password used with **SQL Data Access** account<br/>this value is encrypted in config file with AES256 |
+|                                        |                  |                                                              |
+|                                        |                  | **Passwords Policy**                                         |
+| **UsePasswordPolicy**                  |      False       | - **False** No passwords restrictions<BR>- **True** Activate Passwords Policy Feature |
+| **UseGPOPasswordPolicy**               |      False       | **For future use**. Map Password Policy to forests GPOs      |
+| **LockUserOnPasswordExpiration**       |      False       | Lock the user, if password is expired                        |
+| **MaxPasswordAgeInDays**               |        90        | Maximum password age in days                                 |
+| **WarnPasswordExpirationBeforeInDays** |        14        | Warning for users, number of days before expiration of user's password |
 
 *(1) Only available with PowerShell*
 
