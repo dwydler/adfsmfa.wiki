@@ -165,7 +165,7 @@ If the different encryption systems do not suit you or you have specific problem
 >+ Log on the a primary ADFS server  as administrator
 >+ Launch MMC snappin
 
-![MMC CUSTKEYS](CustSecurityconfig.png)
+![MMC CUSTKEYS](CustSecurityConfig.png)
 
 
 
