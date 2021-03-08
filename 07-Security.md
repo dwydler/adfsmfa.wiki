@@ -56,7 +56,7 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 |                                        |                  |                                                              |
 |                                        |                  | **Passwords Policy**                                         |
 | **UsePasswordPolicy**                  |      False       | - **False** No passwords restrictions<BR>- **True** Activate Passwords Policy Feature |
-| **UseGPOPasswordPolicy**               |      False       | **For future use**. Map Password Policy to forests GPOs      |
+| **UsePSOPasswordPolicy**               |      False       | - **False** Not using ADDS passwords settings<BR>- **True** Activate ADDS Passwords Policy Settings Feature (Default Password Policy Settings / Fine-Grained Passwords Policies Settings)<br/>See : [Password Policies \| Microsoft Docs](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/dd378968(v=ws.10)) |
 | **LockUserOnPasswordExpiration**       |      False       | Lock the user, if password is expired                        |
 | **MaxPasswordAgeInDays**               |        90        | Maximum password age in days                                 |
 | **WarnPasswordExpirationBeforeInDays** |        14        | Warning for users, number of days before expiration of user's password |

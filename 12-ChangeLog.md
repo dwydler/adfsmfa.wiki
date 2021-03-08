@@ -1,3 +1,50 @@
+# 2021
+
+
+
+# MFA 3.0 (January 2021) for ADFS (2019/2016/2012R2)
+
+### Version 3.0 with Biometric authentication (WebAuthN)
+### 01/18/2021 / Build : **3.0.2101.3**
+
+#### Bugs
+- Security issue : https://github.com/neos-sdi/adfsmfa/issues/138
+ Anti Replay not working for totp since last version
+We recommend to upgrade to this version.
+
+The next version will be 3.1.xxxx.y, with great speed improvements, and security features for configuration and installation.
+We recommend to stay connected and watching this projet to be well notified... 
+
+Uninstall prior msi (3.0.xxxx.x)
+install this one (3.0.2101.3)
+
+### 01/08/2021 / Build : **3.0.2101.2**
+
+#### Bugs
+- Security issue : The number of retries was not honored since version 3.0.2011.2 when using one-way verification (totp, email, ...)
+We recommend to upgrade to this version.
+
+Uninstall prior msi (3.0.xxxx.x)
+install this one (3.0.2101.2)
+
+
+### 01/06/2021 / Build : **3.0.2101.1**
+
+#### Bugs
+- Solved issue 137 : https://github.com/neos-sdi/adfsmfa/issues/137
+
+Uninstall prior msi (3.0.xxxx.x)
+install this one (3.0.2101.1)
+
+
+### 01/01/2021 / Build : **3.0.2101.0**
+
+#### Bugs
+- Solved issue 135 : https://github.com/neos-sdi/adfsmfa/issues/135
+
+Uninstall prior msi (3.0.xxxx.x)
+install this one (3.0.2101.0)
+
 # **2020**
 
 
