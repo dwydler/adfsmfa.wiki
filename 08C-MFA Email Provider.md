@@ -142,6 +142,7 @@ All mail templates for a specific LCID are exported to C:\Program Files\MFA\Mail
 >- {0} Company (string)
 >- {1} User Name (string)
 >- {2} TOTP Code (string)
+>- {3} Mail address (string)
 #### Secure Key Mail
 >- {0} Company (string)
 >
@@ -165,6 +166,7 @@ All mail templates for a specific LCID are exported to C:\Program Files\MFA\Mail
 #### Notification Mail
 >- {0} User Name (string)
 >- {1} Company (string)
+>- {3} Mail address (string)
 
 
 
