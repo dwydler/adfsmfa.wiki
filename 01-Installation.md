@@ -280,7 +280,7 @@ To allow proper informations exchange in real time (Notifications, Anti Replay, 
 >Set-MFAFirewallRules -ComputersAllowed '172.16.100.1, 172.16.100.2'
 >```
 
-This command opens 3 port in your server Firewall (Scope Domain)
+This command opens 1 port in your server Firewall (Scope Domain)
 
 1. MFA Notification Hub Service (tcp) : **5987**
 
