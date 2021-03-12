@@ -41,7 +41,7 @@ Property|Value|Comments
 **PinRequirements**|Null|Allow Pin Requirement for WebAuthN request (User is not verified. examples: no pin for Security Key, no touch for fingerprint device, etc.. )<br> **[Flags]**<br>**Null** = 0<br/>**None** = 1<br/>**AndroidKey** = 2<br/>**AndroidSafetyNet** = 4<br/>**Fido2U2f** = 8<br/>**Packed** = 16<br/>**TPM** = 32<br/>**Apple** = 64
 ||
 **DirectLogin**|True|Launch directly biometric interface. User must cancel to access his configuration options if needed, or choose another authentication mode.
-**UseNickNames**|True|if true, registration wizard allows to set a nick name for each device
+**UseNickNames**|True|if true, registration wizard allows to set a nickname for each device
 **Timeout**|60000| Timeout for authenticating in ms<BR> (under Configuration Node) 
  **TimestampDriftTolerance**        |30000|Time difference between server and client in ms (UTC)<br>(under Configuration Node)
 **ChallengeSize**|int| Size of the challenge as integer (16, 32, 48, 64 bytes) Equivalent to 128, 256, 384 and 512 bits<BR>(under Configuration Node) 
