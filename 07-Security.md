@@ -268,10 +268,11 @@ This brings many benefits, such as easier and safer logins and makes phishing at
 - If you select **RNG**, keysize must be 512 bits
 - Enable ReplayLevel : **Full** or **Intermediate**
 - Change the **XORKey** with your own. do it at installation, changing XORKey invalidate all stored password and keys 
-- Set the library Version to **V2**, only if you have an old config set the library to **V1**
+- Set the library Version to **V2**, only if you have an old config (< version 2.2) set the library to **V1**
 - Setup the super  user account 
 - Set **DeliveryWindow** to 300 seconds
 - Set **MaxRetries** to 3
+- Encrypt MFA **passwords** and **XORKey** with an **RSA Key** with **Register-MFASystemMasterKey**
 - Use ldaps (if your configuration is ADDS, and if you have deployed the adequate certificates on your domain controllers)
 
 ------

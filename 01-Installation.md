@@ -192,7 +192,11 @@ The registration process create component Registration with ADFS Farm, and activ
 >+ type **get-help Register-MFASystem –detailed** to get information.
 >+ Enter your command
 >```powershell
+>#register MFA and create a RSA key for encrypting passwords and PassPhrase
 >Register-MFASystem
+>
+>#register MFA and use default AES256 encryptiion for passwords and PassPhrase
+>Register-MFASystem -NoRSAKeyReset 
 >```
 
 
@@ -210,7 +214,11 @@ For all versions of Adfs (2012r2, 2016, and 2019) you will need to use this comm
 - Enter your command
 
 >```powershell
+>#register a new ADFS server and reset the RSA key for encrypting passwords and PassPhrase
 >Register-MFAComputer -ServerName "servername_to_add"
+>
+>#register a new ADFS server
+>Register-MFAComputer -ServerName "servername_to_add" -NoRSAKeyReset
 >```
 
 > *When you add an Adfs Server to your farm, you must execute Register-MFAComputer to add this computer to the MFA servers list (used by notification system).*
@@ -275,7 +283,7 @@ To allow proper informations exchange in real time (Notifications, Anti Replay, 
 >+ type **get-help Set-MFAFirewallRules –detailed** to get information.
 >+ Enter your command
 >```powershell
->Set-MFAFirewallRules    // Using MFA configuration servers list
+>Set-MFAFirewallRules    # Using MFA configuration servers list
 >
 >Set-MFAFirewallRules -ComputersAllowed '172.16.100.1, 172.16.100.2'
 >```

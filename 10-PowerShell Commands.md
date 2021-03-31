@@ -37,6 +37,7 @@ You can type  PS>get-help command -full view syntax.
 - Export-MFASystemConfiguration (**S, P, N**)
 - Register-MFAComputer (**S, P, N**)
 - Unregister-MFAComputer (**S, P, N**)
+- Register-MFASystemMasterKey (**S, P, N**)
 
 ### Managing Computers
 
