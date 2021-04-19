@@ -23,7 +23,7 @@ Servers|ADDS|ADDS Comments|SQL|SQL Comments
 
 ## Configuring ADDS Mode
 
-If you have choose to use ADDS, you must verify or modify your ADDS config.
+If you have choose to use ADDS, you must verify or modify your ADDS configuration.
 
 To view your configuration you must use PowerShell applets or the MMC.
 >+ Log on the a primary Adfs server  as administrator
@@ -56,8 +56,8 @@ Property|Default Value|Comments
 **ClientCertificateAttribute**| msDS-cloudExtensionAttribute16 |Attribute used to store Client Certificate (future feature)
 **RSACertificateAttribute**| msDS-cloudExtensionAttribute17 |Attribute used to store RSA Certificate when using RSA per user
 **EnabledAttribute**| msDS-cloudExtensionAttribute18 |Boolean, specify if the user account for MFA is enabled. Access would be allowed depending of the Policy Template you choose.
-**MaxRows**|10000|Maximum rows per ldap query
-**UseSSL**|False|By default, LDAP requests pass in clear on the network, but the authentication phase is secure, the identification informations (credentials) are encrypted (challenge).<BR>You can, if you deploy the appropriate SSL certificates on your domain controllers, the use of ldaps (port 636) to secure all of the ldap streams. However port 389 cannot be disabled, this is required for the initialization of the secure connection.
+**MaxRows**|10000|Maximum rows per LDAP query
+**UseSSL**|False|By default, LDAP requests pass in clear on the network, but the authentication phase is secure, the identification informations (credentials) are encrypted (challenge).<BR>You can, if you deploy the appropriate SSL certificates on your domain controllers, the use of LDAPS (port 636) to secure all of the LDAP streams. However port 389 cannot be disabled, this is required for the initialization of the secure connection.
 
 
 
@@ -124,7 +124,7 @@ Remember that a schema modification is irreversible, however the auxiliary class
 
 ## Configuring SQL Mode
 
-If you have choose to use SQL, you must verify or modify your SQL config.
+If you have choose to use SQL, you must verify or modify your SQL configuration.
 
 To view your configuration you must use PowerShell applets or the MMC.
 To Use SQL Mode, you must create a SQL Database on a full SQL Server instance (standard or Enterprise)

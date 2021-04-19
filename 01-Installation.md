@@ -9,7 +9,7 @@
 
 #### Configuration operations
 
-- must be run by a user who belongsto the **Local Administrors** or belongs to the **Delegated administration group** , depending of your ADFS configuration. 
+- must be run by a user who belongs to the **Local Administrators** or belongs to the **Delegated administration group** , depending of your ADFS configuration. 
 
 - **Local System Administration** must be enabled on your ADFS configuration (can be changed with extended configuration tasks). 
 
@@ -163,7 +163,7 @@ See How to build a **High Trust Configuration** in [Security Management](07-Secu
 + Launch installation of the **adfsmfa.msi** file on each Adfs server.
 
 >msi installation does not configure adfsmfa,
-The installation process  deploy the components on the system, binaries in the GAC and in Program Files, and correctly register services, PowerShell Cmdlets and MMC snapin, and finally create a shortcut on the desktop.
+The installation process  deploy the components on the system, binaries in the GAC and in Program Files, and correctly register services, PowerShell Cmdlets and MMC snap-in, and finally create a shortcut on the desktop.
 this step don’t require that you reconfigure a prior configuration of adfsmfa.
 For example when patching or deploying a new version. You can patch each server at time (disabling the node in NLB). in this case no more actions are required, the system must be “operational”.
 
@@ -195,7 +195,7 @@ The registration process create component Registration with ADFS Farm, and activ
 >#register MFA and create a RSA key for encrypting passwords and PassPhrase
 >Register-MFASystem
 >
->#register MFA and use default AES256 encryptiion for passwords and PassPhrase
+>#register MFA and use default AES256 encryption for passwords and PassPhrase
 >Register-MFASystem -NoRSAKeyReset 
 >```
 
@@ -222,7 +222,7 @@ For all versions of Adfs (2012r2, 2016, and 2019) you will need to use this comm
 >```
 
 > *When you add an Adfs Server to your farm, you must execute Register-MFAComputer to add this computer to the MFA servers list (used by notification system).*
-> *This operation is also needed if your Adfs farm servers are 2012 r2.*
+> *This operation is also needed if your Adfs farm servers are 2012 R2.*
 >
 > For Adfs 2016/2019 Register-MFASystem can do the job without need to register the computer with Register-MFAComputer.
 
@@ -308,4 +308,4 @@ If you have created MFA certificates (RSA) in previous installations, you must u
 >Update-MFACertificatesAcessControlList -CertsKind (AllCerts | MFACerts | ADFSCerts | SSLCerts)
 >```
 
-> This cmdlet only add or update ACL, by default all certificates private keys are updated (AllCerts)
+> This Cmdlet only add or update ACL, by default all certificates private keys are updated (AllCerts)

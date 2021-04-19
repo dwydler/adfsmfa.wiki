@@ -44,7 +44,7 @@ Property|Value|Comments
 **Port**|int|Your email server port<br>Sample : 587
 **UseSSL**|True/False|Does your email server use secure connection
 **UserName**|string|Account used to connect and send message from your email server
-**Password**|string| Password user with the account<br>this value is encrypted in config file with AES256 
+**Password**|string| Password user with the account<br>this value is encrypted in config file with AES256 or RSA 
  **Anonymous**                      |False|If true no need to specify UserName and Password
 **DeliveryNotifications**|True/False|If the provider supports errors notifications, receive an email on error
 **AllowedDomains(1)(2)**|object|List of domains only allowed for users<br>Sample : your company domain or sub domains

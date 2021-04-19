@@ -38,6 +38,7 @@ You can type  PS>get-help command -full view syntax.
 - Register-MFAComputer (**S, P, N**)
 - Unregister-MFAComputer (**S, P, N**)
 - Register-MFASystemMasterKey (**S, P, N**)
+- Register-MFASystemAESCngKey (**S, P, N**)
 
 ### Managing Computers
 

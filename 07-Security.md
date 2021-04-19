@@ -40,7 +40,7 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 | **MaxRetries**                         |        3         | Maximum number of identification errors before rejecting the connection |
 | **LibVersion**                         |        V2        | Encryption library version<br/>**V1** : All versions before 2.4<br/>**V2** : version 2.4 and upper |
 | **ReplayLevel**                        |     Disabled     | - **Disabled** : No replay detection<br>- **Full** : replay detection enabled<br>- **Intermediate** : replay detection enabled except from the same ip address (useful for developers) |
-| **XORSecret**                          |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with AES256 |
+| **XORSecret**                          |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with AES256 or RSA |
 | **PinLength(1)**                       |        4         | PIN length when using pin (activation on each provider) **must be between 4 and 9 digits** |
 | **DefaultPin(1)**                      |       1234       | Default PIN value                                            |
 | **UseSSL**                             |      False       | - **False** ADDS Request made with **ldap** (ldap://domain:389)<BR>- **True** ADDS Requests made with **ldaps** (ldap://domain:636)<BR>      You must deploy SSL certificates on all your domain controllers |
@@ -48,11 +48,11 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 |                                        |                  | **ADDS Data Access Account**                                 |
 | **DomainAddress**                      | empty (optional) | domain address in fqdn format -> mydomain.com                |
 | **Account**                            | empty (optional) | All request to ADDS are made under ADFS Service Account.<br> If you have authentication problems, you can specify the **ADDS Data Access** user account to access ADDS forests.<br/>**domain\account** is the required format<br>or<br>**domain\account$** for managed service account<br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
-| **Password**                           | empty (optional) | Password used with **ADDS Data Access** account<br>this value is encrypted in config file with AES256 |
+| **Password**                           | empty (optional) | Password used with **ADDS Data Access** account<br>this value is encrypted in config file with AES256 or RSA |
 |                                        |                  |                                                              |
 |                                        |                  | **SQL Server Data Access Account**                           |
 | **SQLAccount**                         | empty (optional) | All request to SQL are made under ADFS Service Account. or interactive user<br/> If you have authentication problems, you can specify the **SQL Data Access** user account to access SQL Database.<br/>**SQL Server Account is required** , Not a windows user<br/>You must specify this account if you want to use PowerShell Remoting with MFA Cmdlets. |
-| **SQLPassword**                        | empty (optional) | Password used with **SQL Data Access** account<br/>this value is encrypted in config file with AES256 |
+| **SQLPassword**                        | empty (optional) | Password used with **SQL Data Access** account<br/>this value is encrypted in config file with AES256 or RSA |
 |                                        |                  |                                                              |
 |                                        |                  | **Passwords Policy**                                         |
 | **UsePasswordPolicy**                  |      False       | - **False** No passwords restrictions<BR>- **True** Activate Passwords Policy Feature |
@@ -101,11 +101,11 @@ RNG are the simplest method to generate a random key for each user, these keys a
 
 List of all properties you can access using **Get-MFASecurity -Kind AES** and update with **Set-MFASecurity -Kind AES**
 
-AES is a strong and secure symmetric encryption method to generate a random key for each user, these keys are only encrypted with the security XORKey property, these keys are stored with other metadata in ADDS attribute or in SQL database.
+AES256 is a strong and secure symmetric encryption method to generate a random key for each user, these keys are only encrypted with the security XORKey property, these keys are stored with other metadata in ADDS attribute or in SQL database.
 
 | Properties          | Default Values | Comments                                                     |
 | :------------------ | :------------: | :----------------------------------------------------------- |
-| **AESKeyGenerator** | AESSecret1024  | Key length for **AES** generator<br/><br/>**AESSecret512**<br/>**AESSecret1024** |
+| **AESKeyGenerator** |     AES256     | Key for **AES** generator<br/><br/>**AES256**<br/>**ECDH_P256** |
 
 
 
