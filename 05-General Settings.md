@@ -27,22 +27,23 @@ To view your configuration you must use PowerShell applets or the MMC.
 
 List of all prperties you can access using **Get-MFAConfig** and update with **Set-MFAConfig**
 
-| Properties                           |   Values    | Comments                                                     |
-| :----------------------------------- | :---------: | :----------------------------------------------------------- |
-| **Issuer**                           |  specific   | String representing your company (eg : contoso), you must change it. this property is used in email and SMS for example. |
-| **AdminContact**                     | valid email | Default administrative email (admin@contoso.com or noreply@contoso.com) |
-| **UserFeatures**                     |             | Used to configure how users can register or enable their MFA account, and if users can manage their options alone. Values must be mixed with a binary OR. It’s more simple to use **Set-MFAPolicyTemplate** and use predefined models. Policies models are described later |
-| **AdvertisingDays**                  |    1-31     | When users are prompted to register their account for MFA.Specifies the range of days during which a callback is imposed. You can modify FirstDay and LastDay properties |
-| **UseOfUserLanguages (*)**           |    True     | **False**<br>- Use language from the operating system (default .Net localization)<br>**True**<br>- Use language from the browser request at session startup (usefull with new browser versions that overrides default localization : Chrome, Edge Chromium, FireFox) |
-| **CustomUpdatePassword**             |    True     | Use of our custom “Change password form”, after identification when managing user properties. if No, use of standard Adfs form if your Adfs administrators have enabled required endpoint : /adfs/portal/updatepassword/ |
-| **KeepMySelectedOptionOn**           |    True     | Allow users to select their default provider (totp, mail sms, biometrics, etc...) |
-| **ChangeNotificationsOn**            |    True     | Send Email notifications after each profile modification if email is set |
-| **DefaultCountryCode**               |  specific   | Country code, usefull when sending SMS                       |
-| **DefaultProviderMethod**            |   Choose    | Default  Provider for each new activated user (Choose, Code, Biometric, Email, External, Azure) |
-| **UiKind (*)**                       |   Default   | Adfs UI configuration **Default**: Standard UI, **Default2019**: Centered UI (Adfs 2019 only or custom theme), it's better to use **Set-MFAThemeMode** cmdlet to change this values. <br>For relying parties (saml/wsfed) themes **Reset-MFAThemesList** cmdlet can be use to force reload for RL themes |
-| **UseUIPaginated (*)**               |    False    | Use of paginated UI introduced with Adfs 2019. it's better to use **Set-MFAThemeMode** cmdlet to change this values |
-| **PrimaryAuthenticationOptions** (*) |    None     | Options available only when MFA is configured as Primary authentication method (ADFS 2019)<br>**None**<br> - No registration process available, External Providers are disabled (E-Mail, Phone, Azure)<br>**Externals**<br>- Allow the usage of External providers at primary authentication level<br>**Register**<br>- Allow registration process for new users |
-| **ForcedLanguage (*)**               |    empty    | Used to force UI localization to a unique country (eg: de,  en, pt, ...) |
+| Properties                               |   Values    | Comments                                                     |
+| :--------------------------------------- | :---------: | :----------------------------------------------------------- |
+| **Issuer**                               |  specific   | String representing your company (eg : contoso), you must change it. this property is used in email and SMS for example. |
+| **AdminContact**                         | valid email | Default administrative email (admin@contoso.com or noreply@contoso.com) |
+| **UserFeatures**                         |             | Used to configure how users can register or enable their MFA account, and if users can manage their options alone. Values must be mixed with a binary OR. It’s more simple to use **Set-MFAPolicyTemplate** and use predefined models. Policies models are described later |
+| **AdvertisingDays**                      |    1-31     | When users are prompted to register their account for MFA.Specifies the range of days during which a callback is imposed. You can modify FirstDay and LastDay properties |
+| **UseOfUserLanguages (*)**               |    True     | **False**<br>- Use language from the operating system (default .Net localization)<br>**True**<br>- Use language from the browser request at session startup (usefull with new browser versions that overrides default localization : Chrome, Edge Chromium, FireFox) |
+| **CustomUpdatePassword**                 |    True     | Use of our custom “Change password form”, after identification when managing user properties. if No, use of standard Adfs form if your Adfs administrators have enabled required endpoint : /adfs/portal/updatepassword/ |
+| **KeepMySelectedOptionOn**               |    True     | Allow users to select their default provider (totp, mail sms, biometrics, etc...) |
+| **ChangeNotificationsOn**                |    True     | Send Email notifications after each profile modification if email is set |
+| **DefaultCountryCode**                   |  specific   | Country code, usefull when sending SMS                       |
+| **DefaultProviderMethod**                |   Choose    | Default  Provider for each new activated user (Choose, Code, Biometric, Email, External, Azure) |
+| **UiKind (*)**                           |   Default   | Adfs UI configuration **Default**: Standard UI, **Default2019**: Centered UI (Adfs 2019 only or custom theme) or **Custom**, <br/>it's better to use **Set-MFAThemeMode** cmdlet to change this values. <br>For relying parties (saml/wsfed) themes **Reset-MFAThemesList** cmdlet can be use to force reload for RL themes |
+| **AdapterPresentationImplementation(*)** |   string    | Fully Qualified Class overloading **BasePresentation**<br/>**UIKind** must be set to **Custom** |
+| **UseUIPaginated (*)**                   |    False    | Use of paginated UI introduced with Adfs 2019. it's better to use **Set-MFAThemeMode** cmdlet to change this values |
+| **PrimaryAuthenticationOptions** (*)     |    None     | Options available only when MFA is configured as Primary authentication method (ADFS 2019)<br>**None**<br> - No registration process available, External Providers are disabled (E-Mail, Phone, Azure)<br>**Externals**<br>- Allow the usage of External providers at primary authentication level<br>**Register**<br>- Allow registration process for new users |
+| **ForcedLanguage (*)**                   |    empty    | Used to force UI localization to a unique country (eg: de,  en, pt, ...) |
 
 *(\*) only available with PowerShell*
 ### Some Samples
