@@ -21,6 +21,10 @@ ___
 * [PowerShell Commands](10-PowerShell%20Commands)
 * [Localization](11-Localization)
 ___
+## Development
+
+- [Development Tasks](13-[Build.md)
+
 ## Change Log
 
 - [Change Log](12-ChangeLog)
