@@ -194,17 +194,13 @@ This brings many benefits, such as easier and safer logins and makes phishing at
 
 | Properties                          |  Values   | Comments                                                     |
 | :---------------------------------- | :-------: | :----------------------------------------------------------- |
-| **AuthenticatorAttachment**         | Platform  | - **Platform**<br>- **Cross-Platform** (NFC, BlueTooth,...)<br>https://w3c.github.io/webauthn/#attachment |
+| **AuthenticatorAttachment**         | Platform  | - **Platform**<br>- **Cross-Platform** (NFC, BlueTooth, Security Keys, Yubikeys, ...)<br>https://w3c.github.io/webauthn/#attachment |
 | **AttestationConveyancePreference** |  Direct   | - **none**<br>- **direct**<br>- **indirect**<br>https://w3c.github.io/webauthn/#attestation-convey |
 | **UserVerificationRequirement**     | Preferred | - **Required**<br>- **Preferred**<br>- **Discouraged**<br>https://w3c.github.io/webauthn/#enumdef-userverificationrequirement. |
 | **Extensions**                      |   true    | https://www.w3.org/TR/webauthn/#extensions                   |
-| **UserVerificationIndex**           |   true    | https://www.w3.org/TR/webauthn/#sctn-uvi-extension           |
-| **Location**                        |   true    | https://www.w3.org/TR/webauthn/#sctn-location-extension      |
 | **UserVerificationMethod**          |   true    | https://www.w3.org/TR/webauthn/#sctn-uvm-extension           |
 | **RequireResidentKey**              |   false   |                                                              |
-| **HmacSecret (*)**                  |   null    | https://fidoalliance.org/specs/fido2/fido-client-to-authenticator-protocol-v2.1-rd-20191217.html#sctn-hmac-secret-extension |
-| **CredProtect (*)**                 |   null    | https://fidoalliance.org/specs/fido2/fido-client-to-authenticator-protocol-v2.1-rd-20191217.html#sctn-credProtect-extension |
-| **EnforceCredProtect (*)**          |   null    | https://fidoalliance.org/specs/fido2/fido-client-to-authenticator-protocol-v2.1-rd-20191217.html#sctn-credProtect-extension |
+| **ConstrainedMetadataRepository**   |   false   | - **False** Metadata Payloads are downloaded automatically from https://mds.fidoalliance.org<br/>- **True** if your adfs's servers don't have access to internet, you must regulary download the blob<br/> and deploy this file on your servers in **\ProgramFiles\MFA\Config** rename the downloaded file as blob.db |
 
 (*) Preview in development and testing
 

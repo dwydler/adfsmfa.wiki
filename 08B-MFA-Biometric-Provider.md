@@ -49,8 +49,6 @@ Property|Value|Comments
 **ServerName**|string|Your Adfs Server Name or anything else representing your loadbalanced farm<br>Sample : adfs<br>(under Configuration Node)
 **ServerIcon**|string|Url for the farm icon (not implemented)
 **Origin**|string|the true Url of your Adfs farm (recommended)<br>Sample : https://sts.contoso.com<br>(under Configuration Node)
-**RequireValidAttestationRoot**|bool|Root certificate validation for attestation required ?<br>(under Configuration Node)
-**ShowPII**|bool|Show WebAuthN sensitive logs
 ||
 **FullQualifiedImplementation(1)**|string|If you want to replace default email provider with your own solution, you must specify the Full Qualified replacement class<br>You MUST implement **IExternalProvider** or subclass **BaseExternalProvider** abstract class
 **Parameters(1)**|string|Configuration parameters passed to the component
