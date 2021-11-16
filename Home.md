@@ -1,4 +1,4 @@
-# MFA for Microsoft ADFS 2019 / 2016 / 2012r2
+# MFA for Microsoft ADFS 2022 / 2019 / 2016 / 2012r2
 
 **What I Know** (password) and **What I Hold** (device) or **Who I Am** (biometric) are the keys of MFA.
 

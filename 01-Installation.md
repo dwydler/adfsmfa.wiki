@@ -88,7 +88,7 @@ Or
 | **ADFS & Operating System  Configuration**                   |              |                                      |
 | - Allow local system account for services administration     | **required** |                                      |
 | - Allow local administrators group for services services     | **required** |                                      |
-| - Enable delegation for service administration (Delegated Administration Group) | **optional** | **recommended**<br>2016 / 2019       |
+| - Enable delegation for service administration (Delegated Administration Group) | **optional** | **recommended**<br>2016 / 2019 /2022 |
 | - Microsoft .Net Framework 4.7.2 or upper                    | **required** |                                      |
 |                                                              |              |                                      |
 | **ADFS Account** (domain account)                            |              |                                      |
@@ -159,7 +159,7 @@ See How to build a **High Trust Configuration** in [Security Management](07-Secu
 
 ## Installing Product
 + Download adfsmfa.msi from github : <https://github.com/neos-sdi/adfsmfa/releases>
-+ Log on **each Adfs server** (2012r2, 2016 or 2019) as **Local administrator** user
++ Log on **each Adfs server** (2012r2, 2016, 2019 or 2022) as **Local administrator** user
 + Launch installation of the **adfsmfa.msi** file on each Adfs server.
 
 >msi installation does not configure adfsmfa,

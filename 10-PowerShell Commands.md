@@ -14,7 +14,7 @@ You can type  PS>get-help command -full view syntax.
 
 **P** - Primary Server Only
 
-**19** - ADFS 2019 Only 
+**19** - ADFS 2019/2022 Only 
 
 ### Managing Users (A)
 
@@ -84,11 +84,11 @@ You can type  PS>get-help command -full view syntax.
 - Update-MFAConfigurationCache (**A, P, N**)
 - Clear-MFAConfigurationCache (**A, P, N**)
 
-### MFA as Primary authentication method (Adfs 2019)
+### MFA as Primary authentication method (Adfs 2019/2022)
 
 - Set-MFAPrimaryAuthenticationStatus (adfsmfa must be removed from second factors) (**A, P, N, 19**)
 
-### Managing Threat Detection (Adfs 2019)
+### Managing Threat Detection (Adfs 2019/2022)
 
 - Register-MFAThreatDetectionSystem (**A, P, N, 19**)
 - Unregister-MFAThreatDetectionSystem (**A, P, N, 19**)

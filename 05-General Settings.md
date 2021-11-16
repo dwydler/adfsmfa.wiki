@@ -93,8 +93,8 @@ Policy|Values |Comments
 Adfs 2019 introduced the management of several types of user interfaces, aka: Modern Logon UI.
 A centered interface and a centered / paginated interface.
 adfsmfa supports these new visual types.
-Paginated mode is required in Adfs 2019 to position MFA providers as first authentication factor (passwordless)
-To switch from the classic interface (2012r2/2016/2019) to the new interface (2019) please respect the following.
+Paginated mode is required in Adfs 2019/2022 to position MFA providers as first authentication factor (passwordless)
+To switch from the classic interface (2012r2/2016/2019/2022) to the new interface (2019/2022) please respect the following.
 
 Since November 2020 we support themes at Relying Parties level, nothing to do for this. but, if you change some themes or themes properties, you must run the **Reset-MFAThemesList** to force an update reflecting your changes.
 
@@ -105,15 +105,15 @@ Since November 2020 we support themes at Relying Parties level, nothing to do fo
 >+ type **get-help Set-MFAThemeMode –detailed** to get information.
 >+ Enter your command>
 >```powershell
-># Set UI to Default (2012r2/2016/2019)
+># Set UI to Default (2012r2/2016/2019/2022)
 >Set-MFAThemeMode -UIKind Default -Theme MyTheme
 >```
 >```powershell
-># Set UI to Default219 Centred UI (2019)
+># Set UI to Default219 Centred UI (2019/2022)
 >Set-MFAThemeMode -UIKind Default2019 -Theme MyTheme2019
 >```
 >```powershell
-># Set UI to Paginated 2019 (2019)
+># Set UI to Paginated 2019 (2019/2022)
 >Set-MFAThemeMode -UIKind Default2019 -Theme MyTheme2019 -Paginated
 >```
 >```powershell

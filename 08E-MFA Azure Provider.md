@@ -2,7 +2,7 @@
 This is an implementation of the new model of Microsoft Azure, integrated with ADFS 2016 and Up.
 >You now need a subscription with a specific option: https://azure.microsoft.com/en-us/pricing/details/active-directory/ 
 >Our solution does not bring any additional functionality. Azure MFA is just an additional provider for adfsmfa.
->You can have no worries, using the Microsoft MFA integrated in Windows 2016 or 2019 alone or parallel, or ours.
+>You can have no worries, using the Microsoft MFA integrated in Windows 2016, 2019 or 2022 alone or parallel, or ours.
 >The registration procedure is the same.
 >First read this : <https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-and-azure-mfa>
 

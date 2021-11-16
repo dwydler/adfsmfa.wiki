@@ -45,7 +45,7 @@ Please follow these steps in sequence
 
 
 
-### UnRegister ADFSMFA ThreatDetection Provider - Optional (PowerShell - Adfs 2019 only)
+### UnRegister ADFSMFA ThreatDetection Provider - Optional (PowerShell - Adfs 2019/2022 only)
 
 > - Log on the a primary Adfs server  as administrator
 > - Launch a new PowerShell session as administrator
@@ -91,7 +91,7 @@ Please follow these steps in sequence
 
 
 
-### Register ADFSMFA ThreatDetection Provider - Optional (PowerShell - Adfs 2019 only)
+### Register ADFSMFA ThreatDetection Provider - Optional (PowerShell - Adfs 2019/2022 only)
 
 > - Log on the a primary Adfs server  as administrator
 > - Launch a new PowerShell session as administrator

@@ -43,7 +43,7 @@ The unregistration process remove configuration from the ADFS Farm, and optional
 
 ## UnInstall Binaries
 
-Log on **each Adfs server** (2012r2, 2016 or 2019) as Local administrator user, 
+Log on **each Adfs server** (2012r2, 2016, 2019 or 2022) as Local administrator user, 
 
 you can uninstall adfsmfa from the control panel.
 
