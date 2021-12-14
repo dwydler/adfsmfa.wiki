@@ -40,7 +40,9 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 | **MaxRetries**                         |        3         | Maximum number of identification errors before rejecting the connection |
 | **LibVersion**                         |        V2        | Encryption library version<br/>**V1** : All versions before 2.4<br/>**V2** : version 2.4 and upper |
 | **ReplayLevel**                        |     Disabled     | - **Disabled** : No replay detection<br>- **Full** : replay detection enabled<br>- **Intermediate** : replay detection enabled except from the same ip address (useful for developers) |
-| **XORSecret**                          |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with AES256 or RSA |
+| **XORSecret**                          |      string      | Your secret key for XOR operations<br>default = ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890<br>this value is encrypted in config file with **AES256 or RSA** |
+| **AdministrationPinEnabled(1)**        |      False       | Enable or not Administration PIN feature                     |
+| **AdministrationPin(1)**               |       1230       | Default PIN value for configuration updates (asked just one time per session) |
 | **PinLength(1)**                       |        4         | PIN length when using pin (activation on each provider) **must be between 4 and 9 digits** |
 | **DefaultPin(1)**                      |       1234       | Default PIN value                                            |
 | **UseSSL**                             |      False       | - **False** ADDS Request made with **ldap** (ldap://domain:389)<BR>- **True** ADDS Requests made with **ldaps** (ldap://domain:636)<BR>      You must deploy SSL certificates on all your domain controllers |
