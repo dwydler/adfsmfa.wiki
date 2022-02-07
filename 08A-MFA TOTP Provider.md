@@ -63,7 +63,7 @@ To view your configuration you must use PowerShell applets or the MMC.
 >```powershell
 >$c = Get-MFAProvider -ProviderType code
 >$c.WizardOptions = ([MFA.PSOTPWizardOptions]::AuthyAuthenticator
->               -bxor [MFA.PSOTPWizardOptions]::GoogleAuthenticator)
+>               -bxor [MFA.PSOTPWizardOptions]::GoogleAuthenticator -bxor [MFA.PSOTPWizardOptions]::CustomAuthenticator)
 >$c.Algorithm = [MFA.PSHashMode]::SHA512
 >Set-MFAProvider -ProviderType code $c
 >```
