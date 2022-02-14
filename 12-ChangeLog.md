@@ -1,6 +1,328 @@
 # 2021
 
+# MFA 3.1 (december 2021) for ADFS (2022/2019/2016/2012R2)
+### 11/29/2021 / Build : **3.1.2112.0**
 
+#### Enhacements
+- Added 3 properties for WebAuthN support to deal with Apple constraints, see : [Apple's Blog](https://webkit.org/blog/11312/meet-face-id-and-touch-id-for-the-web/)
+- ForbiddenBrowsers : browsers that dosen't supports WebAuthN
+- InitiatedBrowsers : browsers that require an initiated ceremony (click on a button)
+- NoCounterBrowsers : browsers that dosen't support WebAuthN/FIDO's anti-replay feature, UsageCount remains always 0
+
+Only with PowerShell : [Documentation](https://github.com/neos-sdi/adfsmfa/wiki/08B-MFA%20Biometric%20Provider#mfa-biometric-provider-properties)
+
+Sample
+
+```powershell
+$c = get-mfaProvider -ProviderType Biometrics
+$c.InitiatedBrowsers = "safari; unknown"
+$c.NoCounterBrowsers = "safari; unknown"
+Set-mfaProvider -ProviderType Biometrics $c
+```
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2112.0)
+
+# MFA 3.1 (november 2021) for ADFS (2022/2019/2016/2012R2)
+### 11/20/2021 / Build : **3.1.2111.1**
+
+#### Bugs
+- Access my options was not available if the current provider do not have Wizard option enabled. So the user cannot register or change anything.
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2111.1)
+
+### 11/15/2021 / Build : **3.1.2111.0**
+
+#### Enhacements
+- Added support of ADFS 2022 (behavior remains at 4, So, few changes with 2019, css, js)
+- Refactoring of Custom Presentation API
+- Access to my options, made visible if there is at least one Wizard available
+- Email Provider is no longer required by default
+- ADFS 2019 and 2022, automatic download of threat IP list
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2111.0)
+
+# MFA 3.1 (october 2021) for ADFS (2019/2016/2012R2)
+### 10/22/2021 / Build : **3.1.2110.1**
+
+#### Enhacements
+- Added support of "User Language" for Registered Devices (DRS)
+- Added support of "Fast Login" for Registered Devices (DRS)
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2110.1)
+
+### Version 3.1 with Biometric authentication (WebAuthN)
+### 10/20/2021 / Build : **3.1.2110.0**
+
+#### Enhacements
+- WebAuthN API upgrade from version fido2-net-lib 2.0.2. (more than 90 types of devices supported !!!)
+- MDS3 support (download of Metadata payloads automatically from mds.fidoalliance.org)
+- MDS3 support for constrained environments (no internet access)
+- Support for **FaceID** and **TouchID** (_thanks very much for testing by @rtemelcea_, without the support of Razvan all this would not have been possible)
+  Due to Apple restrictions Fastlogin is disabled for Apple products : https://webkit.org/blog/11312/meet-face-id-and-touch-id-for-the-web/
+- For developers C# 7.2 is required.
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2110.0)
+
+# MFA 3.1 (september 2021) for ADFS (2019/2016/2012R2)
+### Version 3.1 with Biometric authentication (WebAuthN)
+### 09/30/2021 / Build : **3.1.2109.1**
+
+#### Enhancements
+- API for implenting a custom Adaptater Presentation (UI) has been finalized
+- Custom Adapter Presenation Sample (the same as for ADFS 2019, We are waiting for a sample from @apr-un)
+  You can use : Install-MFASamples and Set-MFAThemeMode cmdlets to activate these feature.
+#### Bugs
+- Resolved null reference exception when using Device Registration (UserAgent is null)
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2109.1)
+
+### 09/24/2021 / Build : **3.1.2109.0**
+
+#### Enhancements
+- System cache file is now also created at MFA Service startup (like config file). Should solve issue : https://github.com/neos-sdi/adfsmfa/issues/172
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2109.0)
+
+# MFA 3.1 (august 2021) for ADFS (2019/2016/2012R2)
+### Version 3.1 with Biometric authentication (WebAuthN)
+### 07/26/2021 / Build : **3.1.2108.0**
+
+#### Enhancements
+- Biometric authentication disabled for Internet Explorer
+- Redirect to choose another option if no biometric device are detected.
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2108.0)
+
+# MFA 3.1 (july 2021) for ADFS (2019/2016/2012R2)
+### Version 3.1 with Biometric authentication (WebAuthN)
+### 07/02/2021 / Build : **3.1.2107.0**
+
+#### bugs
+- Security Issue :  When session is rejected, you can bypass MFA (version 31.2106.*), **you must upgrade with this version**
+- Cookie options attributes was not correctly coded.
+- Issue : https://github.com/neos-sdi/adfsmfa/issues/189
+
+#### Enhancements
+- Some russian translation made by @apr-un
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2107.0)
+
+
+# MFA 3.1 (june 2021) for ADFS (2019/2016/2012R2)
+### Version 3.1 with Biometric authentication (WebAuthN)
+### 06/09/2021 / Build : **3.1.2106.2**
+
+#### bugs
+- Solved Issue :  https://github.com/neos-sdi/adfsmfa/issues/182 - "Delegated Admin Group cannot be empty"
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2106.2)
+
+### 06/03/2021 / Build : **3.1.2106.1**
+
+#### bugs
+- AAD MFA Sample : For ADFS 2019 Changed ADAL AcquireToken to AcquireTokenAsync (works with 2019 and 2016), thanks to @apr-un ! 
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2106.1)
+
+### 06/01/2021 / Build : **3.1.2106.0**
+
+#### Enhancements
+- Added the Polish translation made by @apr-un on all UI, PS, MMC modules. A big thank you and above all a lot of work done
+#### bugs
+- Removed duplicate id for input tag in Html generation
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2106.0)
+
+# MFA 3.1 (may 2021) for ADFS (2019/2016/2012R2)
+### Version 3.1 with Biometric authentication (WebAuthN)
+### 05/01/2021 / Build : **3.1.2105.0**
+
+#### Enhancements
+- Added the ability to provide your own user interface implementation
+New property **AdapterPresentationImplementation** in Get-MFAConfig, you must provide an assembly with a class deriving from **BasePresentation** or **BaseMFAPresentation**. To activate it you must change the **UIKind** property to **Custom**.
+At this time no sample is provided, But if you feel up to it, you can give it a go.
+- some typos in MMC.
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2105.0)
+
+
+# MFA 3.1 (april 2021) for ADFS (2019/2016/2012R2)
+### Version 3.1 with Biometric authentication (WebAuthN)
+### 04/15/2021 / Build : **3.1.2104.1**
+
+#### Enhancements
+- Encrypt MFA Passwords and PassPhrase in configuration with RSA Key see : **Register-MFASystemMasterKey** (also available in MMC)
+- Encrypt AES Keys with ECDH Key see : **Register-MFASystemAESCngKey** (also available in MMC)
+
+About ECDH_P256 encryption (Elliptic-Curve Diffie-Hellman)
+>```
+>In cryptography, the Diffie-Hellman key exchange, named after its authors Whitfield Diffie and Martin Hellman, 
+>is a method1, published in 1976, by which two agents, named by convention Alice and Bob, 
+>can agree on a number (which they can use as a key to encrypt the next conversation) without 
+>a third agent called Eve being able to discover the number, even after having listened to all their exchanges. 
+>This idea won the two authors the Turing Prize in 2015.
+>```
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2104.1)
+
+
+### 04/01/2021 / Build : **3.1.2104.0**
+
+#### Enhancements
+- Encrypt MFA Passwords and PassPhrase in configuration with RSA Key see : **Register-MFASystemMasterKey**
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2104.0)
+
+# MFA 3.1 (march 2021) for ADFS (2019/2016/2012R2)
+### Version 3.1 with Biometric authentication (WebAuthN)
+### 03/22/2021 / Build : **3.1.2103.7**
+
+#### Enhancements
+- See issue : https://github.com/neos-sdi/adfsmfa/issues/161
+- See issue : https://github.com/neos-sdi/adfsmfa/issues/162
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2103.7)
+
+
+### 03/19/2021 / Build : **3.1.2103.6**
+
+#### Bugs
+- Security Issue : SQL Password was not correctly encrypted in configuration file. However, the configuration file is encrypted correctly, and the password is never displayed in clear. this release solve this issue. 
+Only, for those of you who use the SQL Server configuration, this update is necessary, because a simple export of the configuration would allow to see the password.
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2103.6)
+
+### 03/15/2021 / Build : **3.1.2103.5**
+
+#### Enhancements
+- Password Policy now checks for Minimum password age and Maximum password age
+#### Bugs
+- Finalized Biometric Wizards, with latest evolutions for nicknames.
+
+Except for bugs, it should be the last version for march 2021
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2103.5)
+
+
+### 03/12/2021 / Build : **3.1.2103.4**
+
+#### Enhancements
+- Added NickNames for biometric devices, with new encoding for PublicDescriptors (compatible with prior version)
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2103.4)
+
+
+### 03/10/2021 / Build : **3.1.2103.3**
+
+#### Enhancements
+- Added new placeholder for email templates (TOTP, Notification) mail address
+- System.db is now deleted at each restart of MFA Service
+- Imports now are generating a new Key on new user import.
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2103.3)
+
+
+
+### 03/08/2021 / Build : **3.1.2103.2**
+
+#### New Features
+- Passwords Policy
+Supports ADDS Password Policy settings for each domain
+Supports ADDS Fine-Grained Passwords Policy settings for each domain (PSO). See :  https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/dd378968(v=ws.10)
+Supports adfsmfa Password Policy Settings
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2103.2)
+
+
+
+### 03/05/2021 / Build : **3.1.2103.1**
+
+#### Bugs 
+- MMC, Cutom Template doesn't dispaly correct values, but values are stored as well. You need to refresh the snapin. 
+  issue resolved !
+- WebAuthN support for Huawei P40 Lite... see :  https://github.com/abergs/fido2-net-lib/pull/208
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2103.1)
+
+
+### 03/02/2021 / Build : **3.1.2103.0**
+
+#### New Features
+- Passwords Policy in security part (locking and Warnings)
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2103.0)
+
+# MFA 3.1 (february 2021) for ADFS (2019/2016/2012R2)
+### Version 3.1 with Biometric authentication (WebAuthN)
+### 02/25/2021 / Build : **3.1.2102.2**
+
+#### New Features
+- Add more remotable Cmdlets see : https://github.com/neos-sdi/adfsmfa/wiki/10-PowerShell%20Commands
+- Some refactor for multi-forests in ADDS configuration, added support for subdomains in trusted forest
+- Added more logs (EventLog) for Data access
+- Added Authorization Policy for MFA tcp service (Windows Authentication + encrypted streams) 
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2102.2)
+
+### 02/20/2021 / Build : **3.1.2102.1**
+
+#### New Features
+- Removed WsMan configuration
+Now intercommunications between ADFS Farm servers is done with TCP service (port 5987)
+Using the TCP service is really faster than WsMan (remote powerShells, more reliable than remote mailslots.
+Many actions are now remoted (ex: installing certificates).
+- General configuration, you no longer have to give local administration rights to your ADFS operators, we also use the ADFS config options to manage this. 
+- Added support for remoting some Cmdlets (*-MFAUsers and more)
+- Some bugs correction
+
+#### Bugs 
+- Solved Registration Problems see : https://github.com/neos-sdi/adfsmfa/issues/143 
+
+Uninstall prior msi (3.0.xxxx.x)
+install this one (3.1.2102.1)
+
+### 02/02/2021 / Build : **3.1.2102.0**
+
+#### New Features
+- Removed WsMan configuration
+Now intercommunications between ADFS Farm servers is done with TCP service (port 5987)
+Using the TCP service is really faster than WsMan (remote powerShells, more reliable than remote mailslots.
+Many actions are now remoted (ex: installing certificates).
+- General configuration, you no longer have to give local administration rights to your ADFS operators, we also use the ADFS config options to manage this. (The documentation will be quickly updated)
+- Some bugs correction
+
+#### Version discarded : Not working with ADFS WID configuration.
+
+Uninstall prior msi (3.0.xxxx.x)
+install this one (3.1.2102.0)
+
+
+
+###########################################################################################################
 
 # MFA 3.0 (January 2021) for ADFS (2019/2016/2012R2)
 
@@ -10,7 +332,7 @@
 #### Bugs
 - Security issue : https://github.com/neos-sdi/adfsmfa/issues/138
  Anti Replay not working for totp since last version
-We recommend to upgrade to this version.
+ We recommend to upgrade to this version.
 
 The next version will be 3.1.xxxx.y, with great speed improvements, and security features for configuration and installation.
 We recommend to stay connected and watching this projet to be well notified... 
