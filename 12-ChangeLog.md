@@ -3,7 +3,7 @@
 # MFA 3.1 (december 2021) for ADFS (2022/2019/2016/2012R2)
 ### 11/29/2021 / Build : **3.1.2112.0**
 
-#### Enhacements
+#### Enhancements
 - Added 3 properties for WebAuthN support to deal with Apple constraints, see : [Apple's Blog](https://webkit.org/blog/11312/meet-face-id-and-touch-id-for-the-web/)
 - ForbiddenBrowsers : browsers that dosen't supports WebAuthN
 - InitiatedBrowsers : browsers that require an initiated ceremony (click on a button)
@@ -34,7 +34,7 @@ install this one (3.1.2111.1)
 
 ### 11/15/2021 / Build : **3.1.2111.0**
 
-#### Enhacements
+#### Enhancements
 - Added support of ADFS 2022 (behavior remains at 4, So, few changes with 2019, css, js)
 - Refactoring of Custom Presentation API
 - Access to my options, made visible if there is at least one Wizard available
@@ -47,7 +47,7 @@ install this one (3.1.2111.0)
 # MFA 3.1 (october 2021) for ADFS (2019/2016/2012R2)
 ### 10/22/2021 / Build : **3.1.2110.1**
 
-#### Enhacements
+#### Enhancements
 - Added support of "User Language" for Registered Devices (DRS)
 - Added support of "Fast Login" for Registered Devices (DRS)
 
@@ -57,7 +57,7 @@ install this one (3.1.2110.1)
 ### Version 3.1 with Biometric authentication (WebAuthN)
 ### 10/20/2021 / Build : **3.1.2110.0**
 
-#### Enhacements
+#### Enhancements
 - WebAuthN API upgrade from version fido2-net-lib 2.0.2. (more than 90 types of devices supported !!!)
 - MDS3 support (download of Metadata payloads automatically from mds.fidoalliance.org)
 - MDS3 support for constrained environments (no internet access)
