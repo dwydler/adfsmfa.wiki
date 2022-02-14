@@ -39,7 +39,7 @@ Property|Value|Comments
 **PinRequired**|False|Does MFA require an additional code PIN
 ||
 **Company**|string|Name of your company (Contoso Corp),<br>This value will be displayed in the emails transmitted to users
-**From**|string|Sender's email account, must be a real account<br>Samples : admin@contoso.com, noreply@contoso.com, secure@contoso.com
+**From**|string|Sender's email account, must be a real account<br>Samples : admin@contoso.com, noreply@contoso.com, secure@contoso.com<br>You can add a Display Name<br>- "Display Name <<noreply@contoso.com>>"<br>- "Display Name [noreply@contoso.com]"
 **Host**|string|Your email server hostname or IP<br>Sample : smtp.office365.com
 **Port**|int|Your email server port<br>Sample : 587
 **UseSSL**|True/False|Does your email server use secure connection

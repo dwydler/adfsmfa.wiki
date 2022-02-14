@@ -30,7 +30,7 @@ List of all prperties you can access using **Get-MFAConfig** and update with **S
 | Properties                               |   Values    | Comments                                                     |
 | :--------------------------------------- | :---------: | :----------------------------------------------------------- |
 | **Issuer**                               |  specific   | String representing your company (eg : contoso), you must change it. this property is used in email and SMS for example. |
-| **AdminContact**                         | valid email | Default administrative email (admin@contoso.com or noreply@contoso.com) |
+| **AdminContact**                         | valid email | Default administrative email (admin@contoso.com or noreply@contoso.com)<br>You can add a Display Name<br/>- "Display Name <<noreply@contoso.com>>"<br/>- "Display Name [noreply@contoso.com]" |
 | **UserFeatures**                         |             | Used to configure how users can register or enable their MFA account, and if users can manage their options alone. Values must be mixed with a binary OR. It’s more simple to use **Set-MFAPolicyTemplate** and use predefined models. Policies models are described later |
 | **AdvertisingDays**                      |    1-31     | When users are prompted to register their account for MFA.Specifies the range of days during which a callback is imposed. You can modify FirstDay and LastDay properties |
 | **UseOfUserLanguages (*)**               |    True     | **False**<br>- Use language from the operating system (default .Net localization)<br>**True**<br>- Use language from the browser request at session startup (usefull with new browser versions that overrides default localization : Chrome, Edge Chromium, FireFox) |

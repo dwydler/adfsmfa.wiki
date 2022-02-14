@@ -104,11 +104,17 @@ To Update users with PowerShell applets .
 >#----------  EXAMPLE 2  ----------
 ># Update a specific user.
 >Set-MFAUsers -Identity user@domain.com -Email user@mailbox.com
->                         -Phone 0606050403 -Method Code
+>                        -Phone 0606050403 -Method Code
 >Set-MFAUsers -Identity user@domain.com -Email user@mailbox.com 
->                         -Phone 0606050403 -PIN 2451 -Method Code -ResetKey
+>                        -Phone 0606050403 -PIN 2451 -Method Code -ResetKey
 >
 >#----------  EXAMPLE 3  ----------
+># Update a specific user.
+>Set-MFAUsers -Identity user@domain.com -Email "Name <user@mailbox.com>"
+>                        -Phone 0606050403 -Method Code
+>Set-MFAUsers -Identity user@domain.com -Email "Name [user@mailbox.com]"
+>                        -Phone 0606050403 -PIN 2451 -Method Code -ResetKey
+>#----------  EXAMPLE 4  ----------
 ># Update users and reset SecretKey.
 >Set-MFAUsers -Identity user@domain.com -ResetKey
 >Set-MFAUsers $users -ResetKey
