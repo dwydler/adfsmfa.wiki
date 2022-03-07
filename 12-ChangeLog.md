@@ -320,10 +320,6 @@ Many actions are now remoted (ex: installing certificates).
 Uninstall prior msi (3.0.xxxx.x)
 install this one (3.1.2102.0)
 
-
-
-###########################################################################################################
-
 # MFA 3.0 (January 2021) for ADFS (2019/2016/2012R2)
 
 ### Version 3.0 with Biometric authentication (WebAuthN)
@@ -332,7 +328,7 @@ install this one (3.1.2102.0)
 #### Bugs
 - Security issue : https://github.com/neos-sdi/adfsmfa/issues/138
  Anti Replay not working for totp since last version
- We recommend to upgrade to this version.
+  We recommend to upgrade to this version.
 
 The next version will be 3.1.xxxx.y, with great speed improvements, and security features for configuration and installation.
 We recommend to stay connected and watching this projet to be well notified... 
@@ -366,6 +362,10 @@ install this one (3.0.2101.1)
 
 Uninstall prior msi (3.0.xxxx.x)
 install this one (3.0.2101.0)
+
+
+
+
 
 # **2020**
 
