@@ -27,6 +27,7 @@ You can type  PS>get-help command -full view syntax.
 - Import-MFAUsersCSV (**A**)
 - Import-MFAUsersXML (**A**)
 - Import-MFAUsersADDS (**A**)
+- CleanUp-MFAUsersADDS(**A**)
 
 ### Managing Configuration
 - Register-MFASystem (**S, P, N**)
