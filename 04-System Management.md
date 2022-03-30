@@ -34,10 +34,10 @@ Some PowerShell Cmdlet are only running on primary servers, and MMC is limited t
 
 ## Manage Firewall between ADFS Servers
 
-MFA is using notifications between servers. Notifications are working with **WinRM** (http/https)
+MFA is using notifications between servers. Notifications are working with a **Secured WCF service** (tcp)
 To enable communication between your Adfs servers you must : 
 
->+ Open tcp ports between servers on firewall's domain zone (ports 5987)
+>+ Open tcp ports between servers on firewall's domain zone (port **5987**)
 >
 >+ Log on a each Adfs server as **Adfs administrator** or **Delegated administration group** member
 >

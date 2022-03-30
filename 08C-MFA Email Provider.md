@@ -143,6 +143,13 @@ All mail templates for a specific LCID are exported to C:\Program Files\MFA\Mail
 >- {1} User Name (string)
 >- {2} TOTP Code (string)
 >- {3} Mail address (string)
+>- {4} QR Code (graphic)  // Something like that in your HTML file 
+>
+>```html
+><img id="qr" src="cid:{4}"/>
+>```
+>
+>
 #### Secure Key Mail
 >- {0} Company (string)
 >
@@ -152,21 +159,42 @@ All mail templates for a specific LCID are exported to C:\Program Files\MFA\Mail
 >
 >- {3} QR Code (graphic)  // Something like that in your HTML file 
 >
->  ```html
->  <img id="qr" src="cid:{3}"/>
->  ```
+> ```html
+> <img id="qr" src="cid:{3}"/>
+> ```
 >
-> -  {4} Mail address (string)
+>-  {4} Mail address (string)
+>-  {5} Company Logo (graphic) // Something like that in your HTML file 
+>
+>```html
+><img id="qr" src="cid:{5}"/>
+>```
+>
+>
 #### Inscription Mail
 >- {0} Company (string)
 >- {1} User Name (string)
 >- {2} Mail address (string)
 >- {3} Phone number (string)
 >- {4} Preferred MFA method (code, mail, sms, biometrics, azure) (string)
+>- {5} Company Logo (graphic) // Something like that in your HTML file 
+>
+>```html
+><img id="qr" src="cid:{5}"/>
+>```
+>
+>
 #### Notification Mail
 >- {0} User Name (string)
 >- {1} Company (string)
->- {3} Mail address (string)
+>- {2} Mail address (string)
+>- {3} Company Logo (graphic) // Something like that in your HTML file 
+>
+>```html
+><img id="qr" src="cid:{3}"/>
+>```
+>
+>
 
 
 

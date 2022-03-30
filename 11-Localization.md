@@ -46,6 +46,7 @@ Country|Culture|LCID|Support
 **Swedish**|sv|1053|Pull Requests only
 **Romanian**|ro|1048|Pull Requests only
 **Polish**|pl|1045|Pull Requests/**Supported**
+**Ukrainian**|uk|1058|Pull Requests/**Supported**
 **Russian**|ru|1049|Pull Requests/**Supported**
 **Danish**|da|6|Pull Requests only
 **Danish - Danemark**|da-DK|1030|Pull Requests only
@@ -78,7 +79,7 @@ LCID|Country|Status|LCID|Country|Status
 **1051**|sk||**1060**|sl|
 **2074**|sr-Latn-RS||**1053**|**sv**| *
 **1054**|th||**1055**|tr|
-**1058**|uk||**4100**|zh-HANS|
+**1058**|**uk**|*|**4100**|zh-HANS|
 **1028**|zh-HANT||||
 
 (**) Supported languages

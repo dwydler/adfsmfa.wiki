@@ -232,6 +232,20 @@ You must provide an ldap path.
 >```
 You can put this kind of in a PowerShell file and run this script with Windows Task Scheduler
 
+### Removing deleted users from ADDS
+
+>+ Log on the a primary ADFS server  as administrator
+>+ Launch a new PowerShell session as administrator
+>+ type **get-help CleanUp-MFAUsersADDS  -detailed** to get information.
+>+ Enter your command
+>
+>```powershell
+>#----------  EXAMPLE 1  ----------
+>CleanUp-MFAUsersADDS
+>```
+>
+>You can put this kind of in a PowerShell file and run this script with Windows Task Scheduler
+
 
 
 ## Managing Users with MMC
