@@ -36,6 +36,7 @@ Property|Value|Comments
 :---|:---:|:---
 **Enabled**|True|Does the provider is accessible to users
 **EnrollWizard**|True/False|Does the provider supports Wizards, and Wizard is accessible to users
+**EnrollWizardDisabled**|True/False|At registration, if the provider is not required, you can bypass the the wizard.
 **ForceWizard(1)**|Disabled|Values can be **Disabled**, **Enabled**, **Strict**<br>When a user select "I do not have the code". After successfull authentication, if enabled or strict, the user MUST execute the wizard to register all the required properties<br>If **Strict** the user cannot cancel the opération
 **PinRequired**|False|Does MFA require an additional code PIN
 **PinRequirements**|Null|Allow Pin Requirement for WebAuthN request (User is not verified. examples: no pin for Security Key, no touch for fingerprint device, etc.. )<br> **[Flags]**<br>**Null** = 0<br/>**None** = 1<br/>**AndroidKey** = 2<br/>**AndroidSafetyNet** = 4<br/>**Fido2U2f** = 8<br/>**Packed** = 16<br/>**TPM** = 32<br/>**Apple** = 64

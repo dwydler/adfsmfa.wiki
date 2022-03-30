@@ -35,6 +35,7 @@ Property|Value|Comments
 :---|:---:|:---
 **Enabled**|True|Does the provider is accessible to users
 **EnrollWizard**|True/False|Does the provider supports Wizards, and Wizard is accessible to users
+**EnrollWizardDisabled**|True/False|At registration, if the provider is not required, you can bypass the the wizard.
 **ForceWizard(1)**|Disabled|Values can be **Disabled**, **Enabled**, **Strict**<br>When a user select "I do not have the code". After successful authentication, if enabled or strict, the user MUST execute the wizard to register all the required properties<br>If **Strict** the user cannot cancel the operation
 **PinRequired**|False|Does MFA require an additional code PIN
 ||
