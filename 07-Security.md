@@ -62,6 +62,7 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 | **LockUserOnPasswordExpiration**       |      False       | Lock the user, if password is expired                        |
 | **MaxPasswordAgeInDays**               |        90        | Maximum password age in days                                 |
 | **WarnPasswordExpirationBeforeInDays** |        14        | Warning for users, number of days before expiration of user's password |
+| **AllowPasswordsReset**                |      False       | Allow Administrators to reset users passwords in MMC</br>Subject to domain Password Policy, not applicable if passwords never expires |
 
 *(1) Only available with PowerShell*
 
