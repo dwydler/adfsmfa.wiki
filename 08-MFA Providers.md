@@ -65,7 +65,6 @@ if you build something interesting or useful, post it as a pull request, we will
 > *Neos.IdentityServer.MultiFactor.SMS.SMSCall, Neos.IdentityServer.MultiFactor.SMS.Samples, Version=2.5.0.0, Culture=neutral, PublicKeyToken=175aa5ee756d2aa2*
 
 This was the first sample running with Microsoft Azure (PhoneFactors) at the beginning of 2010's.
-We still have a subscription that works with this API :smiley:
 
 
 
@@ -78,7 +77,7 @@ Our solution does not bring any additional functionality. Azure MFA is just an a
 You can have no worries, using the Microsoft MFA integrated in Windows 2016 or 2019 alone or parallel, or ours.
 The registration procedure is the same.
 
->    *However, you should know, this is available in our source code, that you will use an external provider for all MFA operations (even for TOTP). The Web Service (WCF OAuth / ADAL) that manages the MFA at Microsoft is located in Redmond:* https://adnotifications.windowsazure.com/StrongAuthenticationService.svc/Connector
+>    *However, you should know, this is available in our source code, that you will use an external provider for all MFA operations (even for TOTP). The Web Service (WCF OAuth / ADAL / MSAL) that manages the MFA at Microsoft is located in Redmond:* https://adnotifications.windowsazure.com/StrongAuthenticationService.svc/Connector
 
 
 
@@ -127,9 +126,10 @@ Property|Value|Comments
 **IsRequired**|True|Does the user can not provide the required information and not use this provider
 **EnrollWizard**|True/False|Does the provider supports Wizards, and Wizard is accessible to users
 **EnrollWizardDisabled**|True/False|At registration, if the provider is not required, you can bypass the the wizard.
+**LockUserOnDefaultProvider**|False|Lock each user to **his** Default Provider Method<br>- **False** : User can use all providers activated<br>- **True** : User can use his default provider + All Unlocked providers activated if one
 **ForceWizard(1)**|Disabled|Values can be **Disabled**, **Enabled**, **Strict**<br>When a user select "I do not have the code". After successful authentication, if enabled or strict, the user MUST execute the wizard to register all the required properties<br>If **Strict** the user cannot cancel the operation
 **PinRequired**|False|Does MFA require an additional code PIN
-**FullQualifiedImplementation(1)**|string|If you want to replace default provider with your own solution, you must specify the Full Qualified replacement Class<br>This implementation MUST implement IExternalProvider or IExternalOTPProvider legacy interface
+**FullQualifiedImplementation(1)**|string|If you want to replace default provider with your own solution, you must specify the Full Qualified replacement Class<br>This implementation MUST implement IExternalProvider interface or IExternalOTPProvider legacy interface
 **Parameters**(1)|string|Configuration parameters passed to the component
 
 *(1) Only available with PowerShell*
@@ -142,4 +142,6 @@ Property|Value|Comments
 >+ Launch MMC snappin
 
 ![MMC PROV](providersconfig.png)
+
+
 

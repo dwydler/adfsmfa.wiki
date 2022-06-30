@@ -40,6 +40,7 @@ List of all prperties you can access using **Get-MFAConfig** and update with **S
 | **ChangeNotificationsOn**                |    True     | Send Email notifications after each profile modification if email is set |
 | **DefaultCountryCode**                   |  specific   | Country code, usefull when sending SMS                       |
 | **DefaultProviderMethod**                |   Choose    | Default  Provider for each new activated user (Choose, Code, Biometric, Email, External, Azure) |
+| **LimitEnrollmentToDefaultProvider**     |    False    | Fast Enrollment (initial registration), limited to the selected **DefaultProviderMethod** |
 | **UiKind (*)**                           |   Default   | Adfs UI configuration **Default**: Standard UI, **Default2019**: Centered UI (Adfs 2019 only or custom theme) or **Custom**, <br/>it's better to use **Set-MFAThemeMode** cmdlet to change this values. <br>For relying parties (saml/wsfed) themes **Reset-MFAThemesList** cmdlet can be use to force reload for RL themes |
 | **AdapterPresentationImplementation(*)** |   string    | Fully Qualified Class overloading **BasePresentation** or **BaseMFAPresentation**<br/>**UIKind** must be set to **Custom** with cmdlet **Set-MFAThemeMode** |
 | **UseUIPaginated (*)**                   |    False    | Use of paginated UI introduced with Adfs 2019. it's better to use **Set-MFAThemeMode** cmdlet to change this values |
