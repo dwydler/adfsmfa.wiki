@@ -76,6 +76,7 @@ You can type  PS>get-help command -full view syntax.
 - Update-MFACredentials (**A, P, N**)
 - Install-MFACertificate (**A, P, N**)
 - Install-MFACertificateForADFS (**A, P, N**)
+- Create-MFASelfSignedCertificate (**A, N**)
 - Update-MFACertificatesAccessControlList (**A, N**)
 - Clear-MFAOrphanedRSAKeyPairs (**A, N**)
 
