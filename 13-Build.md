@@ -9,9 +9,11 @@ We have some recommendations to give you in order to get there quickly.
 
  - Visual Studio 2015+
 
- - Windows Common Platform 
+ - Windows Common Platform
 
-    - We recommend that you do not develop on the ADFS server, to do this copy the DLLs located in C:\Windows\ADFS on your development machine. To debug, install the Remote Debugger on each ADFS server 
+ - Microsoft .Net Framework 4.7.2 required
+
+ - We recommend that you do not develop on the ADFS server, to do this copy the DLLs located in C:\Windows\ADFS on your development machine. To debug, install the Remote Debugger on each ADFS server 
 
  - Tools for windows C++ version 140 
 
