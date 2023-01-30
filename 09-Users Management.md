@@ -223,14 +223,20 @@ You must provide an ldap path.
 >
 >#----------  EXAMPLE 3  ----------
 >Import-MFAUsersADDS -LDAPPath "dc=domain,dc=com" -Method Code 
->                             -CreatedSince ([DateTime]::UtcNow.AddHours(-4)) 
->                             -ModifiedSince ([DateTime]::UtcNow.AddMinutes(-30))
+>                            -CreatedSince ([DateTime]::UtcNow.AddHours(-4)) 
+>                            -ModifiedSince ([DateTime]::UtcNow.AddMinutes(-30))
 >
 >#----------  EXAMPLE 4  ----------
 >Import-MFAUsersADDS -LDAPPath "dc=domain,dc=com" -Method Code 
->                             -ModifiedSince ([DateTime]::UtcNow.AddMinutes(-30))
+>                            -ModifiedSince ([DateTime]::UtcNow.AddMinutes(-30))
+>                            
+>#----------  EXAMPLE 5  ----------
+>Import-MFAUsersADDS -LDAPPath "dc=domain,dc=com" -LDAPFilter"(memberof=CN=External Users,OU=Extranet,DC=domain,DC=com)" 
+>                            -CreatedSince ([DateTime]::UtcNow.AddHours(-4)) 
+>                            -ModifiedSince ([DateTime]::UtcNow.AddMinutes(-30))
+>                            -SendMail -NewKey
 >```
-You can put this kind of in a PowerShell file and run this script with Windows Task Scheduler
+>You can put this kind of in a PowerShell file and run this script with Windows Task Scheduler
 
 ### Removing deleted users from ADDS
 
