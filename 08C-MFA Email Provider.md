@@ -105,6 +105,13 @@ Prohibit domain names specific to users
 
 
 
+## Changing default email company logo
+
+By default, it is the Neos-sdi Logo that appears in emails, of course you can change this logo and put your own.
+
+- Simply place an image file named "logo.png" in the **"\ProgramFiles\MFA\Config"** directory of each ADFS server.
+  This file will not be replaced by an update of adfsmfa.
+
 ## Replacing default emails templates
 
 You must provide an html file as an email template
@@ -148,6 +155,11 @@ All mail templates for a specific LCID are exported to C:\Program Files\MFA\Mail
 >
 >```html
 ><img id="qr" src="cid:{4}"/>
+>```
+>-  {5} Company Logo (graphic) // Something like that in your HTML file 
+>
+>```html
+><img id="qr" src="cid:{5}"/>
 >```
 >
 >
