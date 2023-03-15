@@ -7,7 +7,7 @@ We have some recommendations to give you in order to get there quickly.
 
 ###### Required software 
 
- - Visual Studio 2015+
+ - Visual Studio 2022 (or Visual Studio 2019)
 
  - Windows Common Platform
 
@@ -15,13 +15,11 @@ We have some recommendations to give you in order to get there quickly.
 
  - We recommend that you do not develop on the ADFS server, to do this copy the DLLs located in C:\Windows\ADFS on your development machine. To debug, install the Remote Debugger on each ADFS server 
 
- - Tools for windows C++ version 140 
+ - Tools for windows C++ 
 
- - .NET framework 3.5 installed for Wix
+ - WixToolset VS extension 2022 : https://marketplace.visualstudio.com/items?itemName=FireGiant.FireGiantHeatWaveDev17
 
- - WixToolset: https://wixtoolset.org/?utm_source=getvssdk&utm_medium=referral
-
- - WixToolset VS extension: https://marketplace.visualstudio.com/items?itemName=WixToolset.WixToolsetVisualStudio2019Extension
+ - WixToolset VS extension 2019 : https://marketplace.visualstudio.com/items?itemName=FireGiant.FireGiantHeatWaveDev16
 
    
 
@@ -45,5 +43,4 @@ We have some recommendations to give you in order to get there quickly.
   * change in all projects in properties\AssemblyInfo.cs value in PublicKey:
     `InternalsVisibleTo("name, PublicKey=0024000...");`
     to PublicKey generated from pfx certificate
-* change in all projects and all files every hardcoded `PublicKeyToken=175aa5ee756d2aa2` to PublicKeyToken generated from pfx certificate
 
