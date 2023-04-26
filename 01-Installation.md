@@ -300,12 +300,12 @@ This command opens 1 port in your server Firewall (Scope Domain)
 If you have created MFA certificates (RSA) in previous installations, you must update Access Control List, to give the good rights on the certificates private keys for the Adfs service and the Adfs account 
 >+ Log on a **Primary** Adfs server as **Adfs administrator** or **Delegated administration group** member
 >+ Launch a new PowerShell session as administrator
->+ type **get-help Update-MFACertificatesAcessControlList  –detailed** to get information.
+>+ type **get-help Update-MFACertificatesAccessControlList  –detailed** to get information.
 >+ Enter your command
 >```powershell
->Update-MFACertificatesAcessControlList
+>Update-MFACertificatesAccessControlList
 >
->Update-MFACertificatesAcessControlList -CertsKind (AllCerts | MFACerts | ADFSCerts | SSLCerts)
+>Update-MFACertificatesAccessControlList -CertsKind (AllCerts | MFACerts | ADFSCerts | SSLCerts)
 >```
 
 > This Cmdlet only add or update ACL, by default all certificates private keys are updated (AllCerts)
