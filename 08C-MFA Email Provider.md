@@ -144,19 +144,29 @@ All mail templates for a specific LCID are exported to C:\Program Files\MFA\Mail
 
 
 
-### Your html files must contains placeholders
+**Sending multi-parts email (text/html and text/plain)**
+
+You must export the mail templates for the LCID concerned with the cmdlet **Export-MFAMailTemplates**.
+
+In the directory C:\Program Files\MFA\MailTemplates\{LCID} add a text file with the extension .txt bearing the same name as the email template concerned.
+Enter your email body by positioning the placeholders correctly.
+For this LCID, the user will receive a multipart mail (HTML and TXT)
+
+
+
+### Your html/txt files must contains placeholders
 
 #### TOTP Mail
 >- {0} Company (string)
 >- {1} User Name (string)
 >- {2} TOTP Code (string)
 >- {3} Mail address (string)
->- {4} QR Code (graphic)  // Something like that in your HTML file 
+>- {4} QR Code (graphic)  // Something like that in your HTML file (only html)
 >
 >```html
 ><img id="qr" src="cid:{4}"/>
 >```
->-  {5} Company Logo (graphic) // Something like that in your HTML file 
+>-  {5} Company Logo (graphic) // Something like that in your HTML file (only html)
 >
 >```html
 ><img id="qr" src="cid:{5}"/>
@@ -170,14 +180,14 @@ All mail templates for a specific LCID are exported to C:\Program Files\MFA\Mail
 >
 >- {2} Security Key (string)
 >
->- {3} QR Code (graphic)  // Something like that in your HTML file 
+>- {3} QR Code (graphic)  // Something like that in your HTML file (only html)
 >
 > ```html
 > <img id="qr" src="cid:{3}"/>
 > ```
 >
 >-  {4} Mail address (string)
->-  {5} Company Logo (graphic) // Something like that in your HTML file 
+>-  {5} Company Logo (graphic) // Something like that in your HTML file (only html)
 >
 >```html
 ><img id="qr" src="cid:{5}"/>
@@ -190,7 +200,7 @@ All mail templates for a specific LCID are exported to C:\Program Files\MFA\Mail
 >- {2} Mail address (string)
 >- {3} Phone number (string)
 >- {4} Preferred MFA method (code, mail, sms, biometrics, azure) (string)
->- {5} Company Logo (graphic) // Something like that in your HTML file 
+>- {5} Company Logo (graphic) // Something like that in your HTML file (only html)
 >
 >```html
 ><img id="qr" src="cid:{5}"/>
@@ -201,7 +211,7 @@ All mail templates for a specific LCID are exported to C:\Program Files\MFA\Mail
 >- {0} User Name (string)
 >- {1} Company (string)
 >- {2} Mail address (string)
->- {3} Company Logo (graphic) // Something like that in your HTML file 
+>- {3} Company Logo (graphic) // Something like that in your HTML file (only html)
 >
 >```html
 ><img id="qr" src="cid:{3}"/>
