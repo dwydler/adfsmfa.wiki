@@ -45,7 +45,7 @@ List of all prperties you can access using **Get-MFASecurity** and update with *
 | **AdministrationPin(1)**               |       1230       | Default PIN value for configuration updates (asked just one time per session) |
 | **PinLength(1)**                       |        4         | PIN length when using pin (activation on each provider) **must be between 4 and 9 digits** |
 | **DefaultPin(1)**                      |       1234       | Default PIN value                                            |
-| **UseSSL**                             |      False       | - **False** ADDS Request made with **ldap** (ldap://domain:389)<BR>- **True** ADDS Requests made with **ldaps** (ldap://domain:636)<BR>      You must deploy SSL certificates on all your domain controllers |
+| **UseSSL**                             |      False       | - **False** ADDS Request made with **ldap** (LDAP://domain:389)<BR>- **True** ADDS Requests made with **ldaps** (LDAPS://domain:636)<BR>      You must deploy SSL certificates on all your domain controllers |
 |                                        |                  |                                                              |
 |                                        |                  | **ADDS Data Access Account**                                 |
 | **DomainAddress**                      | empty (optional) | domain address in fqdn format -> mydomain.com                |
