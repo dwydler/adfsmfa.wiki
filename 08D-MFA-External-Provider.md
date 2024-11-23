@@ -78,7 +78,7 @@ Property|Value|Comments
 >$c.IsTwoWay = $True
 >$c.Company = "contoso corp"
 >$c.FullQualifiedImplementation = "Neos.IdentityServer.MultiFactor.Samples.QuizProviderSample,Neos.IdentityServer.MultiFactor.Samples, Version=3.0.0.0, Culture=neutral, PublicKeyToken=175aa5ee756d2aa2>"
->     $c.Parameters = "My parameters string, value1=1, value2=2
+>     $c.Parameters = "Myparameter=MyValue, value1=1, value2=2
 >Set-MFAProvider -ProviderType External $c
 >```
 
