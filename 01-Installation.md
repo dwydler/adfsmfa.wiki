@@ -261,8 +261,8 @@ Sometime after an major upgrade, registry key are not well updated by windows in
 Once the configuration is set you can Backup your configuration in a xml file and of course you can restore it later
 >+ Log on a **Primary** Adfs server as **Adfs administrator**
 >+ Launch a new PowerShell session as administrator
->+ type **get-help Export-MFAConfiguration –detailed** to get information.
->+ type **get-help Import-MFAConfiguration –detailed** to get information.
+>+ type **get-help Export-MFASystemConfiguration –detailed** to get information.
+>+ type **get-help Import-MFASystemConfiguration –detailed** to get information.
 >+ Enter your command>
 >```powershell
 >Export-MFASystemConfiguration -ExportFilePath 'c\temp\config.xml'(-ForDebug)
