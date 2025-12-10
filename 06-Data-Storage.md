@@ -170,7 +170,7 @@ Property|Default Value|Comments
 >$c.Active = $True
 >$c.ConnectionString =  "Persist Security Info=False;Integrated Security=SSPI;
 >                    Initial Catalog=MFADatabase;Data Source=sqlserver\instance"
->Set-MFAConfigSQL -Store SQL -Config $c
+>Set-MFAStore -Store SQL -Config $c
 >```
 
 
