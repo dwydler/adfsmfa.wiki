@@ -265,10 +265,10 @@ Once the configuration is set you can Backup your configuration in a xml file an
 >+ type **get-help Import-MFASystemConfiguration –detailed** to get information.
 >+ Enter your command>
 >```powershell
->Export-MFASystemConfiguration -ExportFilePath 'c\temp\config.xml'(-ForDebug)
+>Export-MFASystemConfiguration -ExportFilePath 'c:\temp\config.xml'(-ForDebug)
 >```
 >```powershell
->Import-MFASystemConfiguration -ImportFilePath 'c\temp\config.xml'
+>Import-MFASystemConfiguration -ImportFilePath 'c:\temp\config.xml'
 >```
 
 
